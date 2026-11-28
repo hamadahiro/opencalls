@@ -793,6 +793,16 @@ a.call-date:not(.dl-band):hover {
     order: 2;
     margin-bottom: 0;
   }
+
+  /* The copyright line takes the room the links leave, so the links never drop under it: on windows of 641–716 px it
+     breaks after "Monographica." and the credit stays whole (2026-11-28, measured). */
+  #footer .footer-copy {
+    flex: 1 1 0;
+  }
+
+  .footer-credit {
+    white-space: nowrap;
+  }
 }
 
 /* === Responsive === */
