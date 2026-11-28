@@ -1635,11 +1635,15 @@ a.filter-btn {
   }
 }
 
-/* About: the intro stands under the title; the four sections are whole blocks in two columns, two rows of two. */
+/* About: the page's sentence is the title (as on the home page); the rest of the intro runs the full width under it (owner,
+   2026-11-28); the four sections are whole blocks in two columns, two rows of two. */
 .about-intro,
 .about-columns .call-detail-description {
-  max-width: 34em;          /* 680 px: about 70 characters a line */
   text-wrap: pretty;        /* no lone last word where the browser supports it */
+}
+
+.about-columns .call-detail-description {
+  max-width: 34em;          /* 680 px: about 70 characters a line */
 }
 
 .about-columns .call-detail-description {
@@ -1666,9 +1670,6 @@ a.filter-btn {
     padding-top: 0;         /* the second column starts level with the first */
   }
 
-  .about-intro {
-    max-width: calc(50% - 32px);    /* the width of the first column */
-  }
 }
 
 /* === Bubbles hang past the text edge (owner, 2026-11-25) ===
