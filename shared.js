@@ -549,7 +549,8 @@ function resultsText(call, now) {
   if (!w) return null;
   const pad = n => String(n).padStart(2, '0');
   const today = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
-  const coming = w.kind !== 'announced' && w.last >= today;
+  // Artists recorded (call.announced): the results are out, as "Announced …" says (owner, 2026-11-28: Just Announced).
+  const coming = w.kind !== 'announced' && !hasAnnounced(call) && w.last >= today;
   if (coming && w.kind === 'day' && !/ about /.test(w.label)) {
     const d = new Date(w.day + 'T00:00:00');
     const n = calendarDaysBetween(now, d);
@@ -675,13 +676,17 @@ function resultsWhen(call) {
     return byDate(plus(new Date(Date.UTC(+x[5], MON[x[3]] - 1, +x[4])), +x[1], x[2]));
   return null;
 }
+// The organiser's announced artists are recorded on the call (scripts/announced-import.js): its results are out.
+function hasAnnounced(call) {
+  return !!(call && Array.isArray(call.announced) && call.announced.some(g => g && g.names && g.names.length));
+}
 // A call is on the Results page when it has closed and its results are still to come: until the last day the organiser's
 // words allow has passed ("Early November": until Nov 10). The page, the cards and the call page use this one rule.
 function resultsListed(call, now) {
   now = now || new Date();
   if (!call || isCallOpen(call.deadline)) return null;
   const w = resultsWhen(call);
-  if (!w || w.kind === 'announced') return null;
+  if (!w || w.kind === 'announced' || hasAnnounced(call)) return null;
   const pad = n => String(n).padStart(2, '0');
   const today = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
   return w.last >= today ? w : null;
@@ -985,6 +990,6 @@ if (typeof module !== 'undefined' && module.exports) {
     isFree, getState, scoreSimilarity,
     isValidHttpUrl, submitViaIsPlatform,
     TAG_MAX_WORDS, TAG_MAX_CHARS, tagWords, tagFits, eligibilityTag, prizeTag, tagLocation, cardTagTexts,
-    resultsWhen, RESULTS_MONTHS, resultsListed, closedResultsText, resultsMonthSlug, resultsText, paginationHtml
+    resultsWhen, RESULTS_MONTHS, resultsListed, hasAnnounced, closedResultsText, resultsMonthSlug, resultsText, paginationHtml
   };
 }

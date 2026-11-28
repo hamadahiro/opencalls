@@ -9,7 +9,7 @@ const {
   usStateNames, stateNameToAbbr, validCountries,
   isCallOpen, computeUrgency, slugify, personSlug, nameCase, juryNameSpan, shortenLocation, splitPrizeParts, derivePrizeCategory, derivePrizeCategories,
   deriveRequirementBucket, aiPolicyBucket, shortenFee, feeKind, feePage, feeChipText, feeChip, submitViaLink, submitViaLabel,
-  getCountry, renderTags, renderCardBody, renderInfoGrid, resultsWhen, RESULTS_MONTHS, resultsListed, closedResultsText, resultsMonthSlug, resultsText, paginationHtml,
+  getCountry, renderTags, renderCardBody, renderInfoGrid, resultsWhen, RESULTS_MONTHS, resultsListed, hasAnnounced, closedResultsText, resultsMonthSlug, resultsText, paginationHtml,
   isFree, getState, scoreSimilarity,
   isValidHttpUrl, submitViaIsPlatform,
   TAG_MAX_WORDS, TAG_MAX_CHARS, tagWords, tagFits, cardTagTexts
@@ -3797,16 +3797,33 @@ const archiveFiles = [];
 // 2026-11-28 every such call, not only a day the organiser named), soonest first by the last day the words allow, under
 // Results Today, Results Tomorrow and then the month, as the home page groups deadlines (owner, 2026-11-26: "just filter
 // out ones with result dates and group them like on home page"). Each card's date links to its results month page.
+// Just Announced heads it (owner, 2026-11-28: "first thing to be just announced and then results today, tomorrow… do not
+// show just announced for calls days old"; "lets try 2 days"): the closed calls whose announced artists are recorded and
+// whose results date (the last day the organiser's words allow, or the day "Announced …" names) is today or one of the
+// JUST_ANNOUNCED_DAYS days before, newest first. On the day after that a call leaves the list; its names stay on its page.
+// The card is a results month page's passed card: "Results on Nov 27, 2026", no stroke, linking to its month.
+const JUST_ANNOUNCED_DAYS = 2;
+const justAnnounced = (c, now) => {
+  if (isOpen(c) || !hasAnnounced(c)) return false;
+  const w = resultsWhen(c);
+  if (!w || !w.last) return false;
+  const day = n => { const d = new Date(now.getTime()); d.setDate(d.getDate() - n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  return w.last <= day(0) && w.last >= day(JUST_ANNOUNCED_DAYS);
+};
 const resultsFiles = [];
 const resultsCalls = [];
+const justAnnouncedCalls = [];
 {
   const now = new Date();
-  resultsCalls.push(...data.calls.filter(c => !isOpen(c) && closedResultsText(c, now)).sort(resultsOrder));
-  const html = plainListHtml({ title: 'Upcoming Open Call Results', h1: 'Upcoming results announcements from closed calls.', desc: 'Upcoming results announcements from closed calls for photographers and visual artists, soonest first.', canonicalPath: '/results/' });
+  justAnnouncedCalls.push(...data.calls.filter(c => justAnnounced(c, now))
+    .sort((a, b) => resultsWhen(b).last.localeCompare(resultsWhen(a).last) || a.title.localeCompare(b.title)));
+  const ja = new Set(justAnnouncedCalls);
+  resultsCalls.push(...justAnnouncedCalls, ...data.calls.filter(c => !ja.has(c) && !isOpen(c) && closedResultsText(c, now)).sort(resultsOrder));
+  const html = plainListHtml({ title: 'Upcoming Open Call Results', h1: 'Recent results and upcoming announcement dates for closed open calls.', desc: 'Upcoming results announcements from closed calls for photographers and visual artists, soonest first.', canonicalPath: '/results/' });
   resultsFiles.push(...writeListPages(html, '/results/', resultsCalls, (chunk, k, count) =>
-    renderSectionedCards(chunk, resultsSection, 'results') + paginationNav('/results/', k, count),
+    renderSectionedCards(chunk, c => ja.has(c) ? 'Just Announced' : resultsSection(c), 'results') + paginationNav('/results/', k, count),
     { labelFor: k => k > 1 ? `Page ${k}` : '' }));
-  console.log(`  Results: ${resultsCalls.length} calls on ${resultsFiles.length} page(s)`);
+  console.log(`  Results: ${resultsCalls.length} calls on ${resultsFiles.length} page(s), ${justAnnouncedCalls.length} of them Just Announced`);
 }
 
 // /new/ — open calls, most recently added first (the header's "New"). Sections
@@ -4157,6 +4174,37 @@ if (staleFiles.length) {
     process.exit(1);
   }
   console.log(`  Month gate: ${sortedMonths.length} deadline and ${sortedResultsMonths.length} results month pages, each sentence counted again from the calls its pages list; ${resultsLinks} call pages' results dates and ${resultsCalls.length} "Results …" cards link to a month page that lists them`);
+}
+
+// JUST ANNOUNCED GATE (owner, 2026-11-28): /results/ starts with exactly the calls justAnnounced picks — announced artists
+// recorded, results date today or one of the JUST_ANNOUNCED_DAYS days before — under "Just Announced", each once, no
+// other heading before them, each card saying its results date with no stroke.
+{
+  const errs = [];
+  const want = new Set(justAnnouncedCalls.map(c => c.slug));
+  const now = new Date();
+  data.calls.filter(c => justAnnounced(c, now) && !want.has(c.slug)).forEach(c => errs.push(`/${c.slug}/ was just announced but is not listed`));
+  const got = [];
+  let other = false;
+  for (const f of resultsFiles) {
+    let section = '';
+    for (const m of fs.readFileSync(f, 'utf8').matchAll(/<h3 class="section-header">([^<]*)<\/h3>|<h4 class="call-title"><a href="\/([^"]+)\/">[\s\S]*?<\/h4>\s*<p class="call-description"><a href="[^"]*" class="(call-date[^"]*)">([^<]*)<\/a>/g)) {
+      if (m[1] !== undefined) { section = m[1]; continue; }
+      const slug = m[2], text = m[4].replace(/&nbsp;/g, ' ');
+      if (section !== 'Just Announced') { other = true; if (want.has(slug)) errs.push(`${f}: /${slug}/ stands under "${section}", not Just Announced`); continue; }
+      if (other) errs.push(`${f}: /${slug}/ stands under Just Announced after another heading`);
+      if (!want.has(slug)) errs.push(`${f}: /${slug}/ stands under Just Announced but was not just announced`);
+      if (/dl-results/.test(m[3]) || !/^Results /.test(text)) errs.push(`${f}: the Just Announced card of /${slug}/ says "${text}" (${m[3]})`);
+      got.push(slug);
+    }
+  }
+  if (got.length !== want.size || new Set(got).size !== got.length) errs.push(`Just Announced lists ${got.length} cards for ${want.size} calls`);
+  if (errs.length) {
+    console.error(`\nFATAL: JUST ANNOUNCED — ${errs.length} problem(s):`);
+    errs.slice(0, 20).forEach(e => console.error('  - ' + e));
+    process.exit(1);
+  }
+  console.log(`  Just Announced gate: ${want.size} call(s) head /results/ (artists recorded, results date in the last ${JUST_ANNOUNCED_DAYS} days)`);
 }
 
 // === ANNOUNCED GATE: a name on a call is linked, and its page lists that call (owner's rule for every name on a call) ===
