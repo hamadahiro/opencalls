@@ -3147,7 +3147,7 @@ const aboutHtml = `<!DOCTYPE html>
     <section class="index-list about-list about-columns">
       <div class="about-block">
       <h2 class="section-header">How calls are selected</h2>
-      <p class="call-detail-description">Calls are gathered from official organization pages, organizer announcements, newsletters, public listings, and reader submissions. Listings are prioritized when they include enough practical information for artists to decide whether an opportunity is relevant: deadline, fee, prize or outcome, location, eligibility, submission requirements, organizer, and application link.</p>
+      <p class="call-detail-description">Calls are gathered from official organization pages, organizer announcements, newsletters, public listings, and reader submissions. Priority is given to listings that provide enough practical information for artists to assess an opportunity: deadline, fee, prize or outcome, location, eligibility, submission requirements, organizer, and application link.</p>
       </div>
       <div class="about-block">
       <h2 class="section-header">Verification</h2>
