@@ -3142,7 +3142,7 @@ const aboutHtml = `<!DOCTYPE html>
   ${buildHeader()}
 
   <main>
-    ${buildHero('', 'Monographica Open Calls is an independent editorial directory of opportunities for photographers and visual artists.', 'It brings together exhibitions, grants, residencies, awards, publications, portfolio reviews, and educational programs, prioritizing opportunities with clear deadlines or rolling applications. Independently curated and maintained by <a href="https://hh.sh" target="_blank" rel="noopener">HH</a>, a photographer and visual artist.')}
+    ${buildHero('', 'Monographica Open Calls is an editorial directory of opportunities for photographers and visual artists.', 'It brings together exhibitions, grants, residencies, awards, publications, portfolio reviews, and educational programs, with an emphasis on opportunities with clear deadlines or rolling application windows. The directory is curated and maintained by <a href="https://hh.sh" target="_blank" rel="noopener">HH</a>, a photographer and visual artist.')}
 
     <section class="index-list about-list about-columns">
       <div class="about-block">
