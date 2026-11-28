@@ -2972,7 +2972,7 @@ const submitHtml = `<!DOCTYPE html>
       </div>
       <div class="submit-rules" id="what-gets-listed">
         <h2 class="section-header">What gets listed</h2>
-        <p class="call-detail-description">Before submitting, <a href="/search/">search the site</a> to check whether the call is already listed. Duplicate submissions aren’t needed.</p>
+        <p class="call-detail-description">Before submitting, search the site to check whether the call is already listed. Duplicate submissions aren’t needed.</p>
         <p class="call-detail-description submit-rules-lead">I add a call when:</p>
         <ul class="call-detail-description">
           <li>photographers can apply to it themselves, not only through a nomination or an organization;</li>
