@@ -3357,7 +3357,7 @@ const browseHtml = `<!DOCTYPE html>
   ${buildHeader()}
 
   <main>
-    ${buildHero('', 'Browse All Open Calls', 'Open calls grouped by when they close, what they cost, what they are, where they are, who can apply, what they offer, what to send, their AI policy and who runs them.')}
+    ${buildHero('', 'Browse our categories to navigate a growing collection of opportunities for artists, photographers and creatives.', '')}   ${/* the owner's sentence as the title, no line under it, as Home and Just Added (2026-11-28) */ ''}
 
     <section class="index-list browse-list">
 ${buildBrowseSection('Deadlines', browseDeadlines, '/deadlines/', { keepOrder: true, see: [['/deadlines/', 'See all deadlines']] })}
