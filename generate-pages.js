@@ -635,6 +635,11 @@ function buildHeader() {
   ${NAV_STATE_SCRIPT}`;
 }
 const HEADER = buildHeader();
+// The two menus inside it (desktop row, phone sheet): kept old pages get them refreshed, and the menu gate checks every
+// page against their order (owner 2026-11-28: Open Calls · Just Added · Results · Browse · Submit, the lists together).
+const HEADER_NAV = HEADER.match(/<nav>[\s\S]*?<\/nav>/)[0];
+const MOBILE_NAV = HEADER.match(/<div class="mobile-nav"[\s\S]*?<\/div>/)[0];
+const NAV_ORDER = [...HEADER_NAV.matchAll(/data-nav="([a-z]+)"/g)].map(m => m[1]).join(' ');
 
 // The footer links are a <nav> like the header menu, so the same rules style both: size, colour, hover, and bold on the page
 // you are on (owner, 2026-11-25). The header's state script runs before the footer exists, so the footer marks its own link.
@@ -4057,7 +4062,8 @@ staleFiles.forEach(f => {
     const lean = html.replace(DATA_JSON_PRELOAD_RE, '').replace(DATA_JSON_FETCH_SCRIPT_RE, '\n');
     if (lean !== html) { html = lean; changed = true; }
     // A kept old page still has the footer of its day; it gets today's (the footer gate below checks every page).
-    const footed = html.replace(/<nav class="footer-links"[\s\S]*?<\/nav>/g, FOOTER_LINKS).replace(/<p class="footer-copy">[\s\S]*?<\/p>/g, FOOTER_COPY);
+    const footed = html.replace(/<nav class="footer-links"[\s\S]*?<\/nav>/g, FOOTER_LINKS).replace(/<p class="footer-copy">[\s\S]*?<\/p>/g, FOOTER_COPY)
+      .replace(/<nav>\s*<a href="\/" class="nav-link"[\s\S]*?<\/nav>/, HEADER_NAV).replace(/<div class="mobile-nav"[\s\S]*?<\/div>/, MOBILE_NAV);
     if (footed !== html) { html = footed; changed = true; }
   }
 
@@ -4419,6 +4425,33 @@ if (staleFiles.length) {
     process.exit(1);
   }
   console.log(`  Letters gate: ${heads} letter headings over ${rows} rows on /organizations/ and /jury/, ${links} Browse letters land on their ids`);
+}
+
+// === MENU GATE — every page with the site menu lists it in the one order, in the desktop row and in the phone sheet.
+{
+  const bad = [];
+  let withMenu = 0;
+  const walk = d => { for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+    if (e.name.startsWith('.') || (d === '.' && ['scripts', 'node_modules'].includes(e.name))) continue;
+    const fp = d === '.' ? e.name : path.join(d, e.name);
+    if (e.isDirectory()) walk(fp);
+    else if (e.name.endsWith('.html')) {
+      const h = fs.readFileSync(fp, 'utf8');
+      if (!h.includes('data-nav="results"')) continue;
+      withMenu++;
+      const desk = (h.match(/<nav>\s*<a href="\/" class="nav-link"[\s\S]*?<\/nav>/) || [''])[0];
+      const phone = (h.match(/<div class="mobile-nav"[\s\S]*?<\/div>/) || [''])[0];
+      const order = x => [...x.matchAll(/data-nav="([a-z]+)"/g)].map(m => m[1]).join(' ');
+      if (order(desk) !== NAV_ORDER || order(phone) !== NAV_ORDER) bad.push(fp + ' (' + order(desk) + ' / ' + order(phone) + ')');
+    }
+  } };
+  walk('.');
+  if (bad.length) {
+    console.error(`\nFATAL: MENU — ${bad.length} page(s) do not list the menu as ${NAV_ORDER}:`);
+    bad.slice(0, 20).forEach(f => console.error('  - ' + f));
+    process.exit(1);
+  }
+  console.log(`  Menu gate: ${withMenu} pages, one menu order (${NAV_ORDER})`);
 }
 
 // === FOOTER GATE — every page with a footer, built or hand-made (index.html, 404.html, organizations/index.html),
