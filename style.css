@@ -1635,11 +1635,14 @@ a.filter-btn {
   }
 }
 
-/* About: the standard hero (title and subtitle, as every page; no style of its own, owner 2026-11-28); the four sections are
-   whole blocks in two columns, two rows of two. */
+/* About: the intro stands under the title; the four sections are whole blocks in two columns, two rows of two. */
+.about-intro,
 .about-columns .call-detail-description {
   max-width: 34em;          /* 680 px: about 70 characters a line */
   text-wrap: pretty;        /* no lone last word where the browser supports it */
+}
+
+.about-columns .call-detail-description {
   margin-bottom: 0;
 }
 
@@ -1658,6 +1661,9 @@ a.filter-btn {
     padding-top: 0;         /* the second column starts level with the first */
   }
 
+  .about-intro {
+    max-width: calc(50% - 32px);    /* the width of the first column */
+  }
 }
 
 /* === Bubbles hang past the text edge (owner, 2026-11-25) ===
