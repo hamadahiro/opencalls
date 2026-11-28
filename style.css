@@ -1646,6 +1646,12 @@ a.filter-btn {
   max-width: 34em;          /* 680 px: about 70 characters a line */
 }
 
+/* The About title is a sentence over two paragraphs: held apart from them by the paragraphs' own 32 px, on phones too
+   (owner, 2026-11-28: 16 px was "too close"). */
+.hero .about-title {
+  margin-bottom: 32px;
+}
+
 .about-columns .call-detail-description {
   margin-bottom: 0;
 }
