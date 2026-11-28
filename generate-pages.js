@@ -641,11 +641,14 @@ const HEADER = buildHeader();
 // It must not start "(function(){var p=location": the build strips scripts that do (duplicate header scripts).
 const FOOTER_LINKS = `<nav class="footer-links" aria-label="Footer"><a href="/archive/">Archive</a><a href="/about/">About</a><a href="/legal/">Legal</a><a href="/feed.xml">RSS</a><a href="/submit/">Submit</a></nav>`;
 const FOOTER_STATE_SCRIPT = `<script>(function(){var h=location.pathname;if(h.slice(-1)!=='/')h+='/';if(h.indexOf('/archive/')===0)h='/archive/';[].forEach.call(document.querySelectorAll('.footer-links a'),function(a){a.classList.toggle('active',a.getAttribute('href')===h)})})()</script>`;
+// The copyright line carries the credit (owner, 2026-11-28): one line on desktop, "© 2026 Monographica. An independent project
+// by HH."; on phones the credit is a line of its own under the copyright, without the full stop after Monographica (style.css).
+const FOOTER_COPY = `<p class="footer-copy">&copy; ${YEAR} Monographica<span class="footer-stop">.</span> <span class="footer-credit">An independent project by <a href="https://hh.sh" target="_blank" rel="noopener">HH</a>.</span></p>`;
 const FOOTER = `<footer class="about-section" id="footer">
       <p class="disclaimer">Information is provided for convenience. Details may change. Always verify them on the official call website.</p>
       ${FOOTER_LINKS}
       ${FOOTER_STATE_SCRIPT}
-      <p class="footer-copy">&copy; ${YEAR} Monographica</p>
+      ${FOOTER_COPY}
     </footer>`;
 function CARDS_SCRIPT(cssVersion) { return `<script src="/shared.js?v=${cssVersion}"></script>\n  <script src="/search-core.js?v=${cssVersion}"></script>\n  <script src="/cards.js?v=${cssVersion}"></script>\n  <script src="/search.js?v=${cssVersion}"></script>`; }
 
@@ -3141,7 +3144,7 @@ const aboutHtml = `<!DOCTYPE html>
   <main>
     <section class="hero">
       <h1>About Open Calls</h1>
-      <p class="subtitle about-intro">Monographica Open Calls is an editorial directory of submission opportunities for photographers and visual artists. The site focuses on exhibitions, grants, residencies, awards, publications, portfolio reviews, and education programs with clear deadlines or rolling application windows.</p>
+      <p class="subtitle about-intro">Monographica Open Calls is an editorial directory of submission opportunities for photographers and visual artists. The site focuses on exhibitions, grants, residencies, awards, publications, portfolio reviews, and education programs with clear deadlines or rolling application windows. Monographica is independently curated and maintained by <a href="https://hh.sh" target="_blank" rel="noopener">HH</a>, a photographer and visual artist.</p>
     </section>
 
     <section class="index-list about-list about-columns">
@@ -4053,7 +4056,7 @@ staleFiles.forEach(f => {
     const lean = html.replace(DATA_JSON_PRELOAD_RE, '').replace(DATA_JSON_FETCH_SCRIPT_RE, '\n');
     if (lean !== html) { html = lean; changed = true; }
     // A kept old page still has the footer of its day; it gets today's (the footer gate below checks every page).
-    const footed = html.replace(/<nav class="footer-links"[\s\S]*?<\/nav>/g, FOOTER_LINKS);
+    const footed = html.replace(/<nav class="footer-links"[\s\S]*?<\/nav>/g, FOOTER_LINKS).replace(/<p class="footer-copy">[\s\S]*?<\/p>/g, FOOTER_COPY);
     if (footed !== html) { html = footed; changed = true; }
   }
 
@@ -4418,7 +4421,8 @@ if (staleFiles.length) {
 }
 
 // === FOOTER GATE — every page with a footer, built or hand-made (index.html, 404.html, organizations/index.html),
-// carries the one footer: Archive · About · Legal · RSS · Submit (owner 2026-11-26 16:02). Redirect stubs have none.
+// carries the one footer: Archive · About · Legal · RSS · Submit (owner 2026-11-26 16:02), and the one copyright line with
+// the credit (2026-11-28). Redirect stubs have none.
 {
   const bad = [];
   let withFooter = 0;
@@ -4431,7 +4435,8 @@ if (staleFiles.length) {
       if (!h.includes('class="footer-links"')) continue;
       withFooter++;
       const navs = h.match(/<nav class="footer-links"[\s\S]*?<\/nav>/g) || [];
-      if (navs.length !== 1 || navs[0] !== FOOTER_LINKS) bad.push(fp);
+      const copies = h.match(/<p class="footer-copy">[\s\S]*?<\/p>/g) || [];
+      if (navs.length !== 1 || navs[0] !== FOOTER_LINKS || copies.length !== 1 || copies[0] !== FOOTER_COPY) bad.push(fp);
     }
   } };
   walk('.');

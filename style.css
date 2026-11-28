@@ -754,6 +754,13 @@ a.call-date:not(.dl-band):hover {
   margin-bottom: 16px;
 }
 
+/* The credit after the copyright: on the same line on desktop; on phones a line of its own under it, 12 px apart as the
+   links above, and the copyright without its full stop (owner, 2026-11-28: "HH" alone on a second line on 360–375 px phones). */
+@media (max-width: 640px) {
+  .footer-stop { display: none; }
+  .footer-credit { display: block; margin-top: 12px; }
+}
+
 /* Footer: links on one line (a <nav>, so the header menu's rules style them too), copyright on its own line under them, so the row
    never splits on a 320 px phone (owner, 2026-11-24). */
 .about-section .footer-links {
