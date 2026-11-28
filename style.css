@@ -1635,30 +1635,12 @@ a.filter-btn {
   }
 }
 
-/* About: the page's sentence is the title (as on the home page); the rest of the intro and the credit run the full width
-   under it (owner, 2026-11-28); the four sections are whole blocks in two columns, two rows of two. */
-.about-intro,
-.about-columns .call-detail-description {
-  text-wrap: pretty;        /* no lone last word where the browser supports it */
-}
-
+/* About: the standard hero (title and subtitle, as every page; no style of its own, owner 2026-11-28); the four sections are
+   whole blocks in two columns, two rows of two. */
 .about-columns .call-detail-description {
   max-width: 34em;          /* 680 px: about 70 characters a line */
-}
-
-/* The About title is a sentence over two paragraphs: held apart from them by the paragraphs' own 32 px, on phones too
-   (owner, 2026-11-28: 16 px was "too close"). */
-.hero .about-title {
-  margin-bottom: 32px;
-}
-
-.about-columns .call-detail-description {
+  text-wrap: pretty;        /* no lone last word where the browser supports it */
   margin-bottom: 0;
-}
-
-/* The credit under the intro, a paragraph of its own (owner, 2026-11-28), the site's 32 px between paragraphs. */
-.about-intro + .about-intro {
-  margin-top: 32px;
 }
 
 .about-columns .about-block:first-child .section-header {
