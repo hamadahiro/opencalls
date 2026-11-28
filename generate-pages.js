@@ -3144,7 +3144,8 @@ const aboutHtml = `<!DOCTYPE html>
   <main>
     <section class="hero">
       <h1>About Open Calls</h1>
-      <p class="subtitle about-intro">Monographica Open Calls is an editorial directory of submission opportunities for photographers and visual artists. The site focuses on exhibitions, grants, residencies, awards, publications, portfolio reviews, and education programs with clear deadlines or rolling application windows. Monographica is independently curated and maintained by <a href="https://hh.sh" target="_blank" rel="noopener">HH</a>, a photographer and visual artist.</p>
+      <p class="subtitle about-intro">Monographica Open Calls is an editorial directory of submission opportunities for photographers and visual artists. The site focuses on exhibitions, grants, residencies, awards, publications, portfolio reviews, and education programs with clear deadlines or rolling application windows.</p>
+      <p class="subtitle about-intro">Independently curated and maintained by <a href="https://hh.sh" target="_blank" rel="noopener">HH</a>, a photographer and visual artist.</p>
     </section>
 
     <section class="index-list about-list about-columns">

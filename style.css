@@ -1636,6 +1636,11 @@ a.filter-btn {
   margin-bottom: 0;
 }
 
+/* The credit under the intro, a paragraph of its own (owner, 2026-11-28), the site's 32 px between paragraphs. */
+.about-intro + .about-intro {
+  margin-top: 32px;
+}
+
 .about-columns .about-block:first-child .section-header {
   padding-top: 0;
 }
