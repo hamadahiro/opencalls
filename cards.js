@@ -30,7 +30,7 @@ function renderSearchDropdown(dropdownEl, wrapEl, groups, onSelect) {
   var html = '';
   keys.forEach(function(groupName) {
     groups[groupName].forEach(function(item) {
-      html += '<div class="search-suggestion" style="padding:10px 20px; cursor:pointer; font-size:var(--fs-tag); color:var(--text); display:flex; justify-content:space-between; align-items:center;" data-type="' + item.type + '" data-value="' + esc(item.value) + '" data-label="' + esc(item.label) + '">';
+      html += '<div class="search-suggestion" data-type="' + item.type + '" data-value="' + esc(item.value) + '" data-label="' + esc(item.label) + '">';
       html += '<span>' + (item.html || esc(item.label)) + '</span>';
       html += '</div>';
     });
@@ -43,10 +43,6 @@ function renderSearchDropdown(dropdownEl, wrapEl, groups, onSelect) {
   dropdownEl.style.pointerEvents = 'none';
   setTimeout(function() { dropdownEl.style.pointerEvents = ''; }, 300);
   dropdownEl.querySelectorAll('.search-suggestion').forEach(function(el) {
-    if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {   // touch screens: no sticky highlight
-      el.addEventListener('mouseenter', function() { el.style.background = 'var(--card-bg)'; });
-      el.addEventListener('mouseleave', function() { el.style.background = ''; });
-    }
     el.addEventListener('mousedown', function(e) {
       e.preventDefault();
       onSelect(el.dataset.type, el.dataset.value, el.dataset.label);

@@ -22,60 +22,66 @@
 
 /* === Colors & Type Scale === */
 :root {
+  /* Two tones of text, no third (2026-11-28 audit: a "muted" grey sat 24 levels from the text grey in dark mode). */
   --text: #555;          /* dimmed: all static text */
-  --text-muted: #999;
-  --text-body: var(--text);
   --link: #111;          /* strong: every link, light mode */
   --bg: #e6e6e6;
-  --card-bg: #EAE7E2;
-  --card-bg-hover: #ddd9d3;
-  --surface: #fff;
-  --surface-hover: rgba(255, 255, 255, 0.9);
+  --card-bg: #EAE7E2;         /* the phone search overlay's row under the pointer */
+  --card-bg-hover: #ddd9d3;   /* the phone search overlay's row picked with the arrow keys */
   --search-bg: #fff;          /* the search bar, its suggestions and the submit form's fields */
   --search-hover: #f0f0f0;    /* a suggestion under the pointer or picked with the arrow keys */
+  /* On those light fields, in both modes: the typed text, the search bar's prompt and its ×, the form's examples
+     (lighter than typed text, owner 2026-11-24). */
+  --field-text: #151515;
+  --field-hint: #5f6368;
+  --field-example: #9b9b9b;
   --border: #ddd;
-  --btn-bg: #111;
+  --btn-bg: #111;             /* buttons, and the prize pill on pages of removed calls */
   --btn-text: #fff;
-  --prize-bg: #111;
-  --prize-text: #fff;
-  --prize-bg-hover: #111;
   --tag-border: rgba(0, 0, 0, 0.2);
   --tag-hover: rgba(0, 0, 0, 0.06);
-  --dots: var(--text);
-  --bg-image: none;
-  /* Type scale: 7 sizes only */
-  --fs-tag: 14px;       /* 1. tags, badges, breadcrumbs, nav, search, dots */
-  --fs-btn: 15px;       /* 2. buttons, filter tabs, mobile-nav, action buttons */
-  --fs-body: 20px;      /* 3. descriptions, subtitle, info grid, footer, index items */
+  /* The only hues: the hand-drawn strokes under deadline dates (see "Deadline on a call page"). */
+  --dl-ending: #9B95D1;
+  --dl-urgent: #F97167;
+  --dl-normal: #B79854;
+  --dl-rolling: #889FAA;
+  --dl-results: #67AA83;   /* closed call, results to come (owner, 2026-11-26: "underline them in green") */
+  /* A word a search found (see "/search/"): its marker, and the word 15% off the text grey towards the link colour. */
+  --hit-c: rgba(0, 0, 0, 0.1);
+  --hit-text: #484848;
+  /* Type scale: 6 sizes only */
+  --fs-tag: 14px;       /* 1. tags, badges, breadcrumbs, nav, footer, dots */
+  --fs-btn: 15px;       /* 2. buttons, filter tabs, search, action buttons */
+  --fs-body: 20px;      /* 3. descriptions, subtitle, info grid, index items, forms */
   --fs-card-title: 22px;/* 4. call card titles */
   --fs-h3: 32px;        /* 5. section headers */
-  --fs-h2: 24px;        /* 6. h2 subtitle */
-  --fs-h1: 48px;        /* 7. h1 hero, detail page title */
+  --fs-h1: 48px;        /* 6. h1 hero, call page title */
+  /* One line height for every serif line at --fs-body: paragraphs, index rows, info rows, form labels, pagination
+     (2026-11-28 audit: 32, 30 and 28 px on desktop; 28 and 27 px on phones). */
+  --lh-body: 32px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --text: #8f8f8f;       /* dimmed: all static text */
-    --text-muted: #777;
-    --text-body: var(--text);
     --link: #f0f0f0;       /* strong: every link, dark mode */
     --bg: #151515;
     --card-bg: #2a2a2a;
     --card-bg-hover: #3a3a3a;
-    --surface: #2a2a2a;
-    --surface-hover: #333;
     --search-bg: #e1e1e1;        /* #fff was too bright on the dark page (owner, 2026-11-25) */
     --search-hover: #d2d2d2;
     --border: #333;
     --btn-bg: #cdcdcd;
     --btn-text: #151515;
-    --prize-bg: #cdcdcd;
-    --prize-text: #111;
-    --prize-bg-hover: #cdcdcd;
     --tag-border: rgba(255, 255, 255, 0.2);
     --tag-hover: rgba(255, 255, 255, 0.08);
-    --dots: var(--text);
-    --bg-image: none;
+    --dl-ending: #51497F;
+    --dl-urgent: #9E181A;
+    --dl-normal: #664C06;
+    --dl-rolling: #3E535D;
+    --dl-results: #325842;
+    --hit-c: rgba(255, 255, 255, 0.11);
+    --hit-text: #a4a4a4;
   }
 
   body {
@@ -83,10 +89,6 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-
-  .call-deadline {
-    opacity: 0.85;
-  }
 }
 
 /* === Reset & Base === */
@@ -97,10 +99,6 @@
 }
 
 html {
-  background-image: var(--bg-image);
-  background-attachment: fixed;
-  background-size: cover;
-  background-position: top right;
   background-color: var(--bg);
 }
 
@@ -216,19 +214,18 @@ nav a.active:hover {
   transform: translateY(-6px) rotate(-45deg);
 }
 
+/* The phone menu (shown only under 641 px, where the phone block places it): its links in the site's large type,
+   Source Serif 4 at the section headings' size, the current page's link in semibold. */
 .mobile-nav {
   display: none;
   flex-direction: column;
-  gap: 0;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 8px 24px;
 }
 
 .mobile-nav a {
-  font-size: var(--fs-tag);
-  letter-spacing: 0.3px;    /* as the desktop menu and the footer links (2026-11-25) */
-  padding: 10px 0;
+  font-family: 'Source Serif 4', serif;
+  font-size: var(--fs-h3);               /* 26 px on phones, 24 px at 380 px and under: the section headings' size */
+  line-height: 1.3;
+  padding: 7px 0;                        /* 48 px from line to line */
   text-decoration: none;
 }
 
@@ -241,7 +238,7 @@ nav a.active:hover {
 }
 
 .mobile-nav a.active {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* Reduced motion: the phone menu opens and closes in one frame. */
@@ -264,7 +261,8 @@ main {
   padding: 120px 0 96px;
 }
 
-.hero h1 {
+.hero h1,
+.call-detail-title {
   font-size: var(--fs-h1);
   font-weight: 400;
   line-height: 1.2;
@@ -280,13 +278,9 @@ main {
 .call-detail-description {
   font-size: var(--fs-body);
   font-weight: 400;
-  color: var(--text-body);
-  line-height: 32px;
+  color: var(--text);
+  line-height: var(--lh-body);
   font-family: 'Source Serif 4', serif;
-}
-
-.subtitle {
-  color: var(--text-body);
 }
 
 .call-detail-description {
@@ -295,7 +289,17 @@ main {
 
 /* Phones: the call description is cut to 6 lines with a "Read more" line under it
    (the inline script after #detailText adds the classes; without it all text shows). */
-.read-more { display: none; }
+.read-more {
+  display: none;            /* phones only: shown under 641 px */
+  font-size: var(--fs-body);
+  font-family: 'Source Serif 4', serif;
+  line-height: var(--lh-body);
+  color: var(--link);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+}
 
 /* === Filters === */
 .filters {
@@ -347,7 +351,7 @@ main {
   display: none;
   background: none;
   border: none;
-  color: #151515;
+  color: var(--field-text);
   cursor: pointer;
   padding: 0 8px 0 16px;
   flex-shrink: 0;
@@ -365,7 +369,7 @@ main {
   font-size: var(--fs-btn);
   font-family: helvetica, sans-serif;
   letter-spacing: 0.3px;
-  color: #151515;
+  color: var(--field-text);
   outline: none;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
@@ -394,7 +398,7 @@ main {
 }
 
 .search-bar::placeholder {
-  color: #5f6368;
+  color: var(--field-hint);
   font-weight: 500;
 }
 
@@ -410,20 +414,23 @@ main {
   z-index: 100;
   background: var(--search-bg);
   --sel-bg: var(--search-hover);   /* search.js paints the arrow-key pick with this */
-  color: #151515;
+  color: var(--field-text);
   box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.12);
   max-height: 320px;
   overflow-y: auto;
 }
 
+/* A suggestion row (cards.js writes the row with no inline style since 2026-11-28; the arrow keys' pick is painted
+   inline with --sel-bg). */
 .search-dropdown .search-suggestion {
-  color: #151515 !important;
-  font-size: var(--fs-btn) !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  cursor: pointer;
+  color: var(--field-text);
+  font-size: var(--fs-btn);
   font-weight: 500;
-}
-
-.search-dropdown .search-suggestion span[style] {
-  color: #151515 !important;
 }
 
 /* The pointer's row is highlighted only where there is a pointer: on a touch screen :hover sticks to the row last
@@ -432,16 +439,6 @@ main {
   .search-dropdown .search-suggestion:hover {
     background: var(--search-hover) !important;
   }
-}
-
-.search-dropdown a[style] {
-  font-size: var(--fs-btn) !important;
-  font-weight: 700;
-  color: #151515 !important;
-}
-
-.search-dropdown a[style]:hover {
-  background: var(--search-hover);
 }
 
 /* The clear button's × is a drawn 14 px cross, not the "×" character: each browser drew the character in its own
@@ -455,7 +452,7 @@ main {
   transform: translateY(-50%);
   background: none;
   border: none;
-  color: var(--text-muted);
+  color: var(--field-hint);   /* on the field, as its prompt: one grey in both modes */
   cursor: pointer;
   padding: 11px 8px;
   line-height: 0;
@@ -524,9 +521,6 @@ main {
 
 .meta-tag {
   height: var(--pill-h);
-}
-
-.meta-tag {
   display: inline-flex;
   align-items: center;
   gap: 3px;
@@ -538,11 +532,7 @@ main {
   color: var(--text);
   white-space: nowrap;
   line-height: 1;
-  letter-spacing: 0.2px;
-}
-
-.meta-tag-truncate {
-  max-width: 100%;
+  letter-spacing: 0.3px;   /* as every other 14px sans-serif line (was 0.2) */
 }
 
 .tag-front {
@@ -576,8 +566,8 @@ a.meta-tag-link:hover {
 }
 
 .meta-tag.call-prize {
-  color: var(--prize-text);
-  background: var(--prize-bg);
+  color: var(--btn-text);
+  background: var(--btn-bg);
 }
 
 .call-prize .pin-icon {
@@ -587,7 +577,7 @@ a.meta-tag-link:hover {
 }
 
 a.meta-tag-link.call-prize:hover {
-  background: var(--prize-bg-hover);
+  background: var(--btn-bg);
 }
 
 /* Cards, version 5: the date opens the description with the call page's stroke; the other facts stand under it as outline chips
@@ -621,10 +611,10 @@ a.call-date:not(.dl-band):hover {
 .empty-state {
   padding: 48px 0;
   text-align: center;
-  color: var(--text-body);
+  color: var(--text);
   font-size: var(--fs-body);
   font-family: 'Source Serif 4', serif;
-  line-height: 32px;
+  line-height: var(--lh-body);
 }
 
 .empty-state a {
@@ -646,9 +636,7 @@ a.call-date:not(.dl-band):hover {
 
 .submit-form label {
   display: block;
-  font-size: var(--fs-body);
-  font-family: 'Source Serif 4', serif;
-  color: var(--text-body);
+  color: var(--text);
   margin-bottom: 6px;
   margin-top: 20px;
 }
@@ -665,7 +653,8 @@ a.call-date:not(.dl-band):hover {
   float: right;
   font-size: var(--fs-tag);
   font-family: helvetica, sans-serif;
-  color: var(--text-muted);
+  letter-spacing: 0.3px;
+  color: var(--text);
 }
 
 .submit-form input,
@@ -679,7 +668,7 @@ a.call-date:not(.dl-band):hover {
 /* Form examples sit lighter than typed text, so a filled field and an empty one
    never look alike (owner, 2026-11-24). The site search keeps .search-bar's colour. */
 .submit-form .search-bar::placeholder {
-  color: #9b9b9b;
+  color: var(--field-example);
   font-weight: 400;
 }
 
@@ -693,9 +682,7 @@ a.call-date:not(.dl-band):hover {
 }
 
 .submit-details summary {
-  font-size: var(--fs-body);
-  font-family: 'Source Serif 4', serif;
-  color: var(--text-body);
+  color: var(--text);
   cursor: pointer;
   list-style: none;
 }
@@ -741,7 +728,7 @@ a.call-date:not(.dl-band):hover {
 }
 
 .submit-rules li::marker {
-  color: var(--text-muted);
+  color: var(--text);
 }
 
 /* === Footer === */
@@ -752,7 +739,6 @@ a.call-date:not(.dl-band):hover {
 
 .about-section p {
   font-size: var(--fs-tag);
-  line-height: 20px;
   color: var(--text);
   font-family: helvetica, sans-serif;
   letter-spacing: 0.3px;
@@ -806,29 +792,11 @@ a.call-date:not(.dl-band):hover {
     padding: 0 16px;
   }
 
-  html {
-    background-image: none;
-  }
-
-  body::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-image: var(--bg-image);
-    background-size: cover;
-    background-position: top right;
-    background-color: var(--bg);
-    z-index: -1;
-  }
-
   :root {
     --fs-body: 18px;
+    --lh-body: 28px;
     --fs-card-title: 20px;
     --fs-h3: 26px;
-    --fs-h2: 22px;
     --fs-h1: 36px;
   }
 
@@ -882,19 +850,6 @@ a.call-date:not(.dl-band):hover {
     transition: clip-path 420ms cubic-bezier(0.33, 1, 0.68, 1), visibility 0s;
   }
 
-  .mobile-nav a {
-    font-family: 'Source Serif 4', serif;
-    font-size: var(--fs-h3);               /* 26 px on phones, 24 px at 380 px and under: the section headings' size */
-    font-weight: 400;
-    letter-spacing: 0;
-    line-height: 1.3;
-    padding: 7px 0;                        /* 48 px from line to line */
-  }
-
-  .mobile-nav a.active {
-    font-weight: 600;
-  }
-
   /* The header row (name, search, ×) stays above the sheet, in place, also while the sheet is still closing. */
   .show-responsive-nav .header-inner,
   .menu-closing .header-inner {
@@ -921,16 +876,6 @@ a.call-date:not(.dl-band):hover {
     margin-bottom: 12px;
   }
 
-  .hero h1.home-h1 {
-    font-size: 28px;
-    line-height: 1.3;
-  }
-
-  .subtitle,
-  .call-description,
-  .call-detail-description {
-    line-height: 28px;
-  }
 
   .call-detail-text.is-collapsed .call-detail-description:first-child {
     display: -webkit-box;
@@ -947,14 +892,6 @@ a.call-date:not(.dl-band):hover {
     display: block;
     padding: 8px 0 0;
     margin-bottom: 32px;
-    font-size: var(--fs-body);
-    font-family: 'Source Serif 4', serif;
-    line-height: 28px;
-    color: var(--link);
-    background: none;
-    border: 0;
-    cursor: pointer;
-    text-align: left;
   }
 
   .call-detail-actions {
@@ -994,43 +931,6 @@ a.call-date:not(.dl-band):hover {
     padding: 32px 0;
   }
 
-  .search-active .search-wrap {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    min-height: 100vh;
-    min-height: 100dvh;
-    z-index: 1000;
-    background: var(--bg);
-    margin: 0;
-    padding: env(safe-area-inset-top, 0) 0 0;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    align-content: flex-start;
-  }
-
-  .search-active .search-back {
-    display: block;
-    color: var(--text);
-  }
-
-  .search-active .search-bar {
-    background: var(--bg);
-    color: var(--text);
-    box-shadow: none;
-    flex: 1;
-    width: auto;
-  }
-
-  .search-active .search-clear {
-    position: static;
-    transform: none;
-    flex-shrink: 0;
-    padding-right: 20px;
-  }
-
   .search-active .search-dropdown {
     --sel-bg: var(--card-bg-hover);   /* the phone overlay is page-coloured, so its pick is a card colour */
     position: static !important;
@@ -1048,25 +948,13 @@ a.call-date:not(.dl-band):hover {
   }
 
   .search-active .search-dropdown .search-suggestion {
-    color: var(--text) !important;
-  }
-
-  .search-active .search-dropdown .search-suggestion span[style] {
-    color: var(--text-muted) !important;
+    color: var(--text);
   }
 
   @media (hover: hover) {
     .search-active .search-dropdown .search-suggestion:hover {
       background: var(--card-bg) !important;
     }
-  }
-
-  .search-active .search-dropdown a[style] {
-    color: var(--text) !important;
-  }
-
-  .search-active .search-dropdown a[style]:hover {
-    background: var(--card-bg);
   }
 }
 
@@ -1081,21 +969,6 @@ a.call-date:not(.dl-band):hover {
 /* === Call Detail Page === */
 .call-detail {
   padding: 120px 0 48px;
-}
-
-.call-detail-title {
-  font-size: var(--fs-h1);
-  font-weight: 400;
-  line-height: 1.2;
-  margin-bottom: 16px;
-  font-family: 'Source Serif 4', serif;
-}
-
-.call-detail-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 24px;
 }
 
 /* The prize line of pills under the title. Since 2026-11-24 the prize is a grid row; these two
@@ -1127,6 +1000,7 @@ a.call-date:not(.dl-band):hover {
 .call-detail-btn {
   font-family: helvetica, sans-serif;
   font-size: var(--fs-btn);
+  line-height: 1.5;         /* a <button> does not inherit it; the <a> buttons have it from body */
   letter-spacing: 0.3px;
   padding: 12px 28px;
   border-radius: 999px;
@@ -1176,8 +1050,6 @@ a.call-date:not(.dl-band):hover {
 }
 
 .info-label {
-  font-size: var(--fs-body);
-  font-family: 'Source Serif 4', serif;
   color: var(--text);
   white-space: nowrap;
   flex-shrink: 0;
@@ -1189,7 +1061,7 @@ a.call-date:not(.dl-band):hover {
   margin: 0 8px;
   min-width: 20px;
   font-size: var(--fs-tag);
-  color: var(--dots);
+  color: var(--text);
 }
 
 .dots::before {
@@ -1198,8 +1070,6 @@ a.call-date:not(.dl-band):hover {
 }
 
 .info-value {
-  font-size: var(--fs-body);
-  font-family: 'Source Serif 4', serif;
   color: var(--text);
   text-align: right;
   overflow-wrap: anywhere;
@@ -1249,22 +1119,7 @@ a.call-date:not(.dl-band):hover {
    higher read as a strikethrough, red most of all). It is a shape (an SVG mask
    filled with the colour), not text-decoration, so Safari and Chrome put it at
    the same height. Its box is 0.58em tall because the stroke fills ~73% of it. */
-:root {
-  --dl-ending: #9B95D1;
-  --dl-urgent: #F97167;
-  --dl-normal: #B79854;
-  --dl-rolling: #889FAA;
-  --dl-results: #67AA83;   /* closed call, results to come (owner, 2026-11-26: "underline them in green") */
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --dl-ending: #51497F;
-    --dl-urgent: #9E181A;
-    --dl-normal: #664C06;
-    --dl-rolling: #3E535D;
-    --dl-results: #325842;
-  }
-}
+/* Its colours: --dl-* in the colour block at the top. */
 .dl-band,
 a.dl-band:hover {
   text-decoration: none;
@@ -1318,34 +1173,28 @@ a.dl-band:hover {
   text-decoration: underline;
 }
 
-.index-item-name {
+/* Every serif line at the body size that is not a paragraph: index rows, browse links, info rows, form labels. */
+.index-item-name,
+.index-item-count,
+.browse-more,
+.browse-see,
+.browse-letters,
+.info-label,
+.info-value,
+.submit-form label,
+.submit-details summary {
   font-size: var(--fs-body);
   font-family: 'Source Serif 4', serif;
+  line-height: var(--lh-body);
 }
 
 
 .index-item-count {
-  font-size: var(--fs-body);
-  font-family: 'Source Serif 4', serif;
   white-space: nowrap;
-}
-
-/* === Results due: one list (owner chose the designer's version 3, 2026-11-26) ===
-   The site's index row — name, dotted leader, value — the value being when results come. */
-.results-list .section-header { scroll-margin-top: 24px; }
-.results-list .section-header:first-child { padding-top: 0; }   /* as the Browse page's first group: no gap under the title */
-/* The words keep their whole width up to 45% of the row (40% under 360 px), so "In November" stays on one line beside a long
-   name; longer words ("Early to mid-December") wrap inside it. A date never splits: its space is &nbsp;. */
-.results-list .index-item-count { flex-shrink: 0; max-width: 45%; white-space: normal; text-align: right; }
-@media (max-width: 359px) {
-  .results-list .index-item-count { max-width: 40%; }
-  .results-list .index-item-name { overflow-wrap: anywhere; }   /* a word wider than the row leaves ("KYOTOGRAPHIE") breaks */
 }
 
 /* === Browse More === */
 .browse-more {
-  font-size: var(--fs-body);
-  font-family: 'Source Serif 4', serif;
   padding: 0 0 48px;
 }
 
@@ -1360,12 +1209,6 @@ a.dl-band:hover {
 /* === Browse: the short index (owner chose option 2, 2026-11-24) === */
 .browse-group:first-child .section-header {
   padding-top: 0;
-}
-
-.browse-see,
-.browse-letters {
-  font-size: var(--fs-body);
-  font-family: 'Source Serif 4', serif;
 }
 
 .browse-see a {
@@ -1413,7 +1256,7 @@ a.dl-band:hover {
 
   .index-list .browse-group .section-header {
     padding: 0;
-    line-height: 42px;    /* the heading and the first row share a baseline */
+    line-height: 44px;    /* the heading and the first row share a baseline (42 with 30 px rows; 44 with --lh-body 32) */
   }
 
   .browse-see {
@@ -1452,13 +1295,9 @@ a.filter-btn {
 .pagination-step,
 .pagination-gap {
   font-size: inherit;       /* links elsewhere in a list are 14px; here every item is the row's serif size */
-  line-height: 28px;
+  line-height: var(--lh-body);
+  letter-spacing: normal;   /* serif: not the 0.3px `nav a` gives the sans-serif navigation */
   white-space: nowrap;
-}
-
-.pagination a {
-  color: var(--link);
-  text-decoration: none;
 }
 
 .pagination a:hover {
@@ -1556,7 +1395,7 @@ a.filter-btn {
   position: relative;
   max-width: 1400px;
   margin: 0 auto;
-  padding: 16px 24px 0;
+  padding-top: 16px;        /* the sides: --gs-pad, under "Bubbles hang" */
 }
 
 .global-search .search-bar {
@@ -1600,18 +1439,11 @@ a.filter-btn {
 
 .global-search .search-clear {
   position: absolute;
-  right: 36px;
   top: 50%;
   transform: translateY(-50%);
   margin-top: 8px;
 }
 
-/* Detail/category-page dropdown: cosmetics come from the shared .search-dropdown
-   rules above; only the wider horizontal inset is page-specific. */
-.global-search-dropdown {
-  left: 24px;
-  right: 24px;
-}
 
 /* === Call Detail Responsive === */
 @media (max-width: 640px) {
@@ -1637,17 +1469,18 @@ a.filter-btn {
     display: block;
   }
 
+  /* The search open full screen: one set of rules for the home page's search (.search-wrap) and every other page's
+     (.global-search); the dropdown's are .search-active .search-dropdown above. (Two copies until 2026-11-28: the bar's
+     padding was 12/44/12/16 px on the home page and 12/16 px elsewhere.) */
+  .search-active .search-wrap,
   .search-active .global-search {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     align-content: flex-start;
-    position: fixed;
     top: 0;
     left: 0;
     right: 0;
-    bottom: 0;
-    max-width: none;
     min-height: 100vh;
     min-height: 100dvh;
     z-index: 1000;
@@ -1656,21 +1489,33 @@ a.filter-btn {
     padding: env(safe-area-inset-top, 0) 0 0;
   }
 
+  .search-active .search-wrap {
+    position: absolute;
+  }
+
+  .search-active .global-search {
+    position: fixed;
+    bottom: 0;
+    max-width: none;
+  }
+
+  .search-active .search-wrap .search-back,
   .search-active .global-search .search-back {
     display: block;
     color: var(--text);
   }
 
+  .search-active .search-wrap .search-bar,
   .search-active .global-search .search-bar {
     background: var(--bg);
     color: var(--text);
     box-shadow: none;
     flex: 1;
     width: auto;
-    font-size: 16px;
     padding: 12px 16px;
   }
 
+  .search-active .search-wrap .search-clear,
   .search-active .global-search .search-clear {
     position: static;
     transform: none;
@@ -1678,9 +1523,6 @@ a.filter-btn {
     margin-top: 0;
     padding-right: 20px;
   }
-
-  /* The dropdown's mobile fullscreen cosmetics come from the shared
-     .search-active .search-dropdown rules in the home media block above. */
 }
 
 /* The contact form's trap field (Formspree's _gotcha): off screen for people, filled only by bots. */
@@ -1700,8 +1542,7 @@ a.filter-btn {
 /* The word itself 15% off the text grey towards the link colour (owner 2026-11-28: "just a little bit lighter in dark
    mode and darker in light mode… not black and white like links, just 10-20%"): light #555 → #484848 (links #111), dark
    #8f8f8f → #a4a4a4 (links #f0f0f0). */
-:root { --hit-c: rgba(0, 0, 0, 0.1); --hit-text: #484848; }
-@media (prefers-color-scheme: dark) { :root { --hit-c: rgba(255, 255, 255, 0.11); --hit-text: #a4a4a4; } }
+/* Its colours: --hit-c and --hit-text in the colour block at the top. */
 .search-hit {
   position: relative;
   z-index: 0;
@@ -1735,8 +1576,8 @@ a.filter-btn {
 .search-correction {
   font-size: var(--fs-body);
   font-family: 'Source Serif 4', serif;
-  line-height: 32px;
-  color: var(--text-body);
+  line-height: var(--lh-body);
+  color: var(--text);
   padding-top: 20px;   /* its letters where a first card title's start: 125.5px under the bar, measured */
 }
 
@@ -1759,7 +1600,7 @@ a.filter-btn {
   }
 
   .search-correction {
-    padding-top: 16px;   /* phones: its letters 120.8px under the bar too, measured */
+    padding-top: 18px;   /* phones: its letters 120.8px under the bar too, measured (16 px with a 32 px line; 28 since 2026-11-28) */
   }
 
   /* The × sits on the bar's middle: half of this page's 8 px top padding (the rule above takes half of 16 px). */

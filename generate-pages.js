@@ -2932,7 +2932,7 @@ const submitHtml = `<!DOCTYPE html>
         </select>
 
         <details class="submit-details">
-          <summary>Add details <span style="color:var(--text-muted)">(optional)</span></summary>
+          <summary>Add details (optional)</summary>
 
           <label for="deadline">Deadline</label>
           <input class="search-bar" type="text" name="deadline" id="deadline" placeholder="e.g. March 15, 2027">
@@ -3054,7 +3054,7 @@ console.log('  Submit page');
         <h3 class="section-header">Message</h3>
         <textarea class="search-bar" name="message" id="message" rows="8" required aria-label="Message"></textarea>
 
-        <label for="email">Your email <span style="color:var(--text-muted)">(only if you want a reply)</span></label>
+        <label for="email">Your email (only if you want a reply)</label>
         <input class="search-bar" type="email" name="email" id="email" autocomplete="email" placeholder="e.g. louis.daguerre@example.com">
 
         <input type="hidden" name="_subject" value="Contact message">
