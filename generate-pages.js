@@ -2914,8 +2914,7 @@ const submitHtml = `<!DOCTYPE html>
 
   <main>
     <section class="hero">
-      <h1>Submit a call</h1>
-      <h2 class="subtitle">Search the site first — most calls sent in are ones we already list. If not, paste a link and add details if you have them.</h2>
+      <h1>Submit an open call for photographers and visual artists</h1>
     </section>
 
     <section class="submit-form">
@@ -2973,6 +2972,7 @@ const submitHtml = `<!DOCTYPE html>
       </div>
       <div class="submit-rules" id="what-gets-listed">
         <h2 class="section-header">What gets listed</h2>
+        <p class="call-detail-description">Before submitting, <a href="/search/">search the site</a> to check whether the call is already listed. Duplicate submissions aren’t needed.</p>
         <p class="call-detail-description submit-rules-lead">I add a call when:</p>
         <ul class="call-detail-description">
           <li>photographers can apply to it themselves, not only through a nomination or an organization;</li>
@@ -3001,8 +3001,7 @@ const submitHtml = `<!DOCTYPE html>
             if (r.ok) {
               document.getElementById('submitForm').style.display = 'none';
               document.getElementById('submitThanks').style.display = '';
-              document.querySelector('.hero h1').textContent = 'Thanks for submitting';
-              document.querySelector('.hero .subtitle').innerHTML = 'I’ll check it against <a href="#what-gets-listed">what gets listed</a> and add it if it fits.';
+              document.querySelector('.hero h1').innerHTML = 'Thanks for submitting. I’ll check it against <a href="#what-gets-listed">what gets listed</a> and add it if it fits.';
             } else {
               btn.textContent = 'Something went wrong, try again';
               btn.style.opacity = '';
