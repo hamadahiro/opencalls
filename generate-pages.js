@@ -3151,11 +3151,11 @@ const aboutHtml = `<!DOCTYPE html>
       </div>
       <div class="about-block">
       <h2 class="section-header">Verification</h2>
-      <p class="call-detail-description">Before publication, details are checked against the official call page where possible. Many detail pages show a "Verified by Monographica" date; that date records the most recent editorial check in the local verification log. Because organizers can change deadlines, fees, juries, or eligibility after publication, each listing links to the official source and asks readers to confirm details before applying.</p>
+      <p class="call-detail-description">Before publication, details are checked against the official call page where possible. Where shown, the "Verified by Monographica" date indicates when the listing was last checked against its official source. Because organizers can change deadlines, fees, juries, or eligibility after publication, each listing links to the official source and asks readers to confirm details before applying.</p>
       </div>
       <div class="about-block">
       <h2 class="section-header">Updates and archives</h2>
-      <p class="call-detail-description">The directory is updated regularly as new calls are found and existing calls are checked. Open calls are shown first across the homepage and browse pages. Closed calls may remain accessible for reference, but expired listings are not promoted as current opportunities.</p>
+      <p class="call-detail-description">The directory is updated regularly as new calls are found and existing calls are checked. Current opportunities take priority across the homepage and browse pages. Closed calls may remain accessible for reference, but expired listings are not promoted as current opportunities.</p>
       </div>
       <div class="about-block">
       <h2 class="section-header">Corrections</h2>
