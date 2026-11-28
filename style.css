@@ -797,7 +797,7 @@ a.call-date:not(.dl-band):hover {
     --lh-body: 28px;
     --fs-card-title: 20px;
     --fs-h3: 26px;
-    --fs-h1: 36px;
+    --fs-h1: 28px;        /* every page title on phones, one size (owner 2026-11-28: 36 px "too big", "i preferred the other smaller text") */
   }
 
   .search-bar {
@@ -962,7 +962,6 @@ a.call-date:not(.dl-band):hover {
   :root {
     --fs-card-title: 18px;
     --fs-h3: 24px;
-    --fs-h1: 28px;
   }
 }
 
