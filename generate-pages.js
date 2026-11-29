@@ -9,7 +9,7 @@ const {
   usStateNames, stateNameToAbbr, validCountries,
   isCallOpen, computeUrgency, slugify, personSlug, nameCase, juryNameSpan, shortenLocation, splitPrizeParts, derivePrizeCategory, derivePrizeCategories,
   deriveRequirementBucket, aiPolicyBucket, shortenFee, feeKind, feePage, feeChipText, feeChip, submitViaLink, submitViaLabel,
-  getCountry, renderTags, renderCardBody, renderInfoGrid, resultsWhen, RESULTS_MONTHS, resultsListed, hasAnnounced, closedResultsText, resultsMonthSlug, resultsText, paginationHtml,
+  getCountry, renderTags, renderCardBody, renderInfoGrid, resultsWhen, RESULTS_MONTHS, resultsListed, hasAnnounced, justAnnounced, JUST_ANNOUNCED_DAYS, closedResultsText, resultsMonthSlug, resultsText, paginationHtml,
   isFree, getState, scoreSimilarity,
   isValidHttpUrl, submitViaIsPlatform,
   TAG_MAX_WORDS, TAG_MAX_CHARS, tagWords, tagFits, cardTagTexts
@@ -3803,18 +3803,9 @@ const archiveFiles = [];
 // Results Today, Results Tomorrow and then the month, as the home page groups deadlines (owner, 2026-11-26: "just filter
 // out ones with result dates and group them like on home page"). Each card's date links to its results month page.
 // Just Announced heads it (owner, 2026-11-28: "first thing to be just announced and then results today, tomorrow… do not
-// show just announced for calls days old"; "lets try 2 days"): the closed calls whose announced artists are recorded and
-// whose results date (the last day the organiser's words allow, or the day "Announced …" names) is today or one of the
-// JUST_ANNOUNCED_DAYS days before, newest first. On the day after that a call leaves the list; its names stay on its page.
-// The card is a results month page's passed card: "Results on Nov 27, 2026", no stroke, linking to its month.
-const JUST_ANNOUNCED_DAYS = 2;
-const justAnnounced = (c, now) => {
-  if (isOpen(c) || !hasAnnounced(c)) return false;
-  const w = resultsWhen(c);
-  if (!w || !w.last) return false;
-  const day = n => { const d = new Date(now.getTime()); d.setDate(d.getDate() - n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
-  return w.last <= day(0) && w.last >= day(JUST_ANNOUNCED_DAYS);
-};
+// show just announced for calls days old"; "lets try 2 days"): shared.js justAnnounced, newest first. On the day after
+// that a call leaves the list; its names stay on its page. The card is a results month page's card: "Results on Nov 27,
+// 2026", linking to its month, with the green stroke for those days (owner, 2026-11-29) and none after.
 const resultsFiles = [];
 const resultsCalls = [];
 const justAnnouncedCalls = [];
@@ -4199,11 +4190,29 @@ if (staleFiles.length) {
       if (section !== 'Just Announced') { other = true; if (want.has(slug)) errs.push(`${f}: /${slug}/ stands under "${section}", not Just Announced`); continue; }
       if (other) errs.push(`${f}: /${slug}/ stands under Just Announced after another heading`);
       if (!want.has(slug)) errs.push(`${f}: /${slug}/ stands under Just Announced but was not just announced`);
-      if (/dl-results/.test(m[3]) || !/^Results /.test(text)) errs.push(`${f}: the Just Announced card of /${slug}/ says "${text}" (${m[3]})`);
+      if (!/dl-results/.test(m[3]) || !/^Results /.test(text)) errs.push(`${f}: the Just Announced card of /${slug}/ says "${text}" (${m[3]}, the green stroke wanted)`);
       got.push(slug);
     }
   }
   if (got.length !== want.size || new Set(got).size !== got.length) errs.push(`Just Announced lists ${got.length} cards for ${want.size} calls`);
+  // The green stroke on a results date, on every results card and every call page's Results row: exactly while the
+  // results are still to come or the call is Just Announced (owner, 2026-11-29: "after that its removed").
+  let strokes = 0;
+  const bySlugJA = new Map(data.calls.map(c => [c.slug || slugify(c.title), c]));
+  for (const f of [...resultsFiles, ...Object.values(resultsMonthFiles).flat()]) {
+    for (const m of fs.readFileSync(f, 'utf8').matchAll(/<h4 class="call-title"><a href="\/([^"]+)\/">[\s\S]*?<\/h4>\s*<p class="call-description"><a href="[^"]*" class="(call-date[^"]*)">([^<]*)<\/a>/g)) {
+      const c = bySlugJA.get(m[1]); if (!c) continue;
+      const r = resultsText(c, now), want = !!(r && r.coming) || justAnnounced(c, now), has = /dl-results/.test(m[2]);
+      if (want !== has) errs.push(`${f}: /${m[1]}/ card "${m[3].replace(/&nbsp;/g, ' ')}" ${has ? 'has' : 'lacks'} the green stroke`); else if (has) strokes++;
+    }
+  }
+  for (const c of data.calls) {
+    if (!c.resultsDate || !resultsMonthSlug(c)) continue;
+    const slug = c.slug || slugify(c.title);
+    const row = (fs.readFileSync(`${slug}/index.html`, 'utf8').match(/<span class="info-label"><a href="\/results\/">Results<\/a><\/span><span class="dots"><\/span><span class="info-value">([\s\S]*?)<\/span><\/div>/) || [, ''])[1];
+    const want = !!closedResultsText(c, now) || justAnnounced(c, now), has = /dl-results/.test(row);
+    if (want !== has) errs.push(`/${slug}/: its Results row ${has ? 'has' : 'lacks'} the green stroke`); else if (has) strokes++;
+  }
   // Each heading once across a list's pages (a page repeats the heading its first card stands under, nothing else).
   for (const [list, files] of [['/results/', resultsFiles], ...Object.entries(resultsMonthFiles).map(([k, f]) => [`/results/${k}/`, f])]) {
     const seq = [];
@@ -4216,7 +4225,7 @@ if (staleFiles.length) {
     errs.slice(0, 20).forEach(e => console.error('  - ' + e));
     process.exit(1);
   }
-  console.log(`  Just Announced gate: ${want.size} call(s) head /results/ (artists recorded, results date in the last ${JUST_ANNOUNCED_DAYS} days)`);
+  console.log(`  Just Announced gate: ${want.size} call(s) head /results/ (artists recorded, results date in the last ${JUST_ANNOUNCED_DAYS} days); ${strokes} green results strokes, each on a date still to come or just announced`);
 }
 
 // === ANNOUNCED GATE: a name on a call is linked, and its page lists that call (owner's rule for every name on a call) ===

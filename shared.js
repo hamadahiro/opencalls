@@ -513,11 +513,12 @@ function cardTagTexts(call) {
 }
 
 // The deadline on a card: the call page's hand-drawn stroke under the words, in the urgency's colour. Closed calls get no stroke.
-// mode 'results' (the cards of a results month page): the results date for every call, its stroke while still to come.
+// mode 'results' (the cards of a results month page): the results date for every call, its stroke while still to come
+// or Just Announced.
 function cardDate(call, u, esc, mode) {
   if (mode === 'results') {
     const r = resultsText(call);
-    if (r) return `<a href="/results/${resultsMonthSlug(call)}/" class="call-date${r.coming ? ' dl-band dl-results' : ''}">${esc(r.text).replace(/ /g, '&nbsp;')}</a>`;
+    if (r) return `<a href="/results/${resultsMonthSlug(call)}/" class="call-date${r.coming || justAnnounced(call) ? ' dl-band dl-results' : ''}">${esc(r.text).replace(/ /g, '&nbsp;')}</a>`;
   }
   const slug = u.deadlineSlug || (call.deadline === 'Continuous' ? 'continuous' : '');
   const results = u.urgencyClass === 'closed' && closedResultsText(call);
@@ -679,6 +680,20 @@ function resultsWhen(call) {
 // The organiser's announced artists are recorded on the call (scripts/announced-import.js): its results are out.
 function hasAnnounced(call) {
   return !!(call && Array.isArray(call.announced) && call.announced.some(g => g && g.names && g.names.length));
+}
+// Just Announced (owner, 2026-11-28: "do not show just announced for calls days old"; "lets try 2 days"): a closed call
+// whose announced artists are recorded and whose results date (the last day the organiser's words allow, or the day
+// "Announced …" names) is today or one of the JUST_ANNOUNCED_DAYS days before. It heads /results/, and for those days its
+// results date carries the green stroke on every page, as a date still to come does (owner, 2026-11-29: "since results
+// are on this page … its date should be also underlined green … after that its removed").
+const JUST_ANNOUNCED_DAYS = 2;
+function justAnnounced(call, now) {
+  if (!call || isCallOpen(call.deadline) || !hasAnnounced(call)) return false;
+  const w = resultsWhen(call);
+  if (!w || !w.last) return false;
+  now = now || new Date();
+  const day = n => { const d = new Date(now.getTime()); d.setDate(d.getDate() - n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  return w.last <= day(0) && w.last >= day(JUST_ANNOUNCED_DAYS);
 }
 // A call is on the Results page when it has closed and its results are still to come: until the last day the organiser's
 // words allow has passed ("Early November": until Nov 10). The page, the cards and the call page use this one rule.
@@ -847,8 +862,9 @@ function renderInfoGrid(call, opts) {
     const listed = !!closedResultsText(call);
     const oneDay = listed && w.kind === 'day' && !/ about /.test(w.label);
     const text = oneDay ? new Date(w.day + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : call.resultsDate;
+    const green = listed || justAnnounced(call);   // the cards' stroke: still to come, or Just Announced
     const val = !month ? infoVal(call.resultsDate)
-      : `<a href="/results/${month}/"${listed ? ' class="dl-band dl-results"' : ''} title="${esc(call.resultsDate)}">${infoVal(text)}</a>`;
+      : `<a href="/results/${month}/"${green ? ' class="dl-band dl-results"' : ''} title="${esc(call.resultsDate)}">${infoVal(text)}</a>`;
     rows.push(infoRow('<a href="/results/">Results</a>', val));
   }
 
@@ -990,6 +1006,6 @@ if (typeof module !== 'undefined' && module.exports) {
     isFree, getState, scoreSimilarity,
     isValidHttpUrl, submitViaIsPlatform,
     TAG_MAX_WORDS, TAG_MAX_CHARS, tagWords, tagFits, eligibilityTag, prizeTag, tagLocation, cardTagTexts,
-    resultsWhen, RESULTS_MONTHS, resultsListed, hasAnnounced, closedResultsText, resultsMonthSlug, resultsText, paginationHtml
+    resultsWhen, RESULTS_MONTHS, resultsListed, hasAnnounced, justAnnounced, JUST_ANNOUNCED_DAYS, closedResultsText, resultsMonthSlug, resultsText, paginationHtml
   };
 }
