@@ -2779,7 +2779,12 @@ const sortedResultsMonths = Object.keys(resultsMonthGroups).sort((a, b) => {
   const ga = resultsMonthGroups[a], gb = resultsMonthGroups[b];
   return (ga.year - gb.year) || (ga.month - gb.month);
 });
-const resultsOrder = (a, b) => resultsWhen(a).last.localeCompare(resultsWhen(b).last) || b.deadline.localeCompare(a.deadline) || a.title.localeCompare(b.title);
+// Results order under each heading once: today's named days, tomorrow's, then the months in turn, each by the last day the
+// words allow (2026-11-29: "end of November" calls, whose last day is tomorrow, sorted in among tomorrow's named days, and
+// "Results Tomorrow" and "November 2026" alternated six times on a page). resultsSection is defined below; this runs later.
+const resultsRank = c => { const s = resultsSection(c); return s === 'Results Today' ? 0 : s === 'Results Tomorrow' ? 1 : 2; };
+const resultsOrder = (a, b) => (resultsRank(a) - resultsRank(b)) || (resultsRank(a) === 2 ? resultsWhen(a).month.localeCompare(resultsWhen(b).month) : 0)
+  || resultsWhen(a).last.localeCompare(resultsWhen(b).last) || b.deadline.localeCompare(a.deadline) || a.title.localeCompare(b.title);
 const resultsMonthLive = g => g.calls.some(c => isOpen(c) || resultsListed(c));
 // The headings of a results list (/results/ and its months): Results Today, Results Tomorrow, then the month.
 const resultsSectionNow = new Date();
@@ -4199,6 +4204,13 @@ if (staleFiles.length) {
     }
   }
   if (got.length !== want.size || new Set(got).size !== got.length) errs.push(`Just Announced lists ${got.length} cards for ${want.size} calls`);
+  // Each heading once across a list's pages (a page repeats the heading its first card stands under, nothing else).
+  for (const [list, files] of [['/results/', resultsFiles], ...Object.entries(resultsMonthFiles).map(([k, f]) => [`/results/${k}/`, f])]) {
+    const seq = [];
+    for (const f of files || []) for (const m of fs.readFileSync(f, 'utf8').matchAll(/<h3 class="section-header">([^<]*)<\/h3>/g)) if (seq[seq.length - 1] !== m[1]) seq.push(m[1]);
+    const twice = seq.filter((h, i) => seq.indexOf(h) !== i);
+    if (twice.length) errs.push(`${list}: heading(s) ${[...new Set(twice)].map(h => `"${h}"`).join(', ')} stand twice — ${seq.join(' / ')}`);
+  }
   if (errs.length) {
     console.error(`\nFATAL: JUST ANNOUNCED — ${errs.length} problem(s):`);
     errs.slice(0, 20).forEach(e => console.error('  - ' + e));
