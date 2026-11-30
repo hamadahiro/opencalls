@@ -260,6 +260,40 @@ stays on the detail page.
 - If the source uses promotional language, translate it to factual: "world-renowned jury" → list the jurors with their actual roles.
 - Cross-check numbers (prize amount, edition number, deadlines) against data.json. If they conflict, the official site wins.
 
+## Facts — one value, settled (owner, 2026-11-30)
+
+On November 30 a read of every call found 184 factual errors that no job had caught: a summary closing on October 15
+while the deadline was October 18, 14 jurors in the prose and 13 in the description, prizes adding up to $4,025 under a
+$4,000 total, "November 31", a Friday that was a Wednesday, one call listed twice. The owner: "if factual mistakes are
+real then change them".
+
+Before you save a call, read its title, summary, description, every prose paragraph, prize, fee, additionalFees,
+requirements, eligibility, jury, deadline and resultsDate together. Every date, weekday, amount, count, age, edition,
+name and place in them must agree with each other and with the official page.
+
+- **Our fields disagree with each other:** the official page decides, and every field says that.
+- **The organizer's own pages disagree:** settle it. Never print both values and never write the disagreement into a
+  public text.
+  - A later-dated source or a stated extension beats an earlier one.
+  - The page where artists submit or pay (entry platform, form, terms) beats a general information page for deadline,
+    fee, eligibility and requirements.
+  - Still undecided: the deadline and the text take the earlier date (an artist who meets it meets both), the fee is
+    what the checkout charges, eligibility is the narrower one.
+  - A number that changes nothing for an applicant (founding year, edition, follower count) and that no source settles
+    is cut.
+  - Write what disagreed and which source you followed in verifyNote, one line.
+- **A date that does not exist, or a weekday that is not that date's**, printed by the organizer: use the date another
+  of its pages gives; else drop the weekday, or write only what is certain ("to the end of November 2027").
+- **Sums:** never print a total that the listed items do not add up to.
+- **One call is one listing.** Two listings of one call: keep the one whose url is the call page and whose text is
+  fuller (else the older dateAdded) and run `node scripts/duplicate.js remove <other-slug> --keep <kept-slug>`; it
+  removes the row and sends its old address to the kept one. Two different calls the build takes for one:
+  `node scripts/duplicate.js distinct <slug> <slug>`.
+
+[build] The FACT GATE refuses a date that does not exist, a weekday that does not match its date, a summary whose
+"closes" or "deadline" date is not the deadline field, and two listings with the same url or organizer, the same deadline
+and the same title words.
+
 ## Tone calibration — examples
 
 **Bad** (the kind we just reverted on Hopper Prize):
