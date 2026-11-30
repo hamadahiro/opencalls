@@ -556,7 +556,7 @@ function resultsText(call, now) {
   // be announced"; "same as we say Closed, we dont say Closed on 26th November"). The call page keeps the date.
   if (w.kind === 'announced' || hasAnnounced(call)) return { text: 'Results announced', coming: false };
   const coming = w.last >= today;
-  if (coming && w.kind === 'day' && !/ about /.test(w.label)) {
+  if (coming && w.kind === 'day' && !/ around /.test(w.label)) {
     const d = new Date(w.day + 'T00:00:00');
     const n = calendarDaysBetween(now, d);
     if (n <= 0) return { text: 'Results today', coming };
@@ -565,7 +565,7 @@ function resultsText(call, now) {
     return { text: 'Results on ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }), coming };
   }
   // A named day already passed, nothing recorded: the absolute form, as a far date reads.
-  if (w.day && w.kind === 'day' && !/ about /.test(w.label))
+  if (w.day && w.kind === 'day' && !/ around /.test(w.label))
     return { text: 'Results on ' + new Date(w.day + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }), coming };
   const y = w.month.slice(0, 4);
   return { text: /\d{4}$/.test(w.label) ? w.label : /\d$/.test(w.label) ? w.label + ', ' + y : w.label + ' ' + y, coming };
@@ -605,7 +605,7 @@ function renderTags(call, opts) {
 // month (a season, "Rolling"). last: the last day the words allow — the date itself (a range, a week, "by": its end);
 // early: the 10th; mid: the 20th; first to fourth week: the 7th, 14th, 21st, 28th; a month, late, end of: its last day. kind: day, range, month, part (early/mid/late/end of), by, relative (computed from the deadline or a date).
 // label: the card's words — "Results Dec 15", "Results Dec 11–13", "Results by Dec 1", "Results in December",
-// "Results late December", "Results about Dec 9".
+// "Results late December", "Results around Dec 9".
 const RESULTS_MONTHS = ['january','february','march','april','may','june','july','august','september','october','november','december'];
 function resultsWhen(call) {
   const t = call && call.resultsDate;
@@ -630,7 +630,7 @@ function resultsWhen(call) {
   if ((x = l.match(/^(\d{4})-(\d{2})-(\d{2})$/))) return out('day', +x[1], +x[2], +x[3], 'Results ' + SHORT[+x[2] - 1] + ' ' + +x[3]);
   const approx = /^(?:on or about |around |approximately |approx\\.? )/.test(l) || /^[~≈]/.test(String(t).trim());
   if ((x = l.match(re('(?:on or about |around |approximately |approx\\.? )?' + M + ' (\\d{1,2})(?:st|nd|rd|th)?,? (\\d{4})'))))
-    return out('day', +x[3], MON[x[1]], +x[2], 'Results ' + (approx ? 'about ' : '') + SHORT[MON[x[1]] - 1] + ' ' + +x[2]);
+    return out('day', +x[3], MON[x[1]], +x[2], 'Results ' + (approx ? 'around ' : '') + SHORT[MON[x[1]] - 1] + ' ' + +x[2]);
   if ((x = l.match(re('(\\d{1,2}) ' + M + ',? (\\d{4})')))) return out('day', +x[3], MON[x[2]], +x[1], 'Results ' + SHORT[MON[x[2]] - 1] + ' ' + +x[1]);
   if ((x = l.match(re(M + ' (\\d{1,2})\\s?[–-]\\s?(?:' + M + ' )?(\\d{1,2}),? (\\d{4})')))) {
     const m2 = x[3] ? MON[x[3]] : MON[x[1]];
@@ -666,7 +666,7 @@ function resultsWhen(call) {
     r.setUTCDate(r.getUTCDate() + Math.round(n * UNIT(u))); return r;
   };
   const byDate = (d) => out('relative', d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), 'Results by ' + SHORT[d.getUTCMonth()] + ' ' + d.getUTCDate());
-  const fromDate = (kind, d) => out(kind, d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), 'Results about ' + SHORT[d.getUTCMonth()] + ' ' + d.getUTCDate());
+  const fromDate = (kind, d) => out(kind, d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), 'Results around ' + SHORT[d.getUTCMonth()] + ' ' + d.getUTCDate());
   // "Within 2 weeks of the deadline", "Within 2–3 weeks of deadline" (the later end), "Within a week of the deadline"
   if ((x = l.match(/^within (?:(\d+|one|two|three|four|six)\s?[–-]\s?)?(\d+|a|one|two|three|four|six) (days?|weeks?|working days?|business days|months?) (?:of|after) (?:the )?(?:deadline|close|closing|submission deadline)$/))
       && /^\d{4}-\d{2}-\d{2}$/.test(call.deadline || ''))
@@ -864,7 +864,7 @@ function renderInfoGrid(call, opts) {
   if (call.resultsDate) {
     const month = resultsMonthSlug(call), w = resultsWhen(call);
     const listed = !!closedResultsText(call);
-    const oneDay = listed && w.kind === 'day' && !/ about /.test(w.label);
+    const oneDay = listed && w.kind === 'day' && !/ around /.test(w.label);
     const text = oneDay ? new Date(w.day + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : call.resultsDate;
     const green = listed || justAnnounced(call);   // the cards' stroke: still to come, or Just Announced
     const val = !month ? infoVal(call.resultsDate)
