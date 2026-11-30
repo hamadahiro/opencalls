@@ -284,7 +284,8 @@ name and place in them must agree with each other and with the official page.
     is cut.
   - Write what disagreed and which source you followed in verifyNote, one line.
 - **A date that does not exist, or a weekday that is not that date's**, printed by the organizer: use the date another
-  of its pages gives; else drop the weekday, or write only what is certain ("to the end of November 2027").
+  of its pages gives; else drop the weekday, or write only what is certain ("to the end of November 2027"). A deadline
+  whose weekday and date disagree ("Friday, December 6, 2026", a Sunday) takes the earlier reading (Friday, December 4).
 - **Sums:** never print a total that the listed items do not add up to.
 - **One call is one listing.** Two listings of one call: keep the one whose url is the call page and whose text is
   fuller (else the older dateAdded) and run `node scripts/duplicate.js remove <other-slug> --keep <kept-slug>`; it
