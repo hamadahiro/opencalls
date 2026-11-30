@@ -4074,7 +4074,7 @@ staleFiles.forEach(f => {
     const lean = html.replace(DATA_JSON_PRELOAD_RE, '').replace(DATA_JSON_FETCH_SCRIPT_RE, '\n');
     if (lean !== html) { html = lean; changed = true; }
     // A kept old page still has the footer of its day; it gets today's (the footer gate below checks every page).
-    const footed = html.replace(/\s*<p class="disclaimer">[\s\S]*?<\/p>/g, '').replace(/<nav class="footer-links"[\s\S]*?<\/nav>/g, FOOTER_LINKS).replace(/<p class="footer-copy">[\s\S]*?<\/p>/g, FOOTER_COPY)
+    const footed = html.replace(/\s*<p class="disclaimer">[\s\S]*?<\/p>/g, '').replace(/placeholder="Search calls and opportunities&hellip;"/g, 'placeholder="Search open calls&hellip;"').replace(/<nav class="footer-links"[\s\S]*?<\/nav>/g, FOOTER_LINKS).replace(/<p class="footer-copy">[\s\S]*?<\/p>/g, FOOTER_COPY)
       .replace(/<nav>\s*<a href="\/" class="nav-link"[\s\S]*?<\/nav>/, HEADER_NAV).replace(/<div class="mobile-nav"[\s\S]*?<\/div>/, MOBILE_NAV);
     if (footed !== html) { html = footed; changed = true; }
   }
