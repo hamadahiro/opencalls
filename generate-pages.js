@@ -628,7 +628,7 @@ function buildHeader() {
   </header>
   <div class="global-search" id="globalSearchWrap">
     <button class="search-back" id="globalSearchBack" type="button" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" width="20" height="20"><path d="M15 19l-7-7 7-7"/></svg></button>
-    <input type="text" class="search-bar" id="globalSearchInput" placeholder="Search calls and opportunities&hellip;" aria-label="Search open calls" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+    <input type="text" class="search-bar" id="globalSearchInput" placeholder="Search open calls&hellip;" aria-label="Search open calls" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
     <button class="search-clear" id="globalSearchClear" type="button" aria-label="Clear search"><svg viewBox="0 0 14 14" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg></button>
     <div id="globalSearchDropdown" class="global-search-dropdown search-dropdown"></div>
   </div>
@@ -650,7 +650,7 @@ const FOOTER_STATE_SCRIPT = `<script>(function(){var h=location.pathname;if(h.sl
 // by HH."; on phones the credit is a line of its own under the copyright, without the full stop after Monographica (style.css).
 const FOOTER_COPY = `<p class="footer-copy">&copy; ${YEAR} Monographica<span class="footer-stop">.</span> <span class="footer-credit">An independent project by <a href="https://hh.sh" target="_blank" rel="noopener">HH</a>.</span></p>`;
 const FOOTER = `<footer class="about-section" id="footer">
-      <p class="disclaimer">Information is provided for convenience. Details may change. Always verify them on the official call website.</p>
+      
       ${FOOTER_LINKS}
       ${FOOTER_STATE_SCRIPT}
       ${FOOTER_COPY}
@@ -813,7 +813,7 @@ function metaDescription(call) {
   const deadline = call.deadline === 'Continuous' ? 'Rolling deadline.' : `Deadline: ${formatDeadline(call.deadline)}.`;
   const maxLen = 157 - deadline.length - 1;
   const first = desc.split('. ').slice(0, 2).join('. ');
-  const trimmed = first.length > maxLen ? first.substring(0, maxLen - 3) + '...' : (first.endsWith('.') ? first : first + '.');
+  const trimmed = first.length > maxLen ? first.substring(0, first.lastIndexOf(' ', maxLen - 2) > 0 ? first.lastIndexOf(' ', maxLen - 2) : maxLen - 1).replace(/[,;:—–-]\s*$/, '') + '…' : (first.endsWith('.') ? first : first + '.');
   return escapeHtml(trimmed + ' ' + deadline);
 }
 
@@ -924,13 +924,13 @@ function monthSection(u) {
 
 function openSection(c, u) {
   if (c.deadline === 'Continuous') return 'Continuous';
-  if (u.daysLeft === 0) return 'Ending Today';
-  if (u.daysLeft === 1) return 'Ending Tomorrow';
+  if (u.daysLeft === 0) return 'Ending today';
+  if (u.daysLeft === 1) return 'Ending tomorrow';
   return monthSection(u);
 }
 
 function pastSection(c, u) {
-  return u.daysLeft === -1 ? 'Ended Yesterday' : monthSection(u);
+  return u.daysLeft === -1 ? 'Ended yesterday' : monthSection(u);
 }
 
 function chunkCalls(calls) {
@@ -1345,12 +1345,12 @@ data.calls.forEach(call => {
 
 // === Category landing pages ===
 const categories = {
-  'photography': { title: 'Photography Open Calls', desc: 'Competitions, awards, and call for entries for photographers worldwide. Submit your work to juried exhibitions, contests, and portfolio reviews.'},
-  'exhibition': { title: 'Exhibition Open Calls', desc: 'Call for entries for group and solo exhibitions worldwide. Gallery shows, curated exhibitions, and art fair opportunities for visual artists.'},
-  'grant': { title: 'Grants for Photographers & Visual Artists', desc: 'Funding opportunities for photographers and visual artists. Project grants, production funds, and artist support programs — apply now.'},
-  'residency': { title: 'Artist Residencies for Photographers', desc: 'Residency programs for photographers and visual artists worldwide. Studio residencies, international programs, and creative retreats.'},
-  'zine': { title: 'Zine & Photobook Open Calls', desc: 'Submit to photobook prizes, zine publications, and dummy awards. Publishing opportunities for photographers and visual artists.'},
-  'education': { title: 'Photography Workshops & Education', desc: 'Workshops, masterclasses, mentoring programs, and educational opportunities for photographers and visual artists worldwide.'}
+  'photography': { title: 'Photography Open Calls', desc: 'Competitions, awards and calls for entries for photographers worldwide: juried exhibitions, contests and portfolio reviews.'},
+  'exhibition': { title: 'Exhibition Open Calls', desc: 'Calls for entries for group and solo exhibitions worldwide: gallery shows, curated exhibitions and art fairs for visual artists.'},
+  'grant': { title: 'Grants for Photographers & Visual Artists', desc: 'Funding for photographers and visual artists: project grants, production funds and artist support programs.'},
+  'residency': { title: 'Artist Residencies for Photographers', desc: 'Residency programs for photographers and visual artists worldwide: studio residencies, international programs and retreats.'},
+  'zine': { title: 'Zine & Photobook Open Calls', desc: 'Photobook prizes, zine publications and dummy awards for photographers and visual artists.'},
+  'education': { title: 'Photography Workshops & Education', desc: 'Workshops, masterclasses and mentoring programs for photographers and visual artists worldwide.'}
 };
 
 Object.entries(categories).forEach(([cat, info]) => {
@@ -1410,7 +1410,7 @@ const filterPages = [
     slug: 'fees/entry-fee',
     feeKey: 'entry-fee',
     title: 'Open Calls with Entry Fees',
-    desc: 'Open calls with entry fees. Competitions, exhibitions, and submissions for photographers and visual artists. A fee marked * has additional fees, listed on the call page.'
+    desc: 'Open calls with entry fees. Competitions and exhibitions for photographers and visual artists. A fee marked * has additional fees, listed on the call page.'
   }
 ];
 
@@ -1461,20 +1461,20 @@ ${buildStaticCallList(fpCalls)}
 // INDEX RULE: the count is what the page lists (all calls), not just the open ones.
 const feeIndexItems = buildIndexItems([
   { href: '/fees/free/', label: 'Free', ...listStats(data.calls.filter(feeFilters['free'])) },
-  { href: '/fees/free-entry/', label: 'Free Entry, Additional Fees', ...listStats(data.calls.filter(feeFilters['free-entry'])) },
-  { href: '/fees/entry-fee/', label: 'Entry Fee', ...listStats(data.calls.filter(feeFilters['entry-fee'])) }
+  { href: '/fees/free-entry/', label: 'Free entry, additional fees', ...listStats(data.calls.filter(feeFilters['free-entry'])) },
+  { href: '/fees/entry-fee/', label: 'Entry fee', ...listStats(data.calls.filter(feeFilters['entry-fee'])) }
 ], { sort: 'given' });   // Free, Free entry, Entry fee: from nothing to pay to paying (owner, 2026-11-25)
 const feesIndexHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
-  ${HEAD({ title: `Open Calls by Entry Fee ${YEAR}`, description: 'Browse open calls by entry fee. Find free open calls with no submission fee, or paid competitions for photographers and visual artists.', canonical: `${SITE}/fees`, jsonLd: collectionPageLd(`Open Calls by Entry Fee ${YEAR}`, "Browse open calls by entry fee.", `${SITE}/fees/`), cssVersion, robots: 'noindex, follow' })}
+  ${HEAD({ title: `Open Calls by Entry Fee ${YEAR}`, description: 'Browse open calls by entry fee. Find free open calls or paid competitions for photographers and visual artists.', canonical: `${SITE}/fees`, jsonLd: collectionPageLd(`Open Calls by Entry Fee ${YEAR}`, "Browse open calls by entry fee.", `${SITE}/fees/`), cssVersion, robots: 'noindex, follow' })}
 </head>
 <body>
 
   ${buildHeader()}
 
   <main>
-    ${buildHero('', 'Fees', 'Browse open calls by entry fee. Find free submissions or paid competitions.')}
+    ${buildHero('', 'Fees', 'Browse open calls by entry fee.')}
 
     <section class="index-list" id="indexList">
 ${feeIndexItems}    </section>
@@ -1494,37 +1494,37 @@ console.log(`  Fees index page`);
 
 // === Eligibility pages ===
 const eligibilityGroups = {
-  'women': { short: 'Women', title: 'Open Calls for Women Photographers', desc: 'Open calls, grants, and awards exclusively for women, nonbinary, and gender-diverse photographers and visual artists.' },
-  'non-binary': { short: 'Non-binary', title: 'Open Calls for Non-binary Photographers', desc: 'Open calls, grants, and awards open to non-binary and gender-diverse photographers and visual artists.' },
-  'united-states': { short: 'United States', title: 'US-Only Open Calls', desc: 'Open calls restricted to photographers and artists based in the United States. Exhibitions, grants, residencies, and competitions for US-based artists.' },
-  'europe': { short: 'Europe', title: 'Europe-Only Open Calls', desc: 'Open calls restricted to photographers and artists based in Europe. Exhibitions, grants, residencies, and competitions for European artists.' },
-  'europe-mediterranean': { short: 'Europe & Mediterranean', title: 'Open Calls for Europe & the Mediterranean', desc: 'Open calls restricted to photographers and artists based in Europe or in a country bordering the Mediterranean. Grants, residencies, exhibitions, and awards across the basin.' },
-  'italy': { short: 'Italy', title: 'Italy-Only Open Calls', desc: 'Open calls restricted to photographers and artists based in Italy. Exhibitions, grants, residencies, and competitions for Italian artists.' },
-  'emerging': { short: 'Emerging Artists', title: 'Open Calls for Emerging Artists', desc: 'Open calls, grants, and awards specifically for emerging, early-career, and student photographers and visual artists.' },
-  'under-25': { short: 'Under 25', title: 'Open Calls for Under 25', desc: 'Open calls with age restrictions for photographers and artists under 25. Grants, exhibitions, awards, and emerging talent opportunities.' },
-  'under-30': { short: 'Under 30', title: 'Open Calls for Under 30', desc: 'Open calls with age restrictions for photographers and artists under 30. Grants, exhibitions, awards, and emerging talent opportunities.' },
-  'under-35': { short: 'Under 35', title: 'Open Calls for Under 35', desc: 'Open calls with age restrictions for photographers and artists under 35. Grants, exhibitions, awards, and emerging talent opportunities.' },
-  'under-40': { short: 'Under 40', title: 'Open Calls for Under 40', desc: 'Open calls with age restrictions for photographers and artists under 40. Grants, exhibitions, awards, and mid-career opportunities.' },
-  'under-45': { short: 'Under 45', title: 'Open Calls for Under 45', desc: 'Open calls with age restrictions for photographers and artists under 45. Grants, exhibitions, awards, and mid-career opportunities.' },
-  'lgbtq': { short: 'LGBTQ+', title: 'LGBTQ+ Open Calls', desc: 'Open calls, exhibitions, and awards for LGBTQ+ photographers and visual artists. Queer-focused grants, residencies, and competitions.' },
-  'analog-photography': { short: 'Analog & Film', title: 'Analog & Film Photography Open Calls', desc: 'Open calls exclusively for analog, film, and non-digital photography. Exhibitions, awards, and publications for film and darkroom photographers.' },
-  'alternative-process': { short: 'Alternative Process', title: 'Alternative Process Open Calls', desc: 'Open calls for alternative and historic photographic processes — cyanotype, anthotype, wet plate, and more.' },
-  'professional': { short: 'Professional', title: 'Professional Photographers Only', desc: 'Open calls restricted to professional photographers. Juried exhibitions, industry awards, and competitions requiring professional credentials.' },
-  'membership-required': { short: 'Membership Required', title: 'Membership Required', desc: 'Open calls that require membership or subscription to the organizing body. Exhibitions and awards from photography societies and associations.' },
-  'puerto-rico': { short: 'Puerto Rico', title: 'Puerto Rico Focus', desc: 'Open calls for projects related to Puerto Rico and its diaspora. Exhibitions, grants, and awards celebrating Puerto Rican art and culture.' },
-  'asian-american': { short: 'Asian American', title: 'Asian American Focus', desc: 'Open calls for projects exploring Asian American identity and experience. Exhibitions, grants, and awards for Asian American photographers.' },
-  'south-asian': { short: 'South Asian', title: 'South Asian Focus', desc: 'Open calls for projects related to South Asian art and culture. Exhibitions, grants, and awards for South Asian photographers and artists.' },
-  'african-diaspora': { short: 'African Diaspora', title: 'African Diaspora Focus', desc: 'Open calls for projects by or about African and diaspora artists. Exhibitions, grants, and awards celebrating African diaspora photography.' },
-  'black': { short: 'Black Artists', title: 'Open Calls for Black Artists', desc: 'Open calls, exhibitions, and awards for Black photographers and visual artists. Grants, residencies, and competitions celebrating Black artistry.' },
-  'neurodivergent-disabled': { short: 'Neurodivergent & Disabled', title: 'Open Calls for Neurodivergent & Disabled Artists', desc: 'Open calls, publications, and awards for neurodivergent, disabled, and chronically ill photographers and visual artists.' },
-  'immigrant': { short: 'Immigrant Artists', title: 'Open Calls for Immigrant Artists', desc: 'Open calls, exhibitions, and awards for immigrant photographers and visual artists born outside their country of residence.' },
-  'jewish': { short: 'Jewish Community', title: 'Open Calls for Jewish Artists', desc: 'Open calls, exhibitions, and awards for photographers and visual artists with connections to Jewish culture and community.' },
+  'women': { short: 'Women', title: 'Open Calls for Women Photographers', desc: 'Open calls, grants and awards exclusively for women, nonbinary and gender-diverse photographers and visual artists.' },
+  'non-binary': { short: 'Non-binary', title: 'Open Calls for Non-binary Photographers', desc: 'Open calls, grants and awards open to non-binary and gender-diverse photographers and visual artists.' },
+  'united-states': { short: 'United States', title: 'US-Only Open Calls', desc: 'Open calls restricted to photographers and artists based in the United States.' },
+  'europe': { short: 'Europe', title: 'Europe-Only Open Calls', desc: 'Open calls restricted to photographers and artists based in Europe.' },
+  'europe-mediterranean': { short: 'Europe & Mediterranean', title: 'Open Calls for Europe & the Mediterranean', desc: 'Open calls restricted to photographers and artists based in Europe or in a country bordering the Mediterranean.' },
+  'italy': { short: 'Italy', title: 'Italy-Only Open Calls', desc: 'Open calls restricted to photographers and artists based in Italy.' },
+  'emerging': { short: 'Emerging artists', title: 'Open Calls for Emerging Artists', desc: 'Open calls, grants and awards specifically for emerging, early-career and student photographers and visual artists.' },
+  'under-25': { short: 'Under 25', title: 'Open Calls for Artists Under 25', desc: 'Open calls with age restrictions for photographers and artists under 25.' },
+  'under-30': { short: 'Under 30', title: 'Open Calls for Artists Under 30', desc: 'Open calls with age restrictions for photographers and artists under 30.' },
+  'under-35': { short: 'Under 35', title: 'Open Calls for Artists Under 35', desc: 'Open calls with age restrictions for photographers and artists under 35.' },
+  'under-40': { short: 'Under 40', title: 'Open Calls for Artists Under 40', desc: 'Open calls with age restrictions for photographers and artists under 40.' },
+  'under-45': { short: 'Under 45', title: 'Open Calls for Artists Under 45', desc: 'Open calls with age restrictions for photographers and artists under 45.' },
+  'lgbtq': { short: 'LGBTQ+', title: 'LGBTQ+ Open Calls', desc: 'Open calls, exhibitions and awards for LGBTQ+ photographers and visual artists.' },
+  'analog-photography': { short: 'Analog & film', title: 'Analog & Film Photography Open Calls', desc: 'Open calls exclusively for analog, film and non-digital photography.' },
+  'alternative-process': { short: 'Alternative process', title: 'Alternative Process Open Calls', desc: 'Open calls for alternative and historic photographic processes — cyanotype, anthotype, wet plate and more.' },
+  'professional': { short: 'Professional', title: 'Professional Photographers Only', desc: 'Open calls restricted to professional photographers.' },
+  'membership-required': { short: 'Membership required', title: 'Membership Required', desc: 'Open calls that require membership or subscription to the organizing body.' },
+  'puerto-rico': { short: 'Puerto Rico', title: 'Puerto Rico Focus', desc: 'Open calls for projects related to Puerto Rico and its diaspora.' },
+  'asian-american': { short: 'Asian American', title: 'Asian American Focus', desc: 'Open calls for projects exploring Asian American identity and experience.' },
+  'south-asian': { short: 'South Asian', title: 'South Asian Focus', desc: 'Open calls for projects related to South Asian art and culture.' },
+  'african-diaspora': { short: 'African diaspora', title: 'African Diaspora Focus', desc: 'Open calls for projects by or about African and diaspora artists.' },
+  'black': { short: 'Black artists', title: 'Open Calls for Black Artists', desc: 'Open calls, exhibitions and awards for Black photographers and visual artists.' },
+  'neurodivergent-disabled': { short: 'Neurodivergent & disabled', title: 'Open Calls for Neurodivergent & Disabled Artists', desc: 'Open calls, publications and awards for neurodivergent, disabled and chronically ill photographers and visual artists.' },
+  'immigrant': { short: 'Immigrant artists', title: 'Open Calls for Immigrant Artists', desc: 'Open calls, exhibitions and awards for immigrant photographers and visual artists born outside their country of residence.' },
+  'jewish': { short: 'Jewish community', title: 'Open Calls for Jewish Artists', desc: 'Open calls, exhibitions and awards for photographers and visual artists with connections to Jewish culture and community.' },
   'portugal': { short: 'Portugal', title: 'Portugal-Only Open Calls', desc: 'Open calls restricted to photographers and artists who are Portuguese citizens or residents of Portugal.' },
   'portugal-lusophone-africa': { short: 'Portugal & Lusophone Africa', title: 'Portugal & Lusophone Africa Open Calls', desc: 'Open calls, residencies, and grants restricted to photographers and artists from Portugal and the Portuguese-speaking nations of Africa: Angola, Mozambique, Guinea-Bissau, Cape Verde, and Sao Tome and Principe.' },
   'taiwan': { short: 'Taiwan', title: 'Taiwan-Only Open Calls', desc: 'Open calls restricted to photographers and artists who are Taiwanese nationals or residents of Taiwan.' },
-  'latin-america': { short: 'Latin America', title: 'Latin America Focus', desc: 'Open calls for Latin American artists or projects connected to Latin America. Exhibitions, grants, and awards for Latin American photographers.' },
-  'morocco': { short: 'Morocco', title: 'Morocco-Only Open Calls', desc: 'Open calls restricted to photographers and artists based in Morocco. Exhibitions, grants, and residencies for Moroccan artists.' },
-  'non-european': { short: 'Non-European', title: 'Non-European Artists Only', desc: 'Open calls restricted to artists from outside Europe — Africa, the Americas, Asia, and Oceania. Exhibitions, grants, and residencies.' },
+  'latin-america': { short: 'Latin America', title: 'Latin America Focus', desc: 'Open calls for Latin American artists or projects connected to Latin America.' },
+  'morocco': { short: 'Morocco', title: 'Morocco-Only Open Calls', desc: 'Open calls restricted to photographers and artists based in Morocco.' },
+  'non-european': { short: 'Non-European', title: 'Non-European Artists Only', desc: 'Open calls restricted to artists from outside Europe — Africa, the Americas, Asia and Oceania.' },
   'australia': { short: 'Australia', title: 'Australia-Only Open Calls', desc: 'Open calls restricted to photographers and artists who are Australian citizens or permanent residents.' },
   'south-australia': { short: 'South Australia', title: 'South Australia Open Calls', desc: 'Open calls restricted to photographers and artists based in South Australia.' },
   'nsw-act': { short: 'NSW & ACT', title: 'New South Wales & ACT Open Calls', desc: 'Open calls restricted to photographers and artists who are permanent residents of New South Wales or the Australian Capital Territory.' },
@@ -1532,17 +1532,17 @@ const eligibilityGroups = {
   'new-zealand': { short: 'New Zealand', title: 'New Zealand-Only Open Calls', desc: 'Open calls restricted to photographers and artists based in Aotearoa New Zealand.' },
   'baltics-finland': { short: 'Baltics & Finland', title: 'Open Calls for Baltic & Finnish Artists', desc: 'Open calls restricted to photographers and artists from the Baltic states (Estonia, Latvia, Lithuania) and Finland.' },
   'baltic-states': { short: 'Baltic states', title: 'Open Calls for Baltic Artists', desc: 'Open calls restricted to photographers and artists based in the Baltic states — Estonia, Latvia and Lithuania.' },
-  'argentina': { short: 'Argentina', title: 'Argentina-Only Open Calls', desc: 'Open calls restricted to photographers and artists based in Argentina. Residencies, grants and exhibitions for Argentine artists.' },
-  'commonwealth': { short: 'Commonwealth', title: 'Commonwealth-Only Open Calls', desc: 'Open calls restricted to citizens or residents of Commonwealth nations. Competitions, exhibitions, and awards for Commonwealth photographers and artists.' },
+  'argentina': { short: 'Argentina', title: 'Argentina-Only Open Calls', desc: 'Open calls restricted to photographers and artists based in Argentina.' },
+  'commonwealth': { short: 'Commonwealth', title: 'Commonwealth-Only Open Calls', desc: 'Open calls restricted to citizens or residents of Commonwealth nations.' },
   'canada': { short: 'Canada', title: 'Canada-Only Open Calls', desc: 'Open calls restricted to photographers and artists who are Canadian citizens or permanent residents.' },
   'us-canada': { short: 'US & Canada', title: 'US & Canada Open Calls', desc: 'Open calls restricted to photographers and artists based in the United States and Canada, usually because work must be shipped within North America.' },
   'north-america': { short: 'US, Canada & Mexico', title: 'US, Canada & Mexico Open Calls', desc: 'Open calls restricted to photographers and artists resident in the United States, Canada or Mexico, usually because accepted work must be shipped within North America.' },
-  'ireland': { short: 'Ireland', title: 'Ireland-Only Open Calls', desc: 'Open calls restricted to photographers and artists resident on the island of Ireland. Exhibitions, grants, and residencies for Irish artists.' },
+  'ireland': { short: 'Ireland', title: 'Ireland-Only Open Calls', desc: 'Open calls restricted to photographers and artists resident on the island of Ireland.' },
   'switzerland': { short: 'Switzerland', title: 'Switzerland-Only Open Calls', desc: 'Open calls restricted to photographers and artists with Swiss citizenship or based in Switzerland.' },
-  'caribbean': { short: 'Caribbean', title: 'Caribbean Focus', desc: 'Open calls for Caribbean artists or projects connected to the Caribbean. Exhibitions, grants, and awards for Caribbean photographers and visual artists.' },
+  'caribbean': { short: 'Caribbean', title: 'Caribbean Focus', desc: 'Open calls for Caribbean artists or projects connected to the Caribbean.' },
   'nordic': { short: 'Nordic', title: 'Nordic-Only Open Calls', desc: 'Open calls restricted to citizens or residents of Nordic countries (Denmark, Finland, Iceland, Norway, Sweden).' },
-  'cologne': { short: 'Cologne', title: 'Cologne-Only Open Calls', desc: 'Open calls restricted to photographers and artists from Cologne. Exhibitions, festivals, and city programmes for Cologne-based artists.' },
-  'copenhagen': { short: 'Copenhagen', title: 'Copenhagen-Only Open Calls', desc: 'Open calls restricted to photographers and artists resident in Copenhagen. Exhibitions, competitions, and city programmes for Copenhagen-based artists.' },
+  'cologne': { short: 'Cologne', title: 'Cologne-Only Open Calls', desc: 'Open calls restricted to photographers and artists from Cologne.' },
+  'copenhagen': { short: 'Copenhagen', title: 'Copenhagen-Only Open Calls', desc: 'Open calls restricted to photographers and artists resident in Copenhagen.' },
   'germany-austria-switzerland': { short: 'Germany, Austria & Switzerland', title: 'Open Calls for Germany, Austria & Switzerland', desc: 'Open calls restricted to residents of, or students enrolled in, Germany, Austria or Switzerland — the German-speaking region often treated as a single eligibility area.' },
   'germany': { short: 'Germany', title: 'Germany-Only Open Calls', desc: 'Open calls restricted to photographers and artists based in Germany.' },
   'sweden': { short: 'Sweden', title: 'Sweden-Only Open Calls', desc: 'Open calls restricted to photographers and artists based in Sweden.' },
@@ -1550,23 +1550,23 @@ const eligibilityGroups = {
   'bulgaria': { short: 'Bulgaria', title: 'Bulgaria-Only Open Calls', desc: 'Open calls restricted to Bulgarian nationals or artists based in Bulgaria, including Bulgarians living abroad.' },
   'lithuania': { short: 'Lithuania', title: 'Lithuania-Only Open Calls', desc: 'Open calls restricted to artists living and working in Lithuania, or Lithuanian citizens based abroad.' },
   'lakewood-co': { short: 'Lakewood, CO', title: 'Lakewood, Colorado Open Calls', desc: 'Open calls restricted to residents of Lakewood, Colorado.' },
-  '8-18': { short: 'Ages 8–18', title: 'Open Calls for Ages 8–18', desc: 'Open calls for young photographers ages 8 to 18. Photography competitions, exhibitions, and awards for children and teenagers.' },
+  '8-18': { short: 'Ages 8–18', title: 'Open Calls for Ages 8–18', desc: 'Open calls for young photographers ages 8 to 18. Photography competitions, exhibitions and awards for children and teenagers.' },
   '6-21': { short: 'Ages 6–21', title: 'Open Calls for Ages 6–21', desc: 'Open calls for young photographers and artists ages 6 to 21. Photography competitions and exhibitions for children, teenagers and young adults.' },
-  '8-22': { short: 'Ages 8–22', title: 'Open Calls for Ages 8–22', desc: 'Open calls for young photographers ages 8 to 22. Photography competitions, exhibitions, and awards for children, teenagers and students.' },
-  '10-18': { short: 'Ages 10–18', title: 'Open Calls for Ages 10–18', desc: 'Open calls for young photographers ages 10 to 18. Photography competitions, exhibitions, and awards for young and teen artists.' },
-  '14-18': { short: 'Ages 14–18', title: 'Open Calls for Ages 14–18', desc: 'Open calls for young photographers ages 14 to 18. Photography competitions, exhibitions, and awards for high-school-age artists.' },
-  '12-25': { short: 'Ages 12–25', title: 'Open Calls for Ages 12–25', desc: 'Open calls for young photographers ages 12 to 25. Photography competitions, exhibitions, and awards for youth and emerging young artists.' },
-  '13-25': { short: 'Ages 13–25', title: 'Open Calls for Ages 13–25', desc: 'Open calls for young photographers ages 13 to 25. Photography competitions, exhibitions, and awards for youth and emerging young artists.' },
+  '8-22': { short: 'Ages 8–22', title: 'Open Calls for Ages 8–22', desc: 'Open calls for young photographers ages 8 to 22. Photography competitions, exhibitions and awards for children, teenagers and students.' },
+  '10-18': { short: 'Ages 10–18', title: 'Open Calls for Ages 10–18', desc: 'Open calls for young photographers ages 10 to 18. Photography competitions, exhibitions and awards for young and teen artists.' },
+  '14-18': { short: 'Ages 14–18', title: 'Open Calls for Ages 14–18', desc: 'Open calls for young photographers ages 14 to 18. Photography competitions, exhibitions and awards for high-school-age artists.' },
+  '12-25': { short: 'Ages 12–25', title: 'Open Calls for Ages 12–25', desc: 'Open calls for young photographers ages 12 to 25. Photography competitions, exhibitions and awards for youth and emerging young artists.' },
+  '13-25': { short: 'Ages 13–25', title: 'Open Calls for Ages 13–25', desc: 'Open calls for young photographers ages 13 to 25. Photography competitions, exhibitions and awards for youth and emerging young artists.' },
   'singapore': { short: 'Singapore', title: 'Singapore-Only Open Calls', desc: 'Open calls restricted to photographers and artists who are Singapore citizens or based in Singapore.' },
   'philippines': { short: 'Philippines', title: 'Philippines-Only Open Calls', desc: 'Open calls restricted to Filipino photographers and artists, including Filipinos living abroad.' },
-  'hong-kong-macau': { short: 'Hong Kong & Macau', title: 'Hong Kong & Macau Open Calls', desc: 'Open calls restricted to photographers and artists based in Hong Kong and Macau. Exhibitions, residencies, and awards for HK and Macau-based artists.' },
-  'mid-atlantic-us': { short: 'Mid-Atlantic US', title: 'Mid-Atlantic US Open Calls', desc: 'Open calls restricted to photographers in the Mid-Atlantic region — Maryland, Virginia, West Virginia, Pennsylvania, and Washington DC.' },
+  'hong-kong-macau': { short: 'Hong Kong & Macau', title: 'Hong Kong & Macau Open Calls', desc: 'Open calls restricted to photographers and artists based in Hong Kong and Macau.' },
+  'mid-atlantic-us': { short: 'Mid-Atlantic US', title: 'Mid-Atlantic US Open Calls', desc: 'Open calls restricted to photographers in the Mid-Atlantic region — Maryland, Virginia, West Virginia, Pennsylvania and Washington DC.' },
   'va-wv-md-dc-nc': { short: 'VA, WV, MD, DC & NC', title: 'Virginia, West Virginia, Maryland, DC & North Carolina Open Calls', desc: 'Open calls restricted to photographers and artists residing in Virginia, West Virginia, Maryland, Washington DC or North Carolina.' },
-  'de-pa-md-nj-va-dc': { short: 'DE/PA/MD/NJ/VA/DC', title: 'Delaware, Pennsylvania, Maryland, New Jersey, Virginia & DC Open Calls', desc: 'Open calls restricted to photographers and artists living in Delaware, Pennsylvania, Maryland, New Jersey, Virginia, or Washington DC.' },
+  'de-pa-md-nj-va-dc': { short: 'DE/PA/MD/NJ/VA/DC', title: 'Delaware, Pennsylvania, Maryland, New Jersey, Virginia & DC Open Calls', desc: 'Open calls restricted to photographers and artists living in Delaware, Pennsylvania, Maryland, New Jersey, Virginia or Washington DC.' },
   'washington-dc': { short: 'Washington, DC', title: 'Washington, DC Open Calls', desc: 'Open calls restricted to photographers and artists who are legal residents of Washington, DC.' },
   'dc-maryland-virginia': { short: 'DC, Maryland & Virginia', title: 'DC, Maryland & Virginia Open Calls', desc: 'Open calls restricted to photographers and artists based in the DMV — Washington DC, Maryland and Virginia.' },
-  'new-york-city': { short: 'New York City', title: 'New York City Open Calls', desc: 'Open calls restricted to photographers and artists based in New York City. Fellowships, grants, exhibitions, and awards for NYC-based artists.' },
-  'new-york-state': { short: 'New York State', title: 'New York State Open Calls', desc: 'Open calls restricted to photographers and artists residing in New York State (outside New York City). Grants, exhibitions, and awards for NYS-based artists.' },
+  'new-york-city': { short: 'New York City', title: 'New York City Open Calls', desc: 'Open calls restricted to photographers and artists based in New York City.' },
+  'new-york-state': { short: 'New York State', title: 'New York State Open Calls', desc: 'Open calls restricted to photographers and artists residing in New York State (outside New York City).' },
   'central-new-york': { short: 'Central New York', title: 'Central New York Open Calls', desc: 'Open calls restricted to photographers and artists living and working within 75 miles of Syracuse, in Central New York.' },
   'western-new-york': { short: 'Western New York', title: 'Western New York Open Calls', desc: 'Open calls restricted to photographers and artists residing in Western New York, the Buffalo and Niagara region.' },
   'san-ramon': { short: 'San Ramon', title: 'San Ramon Open Calls', desc: 'Open calls restricted to photographers and artists who live in San Ramon, California.' },
@@ -1576,33 +1576,33 @@ const eligibilityGroups = {
   'pacific-northwest': { short: 'Pacific Northwest', title: 'Pacific Northwest Open Calls', desc: 'Open calls restricted to photographers and artists living and working in the Pacific Northwest.' },
   'michigan': { short: 'Michigan', title: 'Michigan-Only Open Calls', desc: 'Open calls restricted to photographers and artists residing in Michigan.' },
   'detroit-area': { short: 'Metro Detroit', title: 'Metro Detroit Open Calls', desc: 'Open calls restricted to photographers and artists residing in metropolitan Detroit — Wayne, Oakland and Macomb counties, Michigan.' },
-  'west-michigan': { short: 'West Michigan', title: 'West Michigan Open Calls', desc: 'Open calls restricted to photographers and artists living in the counties of lower West Michigan — the 42-county region west and north of Detroit that organisers there name in full, from Berrien and Branch up through Kent, Ottawa and Grand Traverse. Metropolitan Detroit and the Upper Peninsula are outside it.' },
+  'west-michigan': { short: 'West Michigan', title: 'West Michigan Open Calls', desc: 'Open calls restricted to photographers and artists living in the counties of lower West Michigan — the 42-county region west and north of Detroit that organizers there name in full, from Berrien and Branch up through Kent, Ottawa and Grand Traverse. Metropolitan Detroit and the Upper Peninsula are outside it.' },
   'minnesota': { short: 'Minnesota', title: 'Minnesota-Only Open Calls', desc: 'Open calls restricted to photographers and artists residing in Minnesota.' },
   'indiana': { short: 'Indiana', title: 'Indiana-Only Open Calls', desc: 'Open calls restricted to photographers and artists residing in Indiana.' },
   'ohio': { short: 'Ohio', title: 'Ohio-Only Open Calls', desc: 'Open calls restricted to photographers and artists residing in Ohio.' },
   'kentucky': { short: 'Kentucky', title: 'Kentucky-Only Open Calls', desc: 'Open calls restricted to photographers and artists residing in Kentucky.' },
   'alabama': { short: 'Alabama', title: 'Alabama-Only Open Calls', desc: 'Open calls restricted to photographers and artists residing in Alabama.' },
-  '18-26': { short: 'Ages 18–26', title: 'Open Calls for Ages 18–26', desc: 'Open calls for photographers ages 18 to 26. Fellowships, exhibitions, and awards for early-career artists in their late teens and twenties.' },
-  '16-25': { short: 'Ages 16–25', title: 'Open Calls for Ages 16–25', desc: 'Open calls for photographers and artists ages 16 to 25. Awards, exhibitions and stipends for young artists and students.' },
-  '14-24': { short: 'Ages 14–24', title: 'Open Calls for Ages 14–24', desc: 'Open calls for photographers and artists ages 14 to 24. Exhibitions and awards for teenagers and young artists at the start of their career.' },
-  '14-29': { short: 'Ages 14–29', title: 'Open Calls for Ages 14–29', desc: 'Open calls for photographers and artists ages 14 to 29. Exhibitions, awards, and first-show opportunities for teenagers and artists at the start of their career.' },
-  '18-35': { short: 'Ages 18–35', title: 'Open Calls for Ages 18–35', desc: 'Open calls for photographers and artists ages 18 to 35. Grants, fellowships and awards aimed at young and early-career photographers.' },
+  '18-26': { short: 'Ages 18–26', title: 'Open Calls for Ages 18–26', desc: 'Open calls for photographers ages 18 to 26.' },
+  '16-25': { short: 'Ages 16–25', title: 'Open Calls for Ages 16–25', desc: 'Open calls for photographers and artists ages 16 to 25.' },
+  '14-24': { short: 'Ages 14–24', title: 'Open Calls for Ages 14–24', desc: 'Open calls for photographers and artists ages 14 to 24.' },
+  '14-29': { short: 'Ages 14–29', title: 'Open Calls for Ages 14–29', desc: 'Open calls for photographers and artists ages 14 to 29.' },
+  '18-35': { short: 'Ages 18–35', title: 'Open Calls for Ages 18–35', desc: 'Open calls for photographers and artists ages 18 to 35.' },
   'ontario': { short: 'Ontario', title: 'Ontario-Only Open Calls', desc: 'Open calls restricted to photographers and artists residing in Ontario, Canada.' },
   'wisconsin': { short: 'Wisconsin', title: 'Wisconsin-Only Open Calls', desc: 'Open calls restricted to photographers and artists residing in Wisconsin.' },
   'chippewa-valley': { short: 'Chippewa Valley', title: 'Chippewa Valley Open Calls', desc: 'Open calls restricted to photographers and artists in the Chippewa Valley region of Wisconsin.' },
   'california': { short: 'California', title: 'California-Only Open Calls', desc: 'Open calls restricted to photographers and artists residing in California.' },
   'florida': { short: 'Florida', title: 'Florida-Only Open Calls', desc: 'Open calls restricted to photographers and artists residing in Florida.' },
-  'ark-la-tex': { short: 'ArkLaTex', title: 'ArkLaTex (AR/LA/OK/TX) Open Calls', desc: 'Open calls restricted to photographers and artists residing in Arkansas, Louisiana, Oklahoma, or Texas.' },
-  'south-central-us': { short: 'South Central US', title: 'South Central US (AR/LA/NM/OK/TX) Open Calls', desc: 'Open calls restricted to photographers and artists residing in Arkansas, Louisiana, New Mexico, Oklahoma, or Texas.' },
-  'central-us': { short: 'Central US', title: 'Central US Open Calls', desc: 'Open calls restricted to photographers and artists residing in Missouri, Kansas, Iowa, Nebraska, Arkansas, Oklahoma, or Texas.' },
+  'ark-la-tex': { short: 'ArkLaTex', title: 'ArkLaTex (AR/LA/OK/TX) Open Calls', desc: 'Open calls restricted to photographers and artists residing in Arkansas, Louisiana, Oklahoma or Texas.' },
+  'south-central-us': { short: 'South Central US', title: 'South Central US (AR/LA/NM/OK/TX) Open Calls', desc: 'Open calls restricted to photographers and artists residing in Arkansas, Louisiana, New Mexico, Oklahoma or Texas.' },
+  'central-us': { short: 'Central US', title: 'Central US Open Calls', desc: 'Open calls restricted to photographers and artists residing in Missouri, Kansas, Iowa, Nebraska, Arkansas, Oklahoma or Texas.' },
   'colorado': { short: 'Colorado', title: 'Colorado-Only Open Calls', desc: 'Open calls restricted to photographers and artists residing in Colorado.' },
   'new-jersey': { short: 'New Jersey', title: 'New Jersey-Only Open Calls', desc: 'Open calls restricted to photographers and artists residing in New Jersey.' },
-  'ks-ne-mo-ok-co': { short: 'KS/NE/MO/OK/CO', title: 'Kansas, Nebraska, Missouri, Oklahoma & Colorado Open Calls', desc: 'Open calls restricted to photographers and artists residing in Kansas, Nebraska, Missouri, Oklahoma, or Colorado.' },
-  'mn-ia-wi': { short: 'MN/IA/WI', title: 'Minnesota, Iowa & Wisconsin Open Calls', desc: 'Open calls restricted to photographers and artists from Minnesota, Iowa, or Wisconsin.' },
-  'wi-ia-mn-il-mi': { short: 'WI/IA/MN/IL/MI', title: 'Wisconsin, Iowa, Minnesota, Illinois & Michigan Open Calls', desc: 'Open calls restricted to photographers and artists living in Wisconsin, Iowa, Minnesota, Illinois, or Michigan.' },
-  'in-oh-il-mi-ky-mo-ia-wi-ks-ne': { short: 'IN/OH/IL/+7', title: 'Indiana, Ohio, Illinois, Michigan, Kentucky, Missouri, Iowa, Wisconsin, Kansas & Nebraska Open Calls', desc: 'Open calls restricted to photographers and artists living or working in Indiana, Ohio, Illinois, Michigan, Kentucky, Missouri, Iowa, Wisconsin, Kansas, or Nebraska.' },
+  'ks-ne-mo-ok-co': { short: 'KS/NE/MO/OK/CO', title: 'Kansas, Nebraska, Missouri, Oklahoma & Colorado Open Calls', desc: 'Open calls restricted to photographers and artists residing in Kansas, Nebraska, Missouri, Oklahoma or Colorado.' },
+  'mn-ia-wi': { short: 'MN/IA/WI', title: 'Minnesota, Iowa & Wisconsin Open Calls', desc: 'Open calls restricted to photographers and artists from Minnesota, Iowa or Wisconsin.' },
+  'wi-ia-mn-il-mi': { short: 'WI/IA/MN/IL/MI', title: 'Wisconsin, Iowa, Minnesota, Illinois & Michigan Open Calls', desc: 'Open calls restricted to photographers and artists living in Wisconsin, Iowa, Minnesota, Illinois or Michigan.' },
+  'in-oh-il-mi-ky-mo-ia-wi-ks-ne': { short: 'IN/OH/IL/+7', title: 'Indiana, Ohio, Illinois, Michigan, Kentucky, Missouri, Iowa, Wisconsin, Kansas & Nebraska Open Calls', desc: 'Open calls restricted to photographers and artists living or working in Indiana, Ohio, Illinois, Michigan, Kentucky, Missouri, Iowa, Wisconsin, Kansas or Nebraska.' },
   'continental-us': { short: 'Continental US', title: 'Continental US Open Calls', desc: 'Open calls restricted to photographers and artists residing in the continental United States, excluding Alaska, Hawaii and the US territories.' },
-  'montana': { short: 'Montana', title: 'Montana-Only Open Calls', desc: 'Open calls, grants, and residencies restricted to photographers and artists living and working in Montana.' },
+  'montana': { short: 'Montana', title: 'Montana-Only Open Calls', desc: 'Open calls, grants and residencies restricted to photographers and artists living and working in Montana.' },
   'texas': { short: 'Texas', title: 'Texas-Only Open Calls', desc: 'Open calls restricted to photographers and artists residing in Texas.' },
   'georgia': { short: 'Georgia', title: 'Georgia-Only Open Calls', desc: 'Open calls restricted to photographers and artists living and working in Georgia.' },
   'oklahoma': { short: 'Oklahoma', title: 'Oklahoma-Only Open Calls', desc: 'Open calls restricted to photographers and artists residing in Oklahoma.' },
@@ -1610,83 +1610,83 @@ const eligibilityGroups = {
   'washington': { short: 'Washington', title: 'Washington-Only Open Calls', desc: 'Open calls restricted to photographers and artists residing in Washington State.' },
   'oregon': { short: 'Oregon', title: 'Oregon-Only Open Calls', desc: 'Open calls restricted to photographers and artists residing in Oregon.' },
   'idaho': { short: 'Idaho', title: 'Idaho-Only Open Calls', desc: 'Open calls restricted to photographers and artists residing in Idaho.' },
-  'great-lakes': { short: 'Great Lakes', title: 'Great Lakes Open Calls', desc: 'Open calls restricted to photographers and artists living in the Great Lakes region — Michigan, Illinois, Indiana, Minnesota, New York, Ohio, Pennsylvania, Wisconsin, and Ontario, Canada.' },
+  'great-lakes': { short: 'Great Lakes', title: 'Great Lakes Open Calls', desc: 'Open calls restricted to photographers and artists living in the Great Lakes region — Michigan, Illinois, Indiana, Minnesota, New York, Ohio, Pennsylvania, Wisconsin and Ontario, Canada.' },
   'virginia': { short: 'Virginia', title: 'Virginia-Only Open Calls', desc: 'Open calls restricted to photographers and artists living or working in Virginia.' },
   'arizona': { short: 'Arizona', title: 'Arizona-Only Open Calls', desc: 'Open calls restricted to photographers and artists living or working in Arizona.' },
   'utah': { short: 'Utah', title: 'Utah-Only Open Calls', desc: 'Open calls restricted to photographers and artists residing in Utah.' },
-  'native-american': { short: 'Native American', title: 'Open Calls for Native American Artists', desc: 'Open calls, residencies, and awards for Native American photographers and artists, including enrolled members of US federally recognized tribes.' },
+  'native-american': { short: 'Native American', title: 'Open Calls for Native American Artists', desc: 'Open calls, residencies and awards for Native American photographers and artists, including enrolled members of US federally recognized tribes.' },
   'sonoma-county': { short: 'Sonoma County', title: 'Sonoma County Open Calls', desc: 'Open calls restricted to photographers and artists who live in Sonoma County, California.' },
-  'boulder-area': { short: 'Boulder Area', title: 'Boulder Area Open Calls', desc: 'Open calls restricted to photographers and artists who live and work in Boulder County, Colorado, or the surrounding area.' },
+  'boulder-area': { short: 'Boulder area', title: 'Boulder Area Open Calls', desc: 'Open calls restricted to photographers and artists who live and work in Boulder County, Colorado, or the surrounding area.' },
   'northern-california': { short: 'Northern California', title: 'Northern California Open Calls', desc: 'Open calls restricted to photographers and artists based in Northern California.' },
   'southern-california': { short: 'Southern California', title: 'Southern California Open Calls', desc: 'Open calls restricted to photographers and artists based in Southern California.' },
   'arkansas': { short: 'Arkansas', title: 'Arkansas-Only Open Calls', desc: 'Open calls restricted to photographers and artists residing in Arkansas.' },
   'new-mexico': { short: 'New Mexico', title: 'New Mexico-Only Open Calls', desc: 'Open calls restricted to photographers and artists residing in New Mexico.' },
   'massachusetts-rhode-island': { short: 'Massachusetts & Rhode Island', title: 'Massachusetts & Rhode Island Open Calls', desc: 'Open calls restricted to photographers and artists residing in Massachusetts or Rhode Island.' },
   'cape-cod-and-islands': { short: 'Cape Cod & Islands', title: 'Cape Cod & Islands Open Calls', desc: 'Open calls restricted to photographers and artists living on Cape Cod and the Islands \u2014 Barnstable, Dukes and Nantucket counties, Massachusetts. Artists elsewhere in Massachusetts, including Boston, are outside it.' },
-  'berkshires': { short: 'Berkshires', title: 'Berkshires Open Calls', desc: 'Open calls restricted to photographers and artists living or working in Berkshire County, Massachusetts and the surrounding area — including neighbouring parts of eastern New York, northwest Connecticut, and southern Vermont.' },
+  'berkshires': { short: 'Berkshires', title: 'Berkshires Open Calls', desc: 'Open calls restricted to photographers and artists living or working in Berkshire County, Massachusetts, and the surrounding area — including neighboring parts of eastern New York, northwest Connecticut and southern Vermont.' },
   'vermont': { short: 'Vermont', title: 'Vermont Open Calls', desc: 'Open calls restricted to photographers and artists based in Vermont.' },
   'new-hampshire-vermont': { short: 'New Hampshire & Vermont', title: 'New Hampshire & Vermont Open Calls', desc: 'Open calls restricted to photographers and artists residing in New Hampshire or Vermont.' },
-  'midwest-us': { short: 'Midwest US', title: 'Midwest US Open Calls', desc: 'Open calls restricted to photographers and artists living or working in the US Midwest — Iowa, Illinois, Indiana, Kansas, Kentucky, Michigan, Minnesota, Missouri, North Dakota, Nebraska, Ohio, South Dakota, and Wisconsin.' },
-  'southeast-us': { short: 'Southeast US', title: 'Southeast US Open Calls', desc: 'Open calls restricted to photographers and artists living or working in the US Southeast — Alabama, Arkansas, Florida, Georgia, Kentucky, Louisiana, Mississippi, North Carolina, South Carolina, Tennessee, Virginia, and West Virginia.' },
+  'midwest-us': { short: 'Midwest US', title: 'Midwest US Open Calls', desc: 'Open calls restricted to photographers and artists living or working in the US Midwest — Iowa, Illinois, Indiana, Kansas, Kentucky, Michigan, Minnesota, Missouri, North Dakota, Nebraska, Ohio, South Dakota and Wisconsin.' },
+  'southeast-us': { short: 'Southeast US', title: 'Southeast US Open Calls', desc: 'Open calls restricted to photographers and artists living or working in the US Southeast — Alabama, Arkansas, Florida, Georgia, Kentucky, Louisiana, Mississippi, North Carolina, South Carolina, Tennessee, Virginia and West Virginia.' },
   'japan': { short: 'Japan', title: 'Japan-Only Open Calls', desc: 'Open calls restricted to photographers and artists based in Japan.' },
-  'england': { short: 'England', title: 'England-Only Open Calls', desc: 'Open calls, commissions, and residencies restricted to photographers and artists based in England.' },
-  'north-east-england': { short: 'North East England', title: 'North East England Open Calls', desc: 'Open calls restricted to photographers and artists based in the North East of England — Tyne and Wear, Northumberland, County Durham, and Tees Valley.' },
-  'wales': { short: 'Wales', title: 'Wales-Only Open Calls', desc: 'Open calls, residencies, and awards restricted to photographers and artists living and working in Wales.' },
-  'london': { short: 'London', title: 'London-Only Open Calls', desc: 'Open calls, commissions, and paid opportunities restricted to photographers, artists, and creatives based in London.' },
-  'oxfordshire': { short: 'Oxfordshire', title: 'Oxfordshire-Only Open Calls', desc: 'Open calls, residencies, and studio opportunities restricted to photographers and artists based in Oxfordshire, England.' },
-  'south-west-england': { short: 'South West England', title: 'South West England Open Calls', desc: 'Open calls, residencies, and exhibitions restricted to photographers and artists based in the South West of England — Bristol, Somerset, Devon, Cornwall, Dorset, Gloucestershire, and Wiltshire.' },
-  'lower-austria': { short: 'Lower Austria', title: 'Lower Austria Open Calls', desc: 'Open calls, exhibitions, and residencies restricted to photographers and artists with a connection to Lower Austria (Niederösterreich) — residence, workplace, or professional ties.' },
-  'maritimes': { short: 'Maritimes', title: 'Maritime Canada Open Calls', desc: 'Open calls and exhibitions restricted to photographers and artists from the Maritime provinces of Canada — Nova Scotia, Prince Edward Island, and New Brunswick.' },
+  'england': { short: 'England', title: 'England-Only Open Calls', desc: 'Open calls, commissions and residencies restricted to photographers and artists based in England.' },
+  'north-east-england': { short: 'North East England', title: 'North East England Open Calls', desc: 'Open calls restricted to photographers and artists based in the North East of England — Tyne and Wear, Northumberland, County Durham and Tees Valley.' },
+  'wales': { short: 'Wales', title: 'Wales-Only Open Calls', desc: 'Open calls, residencies and awards restricted to photographers and artists living and working in Wales.' },
+  'london': { short: 'London', title: 'London-Only Open Calls', desc: 'Open calls, commissions and paid opportunities restricted to photographers, artists and creatives based in London.' },
+  'oxfordshire': { short: 'Oxfordshire', title: 'Oxfordshire-Only Open Calls', desc: 'Open calls, residencies and studio opportunities restricted to photographers and artists based in Oxfordshire, England.' },
+  'south-west-england': { short: 'South West England', title: 'South West England Open Calls', desc: 'Open calls, residencies and exhibitions restricted to photographers and artists based in the South West of England — Bristol, Somerset, Devon, Cornwall, Dorset, Gloucestershire and Wiltshire.' },
+  'lower-austria': { short: 'Lower Austria', title: 'Lower Austria Open Calls', desc: 'Open calls, exhibitions and residencies restricted to photographers and artists with a connection to Lower Austria (Niederösterreich) — residence, workplace or professional ties.' },
+  'maritimes': { short: 'Maritimes', title: 'Maritime Canada Open Calls', desc: 'Open calls and exhibitions restricted to photographers and artists from the Maritime provinces of Canada — Nova Scotia, Prince Edward Island and New Brunswick.' },
   'metro-vancouver': { short: 'Metro Vancouver', title: 'Metro Vancouver Open Calls', desc: 'Open calls restricted to photographers and artists residing in Metro Vancouver — the Greater Vancouver Regional District in British Columbia, Canada.' },
-  'western-us': { short: 'Western US', title: 'Western US Open Calls', desc: 'Open calls restricted to photographers and artists living in the western United States — Alaska, Arizona, California, Colorado, Hawaii, Idaho, Kansas, Montana, Nebraska, Nevada, New Mexico, North Dakota, Oregon, South Dakota, Texas, Utah, Washington, and Wyoming.' },
-  'southwest-us': { short: 'Southwest US', title: 'Southwest US Open Calls', desc: 'Open calls restricted to photographers and artists living or working in the American Southwest — Arizona, New Mexico, Texas, Colorado, Utah, Nevada, and California.' },
-  'bipoc': { short: 'BIPOC Artists', title: 'Open Calls for BIPOC Artists', desc: 'Open calls, exhibitions, and awards for Black, Indigenous, and People of Color (BIPOC) photographers and visual artists.' },
+  'western-us': { short: 'Western US', title: 'Western US Open Calls', desc: 'Open calls restricted to photographers and artists living in the western United States — Alaska, Arizona, California, Colorado, Hawaii, Idaho, Kansas, Montana, Nebraska, Nevada, New Mexico, North Dakota, Oregon, South Dakota, Texas, Utah, Washington and Wyoming.' },
+  'southwest-us': { short: 'Southwest US', title: 'Southwest US Open Calls', desc: 'Open calls restricted to photographers and artists living or working in the American Southwest — Arizona, New Mexico, Texas, Colorado, Utah, Nevada and California.' },
+  'bipoc': { short: 'BIPOC artists', title: 'Open Calls for BIPOC Artists', desc: 'Open calls, exhibitions and awards for Black, Indigenous and People of Color (BIPOC) photographers and visual artists.' },
   'bay-area': { short: 'Bay Area', title: 'Bay Area Open Calls', desc: 'Open calls restricted to photographers and artists based in the San Francisco Bay Area.' },
-  'chicago-area': { short: 'Chicago Area', title: 'Chicago Area Open Calls', desc: 'Open calls restricted to photographers and artists based in the Chicago metropolitan area.' },
-  'cincinnati-area': { short: 'Cincinnati Area', title: 'Cincinnati Area Open Calls', desc: 'Open calls restricted to photographers and artists based in the greater Cincinnati area, including southwest Ohio, northern Kentucky, and southeast Indiana.' },
-  'dayton-area': { short: 'Dayton Area', title: 'Dayton Area Open Calls', desc: 'Open calls restricted to photographers and artists living within roughly 40 miles of Dayton, Ohio — the Miami Valley and the neighbouring corners of eastern Indiana, excluding Columbus and Cincinnati.' },
+  'chicago-area': { short: 'Chicago area', title: 'Chicago Area Open Calls', desc: 'Open calls restricted to photographers and artists based in the Chicago metropolitan area.' },
+  'cincinnati-area': { short: 'Cincinnati area', title: 'Cincinnati Area Open Calls', desc: 'Open calls restricted to photographers and artists based in the greater Cincinnati area, including southwest Ohio, northern Kentucky and southeast Indiana.' },
+  'dayton-area': { short: 'Dayton area', title: 'Dayton Area Open Calls', desc: 'Open calls restricted to photographers and artists living within roughly 40 miles of Dayton, Ohio — the Miami Valley and the neighboring corners of eastern Indiana, excluding Columbus and Cincinnati.' },
   'northeast-ohio': { short: 'Northeast Ohio', title: 'Northeast Ohio Open Calls', desc: 'Open calls restricted to photographers and artists based in north-eastern Ohio — the Cleveland, Akron, Canton and Youngstown counties — and closed to the rest of the state.' },
-  'atlanta-area': { short: 'Atlanta Area', title: 'Atlanta Area Open Calls', desc: 'Open calls restricted to photographers and artists based in Atlanta and the surrounding metro area of Georgia.' },
-  'houston-area': { short: 'Houston Area', title: 'Houston Area Open Calls', desc: 'Open calls restricted to photographers and artists based in Houston and the surrounding metro area of Texas.' },
-  'boston-area': { short: 'Boston Area', title: 'Boston Area Open Calls', desc: 'Open calls restricted to photographers and artists based in Boston and the surrounding eastern Massachusetts counties.' },
-  'twin-cities-area': { short: 'Twin Cities Area', title: 'Twin Cities Area Open Calls', desc: 'Open calls restricted to photographers and artists based in Minneapolis, Saint Paul and the surrounding Twin Cities metropolitan area.' },
-  'waco-area': { short: 'Waco Area', title: 'Waco Area Open Calls', desc: 'Open calls restricted to photographers and artists based in Waco and the surrounding counties of central Texas.' },
-  'abilene-area': { short: 'Abilene Area', title: 'Abilene Area Open Calls', desc: 'Open calls restricted to photographers and artists based in Abilene and the surrounding region of west central Texas.' },
-  'sioux-falls-area': { short: 'Sioux Falls Area', title: 'Sioux Falls Area Open Calls', desc: 'Open calls restricted to photographers and artists living within a short radius of Sioux Falls, South Dakota.' },
+  'atlanta-area': { short: 'Atlanta area', title: 'Atlanta Area Open Calls', desc: 'Open calls restricted to photographers and artists based in Atlanta and the surrounding metro area of Georgia.' },
+  'houston-area': { short: 'Houston area', title: 'Houston Area Open Calls', desc: 'Open calls restricted to photographers and artists based in Houston and the surrounding metro area of Texas.' },
+  'boston-area': { short: 'Boston area', title: 'Boston Area Open Calls', desc: 'Open calls restricted to photographers and artists based in Boston and the surrounding eastern Massachusetts counties.' },
+  'twin-cities-area': { short: 'Twin Cities area', title: 'Twin Cities Area Open Calls', desc: 'Open calls restricted to photographers and artists based in Minneapolis, Saint Paul and the surrounding Twin Cities metropolitan area.' },
+  'waco-area': { short: 'Waco area', title: 'Waco Area Open Calls', desc: 'Open calls restricted to photographers and artists based in Waco and the surrounding counties of central Texas.' },
+  'abilene-area': { short: 'Abilene area', title: 'Abilene Area Open Calls', desc: 'Open calls restricted to photographers and artists based in Abilene and the surrounding region of west central Texas.' },
+  'sioux-falls-area': { short: 'Sioux Falls area', title: 'Sioux Falls Area Open Calls', desc: 'Open calls restricted to photographers and artists living within a short radius of Sioux Falls, South Dakota.' },
   'hudson-valley': { short: 'Hudson Valley', title: 'Hudson Valley Open Calls', desc: 'Open calls restricted to photographers and artists living in New York\u2019s Hudson Valley \u2014 calls that ask for work to be hand-delivered within commuting distance of a venue on the Hudson.' },
-  'kansas-region': { short: 'Kansas Region', title: 'Kansas Region Open Calls', desc: 'Open calls a Kansas organiser limits to artists of its own region, without publishing a state list or a mile figure.' },
+  'kansas-region': { short: 'Kansas region', title: 'Kansas Region Open Calls', desc: 'Open calls a Kansas organizer limits to artists of its own region, without publishing a state list or a mile figure.' },
   'inland-empire': { short: 'Inland Empire', title: 'Inland Empire Open Calls', desc: 'Open calls restricted to photographers and artists living in California\u2019s Inland Empire \u2014 San Bernardino and Riverside counties, east of Los Angeles.' },
   'inland-northwest': { short: 'Inland Northwest', title: 'Inland Northwest Open Calls', desc: 'Open calls restricted to photographers and artists living in the Inland Northwest \u2014 eastern Washington and northern Idaho, with residency usually proven by document.' },
-  'art-educators': { short: 'Art educators', title: 'Open Calls for Art Educators', desc: 'Open calls restricted to practising and retired art teachers, lecturers and arts educators.' },
+  'art-educators': { short: 'Art educators', title: 'Open Calls for Art Educators', desc: 'Open calls restricted to practicing and retired art teachers, lecturers and arts educators.' },
   'los-angeles': { short: 'Los Angeles', title: 'Los Angeles Open Calls', desc: 'Open calls restricted to photographers and artists based in the greater Los Angeles area.' },
   'philadelphia': { short: 'Philadelphia', title: 'Philadelphia Open Calls', desc: 'Open calls restricted to photographers and artists living in Philadelphia, Pennsylvania.' },
-  'portland-area': { short: 'Portland Area', title: 'Portland Area Open Calls', desc: 'Open calls restricted to photographers and artists based in the greater Portland, Oregon area.' },
-  'stamford-area': { short: 'Stamford Area', title: 'Stamford Area Open Calls', desc: 'Open calls restricted to photographers and artists based in the greater Stamford, Connecticut area.' },
-  'providence-area': { short: 'Providence Area', title: 'Providence Area Open Calls', desc: 'Open calls restricted to photographers and artists living in or within about ten miles of Providence, Rhode Island.' },
-  'charlotte-area': { short: 'Charlotte Area', title: 'Charlotte Area Open Calls', desc: 'Open calls restricted to photographers and artists based in Charlotte, North Carolina and the surrounding area.' },
-  'baltimore-region': { short: 'Baltimore Region', title: 'Baltimore Region Open Calls', desc: 'Open calls restricted to photographers and artists based in Baltimore City and its surrounding Maryland counties.' },
+  'portland-area': { short: 'Portland area', title: 'Portland Area Open Calls', desc: 'Open calls restricted to photographers and artists based in the greater Portland, Oregon, area.' },
+  'stamford-area': { short: 'Stamford area', title: 'Stamford Area Open Calls', desc: 'Open calls restricted to photographers and artists based in the greater Stamford, Connecticut, area.' },
+  'providence-area': { short: 'Providence area', title: 'Providence Area Open Calls', desc: 'Open calls restricted to photographers and artists living in or within about ten miles of Providence, Rhode Island.' },
+  'charlotte-area': { short: 'Charlotte area', title: 'Charlotte Area Open Calls', desc: 'Open calls restricted to photographers and artists based in Charlotte, North Carolina, and the surrounding area.' },
+  'baltimore-region': { short: 'Baltimore region', title: 'Baltimore Region Open Calls', desc: 'Open calls restricted to photographers and artists based in Baltimore City and its surrounding Maryland counties.' },
   'frederick-county-md': { short: 'Frederick County, MD', title: 'Frederick County, Maryland Open Calls', desc: 'Open calls restricted to photographers and artists living in or attending school in Frederick County, Maryland.' },
   'palm-beach-county': { short: 'Palm Beach County, FL', title: 'Palm Beach County, Florida Open Calls', desc: 'Open calls restricted to photographers and artists who live in Palm Beach County, Florida.' },
   'ventura-county': { short: 'Ventura County, CA', title: 'Ventura County, California Open Calls', desc: 'Open calls restricted to photographers and artists living in Ventura County, California, or studying at a college there.' },
   'prince-georges-county-md': { short: "Prince George's County, MD", title: "Prince George's County, Maryland Open Calls", desc: "Open calls restricted to photographers and artists who live, work, study or hold a studio in Prince George's County, Maryland." },
   'mercer-county-nj': { short: 'Mercer County, NJ', title: 'Mercer County, New Jersey Open Calls', desc: 'Open calls restricted to photographers and artists who live in, or hold a permanent studio address in, Mercer County, New Jersey.' },
-  'st-joseph-region': { short: 'St. Joseph Region', title: 'St. Joseph, Missouri Region Open Calls', desc: 'Open calls restricted to photographers and artists residing within roughly 100 miles of St. Joseph, Missouri — northwest Missouri and the neighbouring corners of Kansas, Nebraska, and Iowa.' },
-  'roanoke-area': { short: 'Roanoke Area', title: 'Roanoke, Virginia Area Open Calls', desc: 'Open calls restricted to photographers and artists living within roughly 200 miles of Roanoke, Virginia — western and central Virginia and the neighbouring corners of North Carolina, West Virginia, Tennessee, Kentucky, and Maryland.' },
-  'richmond-area': { short: 'Richmond Area', title: 'Richmond, Virginia Area Open Calls', desc: 'Open calls restricted to photographers and artists living in the Richmond, Virginia metropolitan area — close enough to take part in gallery operations and events in person.' },
+  'st-joseph-region': { short: 'St. Joseph region', title: 'St. Joseph, Missouri Region Open Calls', desc: 'Open calls restricted to photographers and artists residing within roughly 100 miles of St. Joseph, Missouri — northwest Missouri and the neighboring corners of Kansas, Nebraska and Iowa.' },
+  'roanoke-area': { short: 'Roanoke area', title: 'Roanoke, Virginia Area Open Calls', desc: 'Open calls restricted to photographers and artists living within roughly 200 miles of Roanoke, Virginia — western and central Virginia and the neighboring corners of North Carolina, West Virginia, Tennessee, Kentucky and Maryland.' },
+  'richmond-area': { short: 'Richmond area', title: 'Richmond, Virginia Area Open Calls', desc: 'Open calls restricted to photographers and artists living in the Richmond, Virginia, metropolitan area — close enough to take part in gallery operations and events in person.' },
   'southern-illinois': { short: 'Southern Illinois', title: 'Southern Illinois Open Calls', desc: 'Open calls restricted to photographers and artists in southern Illinois, by county.' },
-  'st-louis-region': { short: 'St. Louis Region', title: 'St. Louis Region Open Calls', desc: 'Open calls restricted to photographers and artists residing within roughly 150 miles of St. Louis, Missouri — eastern Missouri and neighbouring southern Illinois.' },
-  'tampa-bay': { short: 'Tampa Bay', title: 'Tampa Bay Open Calls', desc: 'Open calls restricted to photographers and artists based in the Tampa Bay region of Florida — Hillsborough, Manatee, Pasco, Pinellas, and Sarasota counties.' },
-  'tri-state': { short: 'Tri-State', title: 'Tri-State (NY/NJ/CT) Open Calls', desc: 'Open calls restricted to photographers, artists, and curators based in the New York tri-state area — New York, New Jersey, and Connecticut.' },
-  'wana': { short: 'WANA Region', title: 'WANA Region Open Calls', desc: 'Open calls restricted to photographers and artists residing in the Western Asia and North Africa (WANA) region.' },
-  'southeast-asia': { short: 'Southeast Asia', title: 'Southeast Asia Open Calls', desc: 'Open calls, grants, and festivals restricted to photographers and artists from Southeast Asia — including practitioners from the region who are currently living or working elsewhere.' },
-  'north-africa': { short: 'North Africa', title: 'North Africa Open Calls', desc: 'Open calls, grants, and scholarships restricted to photographers and artists living in North Africa — Algeria, Egypt, Libya, Mauritania, Morocco, Sudan, and Tunisia.' },
-  'central-west-africa': { short: 'Central & West Africa', title: 'Central & West Africa Open Calls', desc: 'Open calls, residencies, and grants restricted to photographers, artists, and curators who are nationals of and based in Central or West Africa.' },
+  'st-louis-region': { short: 'St. Louis region', title: 'St. Louis Region Open Calls', desc: 'Open calls restricted to photographers and artists residing within roughly 150 miles of St. Louis, Missouri — eastern Missouri and neighboring southern Illinois.' },
+  'tampa-bay': { short: 'Tampa Bay', title: 'Tampa Bay Open Calls', desc: 'Open calls restricted to photographers and artists based in the Tampa Bay region of Florida — Hillsborough, Manatee, Pasco, Pinellas and Sarasota counties.' },
+  'tri-state': { short: 'Tri-State', title: 'Tri-State (NY/NJ/CT) Open Calls', desc: 'Open calls restricted to photographers, artists and curators based in the New York tri-state area — New York, New Jersey and Connecticut.' },
+  'wana': { short: 'WANA region', title: 'WANA Region Open Calls', desc: 'Open calls restricted to photographers and artists residing in the Western Asia and North Africa (WANA) region.' },
+  'southeast-asia': { short: 'Southeast Asia', title: 'Southeast Asia Open Calls', desc: 'Open calls, grants and festivals restricted to photographers and artists from Southeast Asia — including practitioners from the region who are currently living or working elsewhere.' },
+  'north-africa': { short: 'North Africa', title: 'North Africa Open Calls', desc: 'Open calls, grants and scholarships restricted to photographers and artists living in North Africa — Algeria, Egypt, Libya, Mauritania, Morocco, Sudan and Tunisia.' },
+  'central-west-africa': { short: 'Central & West Africa', title: 'Central & West Africa Open Calls', desc: 'Open calls, residencies and grants restricted to photographers, artists and curators who are nationals of and based in Central or West Africa.' },
   'qatar': { short: 'Qatar', title: 'Qatar Open Calls', desc: 'Open calls restricted to photographers and artists based in Qatar.' },
   'greece': { short: 'Greece', title: 'Greece-Only Open Calls', desc: 'Open calls restricted to photographers and artists who are Greek nationals or resident in Greece.' },
   'gulf-coast': { short: 'Gulf Coast', title: 'Gulf Coast Open Calls', desc: 'Open calls restricted to photographers and artists residing in US Gulf Coast states (Texas, Louisiana, Mississippi, Alabama, Georgia, Florida).' },
-  'new-england': { short: 'New England', title: 'New England Open Calls', desc: 'Open calls restricted to photographers and artists based in the New England states — Maine, New Hampshire, Vermont, Massachusetts, Rhode Island, and Connecticut.' },
+  'new-england': { short: 'New England', title: 'New England Open Calls', desc: 'Open calls restricted to photographers and artists based in the New England states — Maine, New Hampshire, Vermont, Massachusetts, Rhode Island and Connecticut.' },
   'connecticut': { short: 'Connecticut', title: 'Connecticut Open Calls', desc: 'Open calls restricted to photographers and artists based in Connecticut.' },
-  'northeast-us': { short: 'Northeast US', title: 'Northeast US Open Calls', desc: 'Open calls restricted to photographers and artists living in the northeastern United States — the New England states plus New York, New Jersey, and Pennsylvania.' },
+  'northeast-us': { short: 'Northeast US', title: 'Northeast US Open Calls', desc: 'Open calls restricted to photographers and artists living in the northeastern United States — the New England states plus New York, New Jersey and Pennsylvania.' },
   'spain': { short: 'Spain', title: 'Spain-Only Open Calls', desc: 'Open calls restricted to photographers and artists born or based in Spain.' },
   'catalonia-balearics': { short: 'Catalonia & Balearics', title: 'Open Calls for Catalonia & the Balearic Islands', desc: 'Open calls restricted to photographers and artists born in or resident in Catalonia or the Balearic Islands.' },
   'india': { short: 'India', title: 'India-Only Open Calls', desc: 'Open calls restricted to photographers and artists based in India.' },
@@ -1694,33 +1694,33 @@ const eligibilityGroups = {
   'nigerian-diaspora': { short: 'Nigerian diaspora', title: 'Open Calls for the Nigerian Diaspora', desc: 'Open calls restricted to Nigerian nationals and artists of Nigerian heritage living and working outside Nigeria.' },
   'nigeria': { short: 'Nigeria', title: 'Nigeria-Only Open Calls', desc: 'Open calls restricted to photographers and artists living and working in Nigeria.' },
   'israel': { short: 'Israel', title: 'Israel-Only Open Calls', desc: 'Open calls restricted to photographers and artists based in or professionally active in Israel.' },
-  '14-plus': { short: '14+', title: 'Open Calls Requiring 14+', desc: 'Open calls restricted to photographers and artists aged 14 or older. Exhibitions, grants, competitions, and awards with a 14+ age requirement.' },
-  '15-plus': { short: '15+', title: 'Open Calls Requiring 15+', desc: 'Open calls restricted to photographers and artists aged 15 or older. Exhibitions, grants, competitions, and awards with a 15+ age requirement.' },
-  '16-plus': { short: '16+', title: 'Open Calls Requiring 16+', desc: 'Open calls restricted to photographers and artists aged 16 or older. Exhibitions, grants, competitions, and awards with a 16+ age requirement.' },
-  '18-plus': { short: '18+', title: 'Open Calls Requiring 18+', desc: 'Open calls restricted to photographers and artists aged 18 or older. Exhibitions, grants, competitions, and awards with an 18+ age requirement.' },
-  '19-plus': { short: '19+', title: 'Open Calls Requiring 19+', desc: 'Open calls restricted to photographers and artists aged 19 or older. Exhibitions, grants, competitions, and awards with a 19+ age requirement.' },
-  '21-plus': { short: '21+', title: 'Open Calls Requiring 21+', desc: 'Open calls restricted to photographers and artists aged 21 or older. Exhibitions, grants, competitions, and awards with a 21+ age requirement.' },
-  '23-plus': { short: '23+', title: 'Open Calls Requiring 23+', desc: 'Open calls restricted to photographers and artists aged 23 or older. Exhibitions, grants, residencies, and awards with a 23+ age requirement.' },
-  '25-plus': { short: '25+', title: 'Open Calls Requiring 25+', desc: 'Open calls restricted to photographers and artists aged 25 or older. Exhibitions, grants, competitions, and awards with a 25+ age requirement.' },
-  '30-plus': { short: '30+', title: 'Open Calls Requiring 30+', desc: 'Open calls restricted to photographers and artists aged 30 or older. Exhibitions, grants, residencies, and awards with a 30+ age requirement.' },
-  '40-plus': { short: '40+', title: 'Open Calls for Artists 40+', desc: 'Open calls restricted to photographers and artists aged 40 or older. Exhibitions, grants, and awards for mature and established artists.' },
-  '45-plus': { short: '45+', title: 'Open Calls for Artists 45+', desc: 'Open calls restricted to photographers and artists aged 45 or older. Residencies, grants, and awards for mature and established artists.' },
-  '60-plus': { short: '60+', title: 'Open Calls for Artists 60+', desc: 'Open calls restricted to photographers and artists aged 60 or older. Exhibitions, grants, and awards for senior and later-career artists.' },
-  '65-plus': { short: '65+', title: 'Open Calls for Artists 65+', desc: 'Open calls restricted to photographers and artists aged 65 or older. Exhibitions, grants, and awards for senior and later-career artists.' },
-  'student': { short: 'Students', title: 'Open Calls for Students', desc: 'Open calls, prizes, and awards specifically for student photographers currently enrolled in a degree programme.' },
-  'ukraine': { short: 'Ukraine', title: 'Ukraine-Only Open Calls', desc: 'Open calls restricted to Ukrainian or Ukraine-based photographers and artists. Exhibitions, grants, workshops, and awards for Ukrainian artists.' },
-  'belarus': { short: 'Belarus', title: 'Belarus-Only Open Calls', desc: 'Open calls restricted to Belarusian photographers and artists or those based in Belarus. Exhibitions, grants, and awards for Belarusian artists.' },
-  'flinta': { short: 'FLINTA', title: 'Open Calls for FLINTA Artists', desc: 'Open calls for FLINTA (female, lesbian, inter, non-binary, trans, agender) photographers and visual artists. Grants, exhibitions, and awards.' },
-  'global-south': { short: 'Global South', title: 'Global South Open Calls', desc: 'Open calls for photographers and artists from the Global South — Africa, the Caribbean, Southeast Asia, Latin America, and the Middle East.' },
+  '14-plus': { short: '14+', title: 'Open Calls for Artists 14+', desc: 'Open calls restricted to photographers and artists aged 14 or older.' },
+  '15-plus': { short: '15+', title: 'Open Calls for Artists 15+', desc: 'Open calls restricted to photographers and artists aged 15 or older.' },
+  '16-plus': { short: '16+', title: 'Open Calls for Artists 16+', desc: 'Open calls restricted to photographers and artists aged 16 or older.' },
+  '18-plus': { short: '18+', title: 'Open Calls for Artists 18+', desc: 'Open calls restricted to photographers and artists aged 18 or older.' },
+  '19-plus': { short: '19+', title: 'Open Calls for Artists 19+', desc: 'Open calls restricted to photographers and artists aged 19 or older.' },
+  '21-plus': { short: '21+', title: 'Open Calls for Artists 21+', desc: 'Open calls restricted to photographers and artists aged 21 or older.' },
+  '23-plus': { short: '23+', title: 'Open Calls for Artists 23+', desc: 'Open calls restricted to photographers and artists aged 23 or older.' },
+  '25-plus': { short: '25+', title: 'Open Calls for Artists 25+', desc: 'Open calls restricted to photographers and artists aged 25 or older.' },
+  '30-plus': { short: '30+', title: 'Open Calls for Artists 30+', desc: 'Open calls restricted to photographers and artists aged 30 or older.' },
+  '40-plus': { short: '40+', title: 'Open Calls for Artists 40+', desc: 'Open calls restricted to photographers and artists aged 40 or older.' },
+  '45-plus': { short: '45+', title: 'Open Calls for Artists 45+', desc: 'Open calls restricted to photographers and artists aged 45 or older.' },
+  '60-plus': { short: '60+', title: 'Open Calls for Artists 60+', desc: 'Open calls restricted to photographers and artists aged 60 or older.' },
+  '65-plus': { short: '65+', title: 'Open Calls for Artists 65+', desc: 'Open calls restricted to photographers and artists aged 65 or older.' },
+  'student': { short: 'Students', title: 'Open Calls for Students', desc: 'Open calls, prizes and awards specifically for student photographers currently enrolled in a degree program.' },
+  'ukraine': { short: 'Ukraine', title: 'Ukraine-Only Open Calls', desc: 'Open calls restricted to Ukrainian or Ukraine-based photographers and artists.' },
+  'belarus': { short: 'Belarus', title: 'Belarus-Only Open Calls', desc: 'Open calls restricted to Belarusian photographers and artists or those based in Belarus.' },
+  'flinta': { short: 'FLINTA', title: 'Open Calls for FLINTA Artists', desc: 'Open calls for FLINTA (female, lesbian, inter, non-binary, trans, agender) photographers and visual artists.' },
+  'global-south': { short: 'Global South', title: 'Global South Open Calls', desc: 'Open calls for photographers and artists from the Global South — Africa, the Caribbean, Southeast Asia, Latin America and the Middle East.' },
   'france': { short: 'France', title: 'France-Only Open Calls', desc: 'Open calls restricted to photographers and artists who are French nationals or based in France.' },
-  'mid-career': { short: 'Mid-Career', title: 'Open Calls for Mid-Career Artists', desc: 'Open calls restricted to mid-career photographers and artists with significant professional experience and exhibition history.' },
+  'mid-career': { short: 'Mid-career', title: 'Open Calls for Mid-Career Artists', desc: 'Open calls restricted to mid-career photographers and artists with significant professional experience and exhibition history.' },
   'united-kingdom': { short: 'United Kingdom', title: 'UK-Only Open Calls', desc: 'Open calls restricted to photographers and artists based in the United Kingdom.' },
   'kazakhstan': { short: 'Kazakhstan', title: 'Kazakhstan-Only Open Calls', desc: 'Open calls restricted to photographers and artists from Kazakhstan.' },
   'netherlands': { short: 'Netherlands', title: 'Netherlands-Only Open Calls', desc: 'Open calls restricted to photographers and artists who are Dutch or based in the Netherlands.' },
   'belgium': { short: 'Belgium', title: 'Belgium-Only Open Calls', desc: 'Open calls restricted to photographers and artists who are Belgian or based in Belgium.' },
-  'curators': { short: 'Curators & Academics', title: 'Open Calls for Curators & Academics', desc: 'Open calls, fellowships, and research grants for curators, academics, and researchers developing exhibitions or publications.' },
+  'curators': { short: 'Curators & academics', title: 'Open Calls for Curators & Academics', desc: 'Open calls, fellowships and research grants for curators, academics and researchers developing exhibitions or publications.' },
   'scientists': { short: 'Scientists', title: 'Open Calls for Scientists', desc: 'Photography competitions and open calls for working scientists and researchers at graduate level and above.' },
-  'military-community': { short: 'Military Community', title: 'Open Calls for the Military Community', desc: 'Photography open calls and exhibitions for active-duty service members, veterans, and their families.' }
+  'military-community': { short: 'Military community', title: 'Open Calls for the Military Community', desc: 'Photography open calls and exhibitions for active-duty service members, veterans and their families.' }
 };
 
 // Collect which eligibility tags actually exist in data
@@ -1796,7 +1796,7 @@ ${buildStaticCallList(tagCalls)}
 
 // Eligibility index page
 const eligibilityOrder = [
-  { heading: 'Who Can Apply', tags: ['women', 'non-binary', 'flinta', 'black', 'bipoc', 'native-american', 'lgbtq', 'neurodivergent-disabled', 'immigrant', 'emerging', 'mid-career', 'student', 'professional', 'curators', 'art-educators', 'scientists', 'military-community', 'under-25', 'under-30', 'under-35', 'under-40', 'under-45', '14-plus', '15-plus', '16-plus', '18-plus', '19-plus', '21-plus', '23-plus', '25-plus', '30-plus', '40-plus', '45-plus', '60-plus', '65-plus', '10-18', '14-18', '12-25', '13-25', '18-26', '8-18', '8-22', '14-24', '16-25', '14-29', '18-35', '6-21'] },
+  { heading: 'Who can apply', tags: ['women', 'non-binary', 'flinta', 'black', 'bipoc', 'native-american', 'lgbtq', 'neurodivergent-disabled', 'immigrant', 'emerging', 'mid-career', 'student', 'professional', 'curators', 'art-educators', 'scientists', 'military-community', 'under-25', 'under-30', 'under-35', 'under-40', 'under-45', '14-plus', '15-plus', '16-plus', '18-plus', '19-plus', '21-plus', '23-plus', '25-plus', '30-plus', '40-plus', '45-plus', '60-plus', '65-plus', '10-18', '14-18', '12-25', '13-25', '18-26', '8-18', '8-22', '14-24', '16-25', '14-29', '18-35', '6-21'] },
   { heading: 'Where', tags: ['united-states', 'new-york-city', 'new-york-state', 'central-new-york', 'western-new-york', 'alaska', 'hawaii-island', 'pacific-northwest', 'arkansas', 'california', 'colorado', 'florida', 'georgia', 'idaho', 'montana', 'prince-georges-county-md', 'mercer-county-nj', 'palm-beach-county', 'massachusetts-rhode-island', 'cape-cod-and-islands', 'connecticut', 'berkshires', 'michigan', 'detroit-area', 'minnesota', 'indiana', 'ohio', 'northeast-ohio', 'lakewood-co', 'kentucky', 'alabama', 'new-hampshire-vermont', 'new-jersey', 'new-mexico', 'oklahoma', 'south-dakota', 'oregon', 'texas', 'utah', 'virginia', 'arizona', 'washington', 'wisconsin', 'chippewa-valley', 'vermont', 'bay-area', 'san-ramon', 'greensboro', 'chicago-area', 'cincinnati-area', 'dayton-area', 'atlanta-area', 'charlotte-area', 'houston-area', 'boston-area', 'twin-cities-area', 'waco-area', 'abilene-area', 'west-michigan', 'sioux-falls-area', 'hudson-valley', 'kansas-region', 'inland-empire', 'inland-northwest', 'los-angeles', 'philadelphia', 'portland-area', 'stamford-area', 'providence-area', 'baltimore-region', 'washington-dc', 'dc-maryland-virginia', 'frederick-county-md', 'st-joseph-region', 'st-louis-region', 'southern-illinois', 'roanoke-area', 'richmond-area', 'northern-california', 'southern-california', 'ventura-county', 'sonoma-county', 'boulder-area', 'tampa-bay', 'tri-state', 'ark-la-tex', 'south-central-us', 'central-us', 'ks-ne-mo-ok-co', 'mn-ia-wi', 'wi-ia-mn-il-mi', 'in-oh-il-mi-ky-mo-ia-wi-ks-ne', 'continental-us', 'new-england', 'northeast-us', 'great-lakes', 'gulf-coast', 'mid-atlantic-us', 'va-wv-md-dc-nc', 'de-pa-md-nj-va-dc', 'midwest-us', 'western-us', 'southwest-us', 'southeast-us', 'canada', 'ontario', 'metro-vancouver', 'us-canada', 'north-america', 'europe', 'europe-mediterranean', 'australia', 'south-australia', 'nsw-act', 'australia-new-zealand', 'new-zealand', 'baltics-finland', 'baltic-states', 'lithuania', 'argentina', 'bulgaria', 'commonwealth', 'france', 'germany', 'india', 'ireland', 'israel', 'italy', 'japan', 'kazakhstan', 'lower-austria', 'germany-austria-switzerland', 'malta', 'maritimes', 'morocco', 'netherlands', 'belgium', 'nordic', 'copenhagen', 'cologne', 'sweden', 'portugal', 'portugal-lusophone-africa', 'spain', 'catalonia-balearics', 'switzerland', 'taiwan', 'ukraine', 'belarus', 'united-kingdom', 'england', 'london', 'north-east-england', 'oxfordshire', 'south-west-england', 'wales', 'singapore', 'philippines', 'southeast-asia', 'hong-kong-macau', 'non-european', 'wana', 'north-africa', 'qatar', 'central-west-africa', 'south-africa', 'nigeria', 'nigerian-diaspora', 'greece'] },
   { heading: 'Medium', tags: ['analog-photography', 'alternative-process'] },
   { heading: 'Focus', tags: ['african-diaspora', 'asian-american', 'caribbean', 'global-south', 'jewish', 'latin-america', 'puerto-rico', 'south-asian'] },
@@ -1844,14 +1844,14 @@ if (eligibilityPageSlugs.length) {
   const eligIndexHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
-  ${HEAD({ title: `Open Calls by Eligibility ${YEAR}`, description: 'Browse open calls by eligibility. Find calls for women, emerging artists, LGBTQ+ photographers, regional restrictions, analog photography, and more.', canonical: `${SITE}/eligibility`, jsonLd: collectionPageLd(`Open Calls by Eligibility ${YEAR}`, "Browse open calls by eligibility.", `${SITE}/eligibility/`), cssVersion, robots: 'noindex, follow' })}
+  ${HEAD({ title: `Open Calls by Eligibility ${YEAR}`, description: 'Browse open calls by eligibility. Find calls for women, emerging artists, LGBTQ+ photographers and analog photography, and calls limited to one place.', canonical: `${SITE}/eligibility`, jsonLd: collectionPageLd(`Open Calls by Eligibility ${YEAR}`, "Browse open calls by eligibility.", `${SITE}/eligibility/`), cssVersion, robots: 'noindex, follow' })}
 </head>
 <body>
 
   ${buildHeader()}
 
   <main>
-    ${buildHero('', 'Eligibility', 'Browse open calls by eligibility. Find calls for women, emerging artists, LGBTQ+ photographers, regional restrictions, analog photography, and more.')}
+    ${buildHero('', 'Eligibility', 'Browse open calls by eligibility. Find calls for women, emerging artists, LGBTQ+ photographers and analog photography, and calls limited to one place.')}
 
     <section class="index-list" id="indexList">
       ${buildEligibilityIndexItems()}
@@ -1873,11 +1873,11 @@ if (eligibilityPageSlugs.length) {
 
 // === Prize category pages ===
 const prizeGroups = {
-  'cash': { short: 'Cash Prize', title: 'Open Calls with Cash Prizes', desc: 'Open calls offering cash awards, grants, and monetary prizes for photographers and visual artists. Browse competitions with cash prizes and apply today.' },
-  'exhibition': { short: 'Exhibition', title: 'Open Calls with Exhibition Prizes', desc: 'Open calls where the prize includes an exhibition — solo shows, group exhibitions, and gallery opportunities for photographers and visual artists worldwide.' },
-  'publication': { short: 'Publication', title: 'Open Calls with Publication Prizes', desc: 'Open calls where the prize includes publication — photobooks, catalogs, magazine features, and print editions for photographers and visual artists.' },
-  'residency': { short: 'Residency', title: 'Open Calls with Residency Prizes', desc: 'Open calls where the prize includes an artist residency, studio access, or accommodation. Find residency opportunities for photographers and visual artists.' },
-  'fellowship': { short: 'Fellowship', title: 'Open Calls with Fellowship Prizes', desc: 'Open calls offering fellowships for photographers and visual artists. Funded fellowships, mentoring programs, and professional development opportunities.' }
+  'cash': { short: 'Cash prize', title: 'Open Calls with Cash Prizes', desc: 'Open calls offering cash awards, grants and money prizes for photographers and visual artists.' },
+  'exhibition': { short: 'Exhibition', title: 'Open Calls with Exhibition Prizes', desc: 'Open calls where the prize includes an exhibition — solo shows and group exhibitions for photographers and visual artists worldwide.' },
+  'publication': { short: 'Publication', title: 'Open Calls with Publication Prizes', desc: 'Open calls where the prize includes publication — photobooks, catalogs, magazine features and print editions for photographers and visual artists.' },
+  'residency': { short: 'Residency', title: 'Open Calls with Residency Prizes', desc: 'Open calls where the prize includes an artist residency, studio access or accommodation, for photographers and visual artists.' },
+  'fellowship': { short: 'Fellowship', title: 'Open Calls with Fellowship Prizes', desc: 'Open calls offering fellowships for photographers and visual artists. Funded fellowships, mentoring programs and professional development.' }
 };
 
 const prizeCatTags = {};
@@ -1947,14 +1947,14 @@ if (prizeCatPageSlugs.length) {
   const prizeIndexHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
-  ${HEAD({ title: `Open Calls by Prize Type ${YEAR}`, description: 'Browse open calls by prize type. Find calls with cash prizes, exhibitions, publications, residencies, and fellowships.', canonical: `${SITE}/prize`, jsonLd: collectionPageLd(`Open Calls by Prize Type ${YEAR}`, "Browse open calls by prize type.", `${SITE}/prize/`), cssVersion, robots: 'noindex, follow' })}
+  ${HEAD({ title: `Open Calls by Prize Type ${YEAR}`, description: 'Browse open calls by prize type. Find calls with cash prizes, exhibitions, publications, residencies and fellowships.', canonical: `${SITE}/prize`, jsonLd: collectionPageLd(`Open Calls by Prize Type ${YEAR}`, "Browse open calls by prize type.", `${SITE}/prize/`), cssVersion, robots: 'noindex, follow' })}
 </head>
 <body>
 
   ${buildHeader()}
 
   <main>
-    ${buildHero('', 'Prizes', 'Browse open calls by prize type. Find calls with cash prizes, exhibitions, publications, residencies, and fellowships.')}
+    ${buildHero('', 'Prizes', 'Browse open calls by prize type. Find calls with cash prizes, exhibitions, publications, residencies and fellowships.')}
 
     <section class="index-list" id="indexList">
       ${buildPrizeIndexItems()}
@@ -1976,15 +1976,15 @@ if (prizeCatPageSlugs.length) {
 
 // === Requirements (submission) pages ===
 const requirementGroups = {
-  '1-image': { short: 'Single image', title: 'Open Calls Requiring a Single Image', desc: 'Open calls and competitions where you submit just one image. Single-photo entries for photographers and visual artists.' },
-  '2-5-images': { short: '2–5 images', title: 'Open Calls Requiring 2–5 Images', desc: 'Open calls accepting a small set of 2 to 5 images. Compact submissions for photographers and visual artists.' },
-  '6-10-images': { short: '6–10 images', title: 'Open Calls Requiring 6–10 Images', desc: 'Open calls accepting a mid-size set of 6 to 10 images. Browse and apply with a short series.' },
-  '11-20-images': { short: '11–20 images', title: 'Open Calls Requiring 11–20 Images', desc: 'Open calls accepting a larger set of 11 to 20 images. Ideal for extended series and bodies of work.' },
-  '21-plus-images': { short: '21+ images', title: 'Open Calls Requiring 21+ Images', desc: 'Open calls accepting large submissions of more than 20 images. For extensive projects and bodies of work.' },
-  'unlimited': { short: 'Unlimited images', title: 'Open Calls With No Image Limit', desc: 'Open calls that place no cap on the number of images you can submit. Show as much work as you like.' },
+  '1-image': { short: 'Single image', title: 'Open Calls Requiring a Single Image', desc: 'Open calls and competitions where you submit one image.' },
+  '2-5-images': { short: '2–5 images', title: 'Open Calls Requiring 2–5 Images', desc: 'Open calls accepting a set of 2–5 images.' },
+  '6-10-images': { short: '6–10 images', title: 'Open Calls Requiring 6–10 Images', desc: 'Open calls accepting a set of 6–10 images.' },
+  '11-20-images': { short: '11–20 images', title: 'Open Calls Requiring 11–20 Images', desc: 'Open calls accepting a set of 11–20 images.' },
+  '21-plus-images': { short: '21+ images', title: 'Open Calls Requiring 21+ Images', desc: 'Open calls accepting more than 20 images.' },
+  'unlimited': { short: 'Unlimited images', title: 'Open Calls With No Image Limit', desc: 'Open calls that place no cap on the number of images you can submit.' },
   'portfolio': { short: 'Portfolio / series', title: 'Open Calls Requiring a Portfolio', desc: 'Open calls asking for a portfolio, cohesive series, or body of work rather than a fixed image count.' },
-  'photobook': { short: 'Photobook / dummy', title: 'Open Calls Requiring a Photobook', desc: 'Open calls and awards asking for a photobook, book dummy, or zine. Submissions for photobook makers and publishers.' },
-  'proposal': { short: 'Proposal / project', title: 'Open Calls Requiring a Proposal', desc: 'Open calls, grants, and residencies asking for a project proposal, statement of intent, or budget alongside work.' }
+  'photobook': { short: 'Photobook / dummy', title: 'Open Calls Requiring a Photobook', desc: 'Open calls and awards asking for a photobook, book dummy or zine.' },
+  'proposal': { short: 'Proposal / project', title: 'Open Calls Requiring a Proposal', desc: 'Open calls, grants and residencies asking for a project proposal, statement of intent or budget alongside work.' }
 };
 const requirementOrder = ['1-image', '2-5-images', '6-10-images', '11-20-images', '21-plus-images', 'unlimited', 'portfolio', 'photobook', 'proposal'];
 
@@ -2048,14 +2048,14 @@ if (requirementPageSlugs.length) {
   const requirementsIndexHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
-  ${HEAD({ title: `Open Calls by Submission Requirements ${YEAR}`, description: 'Browse open calls by what you need to submit — a single image, a small set, a full series, a portfolio, a photobook, or a project proposal.', canonical: `${SITE}/requirements`, jsonLd: collectionPageLd(`Open Calls by Submission Requirements ${YEAR}`, "Browse open calls by submission requirements.", `${SITE}/requirements/`), cssVersion, robots: 'noindex, follow' })}
+  ${HEAD({ title: `Open Calls by Submission Requirements ${YEAR}`, description: 'Browse open calls by what you need to submit — a single image, a small set, a full series, a portfolio, a photobook or a project proposal.', canonical: `${SITE}/requirements`, jsonLd: collectionPageLd(`Open Calls by Submission Requirements ${YEAR}`, "Browse open calls by submission requirements.", `${SITE}/requirements/`), cssVersion, robots: 'noindex, follow' })}
 </head>
 <body>
 
   ${buildHeader()}
 
   <main>
-    ${buildHero('', 'Requirements', 'Browse open calls by what you need to submit — a single image, a small set, a full series, a portfolio, a photobook, or a project proposal.')}
+    ${buildHero('', 'Requirements', 'Browse open calls by what you need to submit — a single image, a small set, a full series, a portfolio, a photobook or a project proposal.')}
 
     <section class="index-list" id="indexList">
       ${buildRequirementIndexItems()}
@@ -2080,9 +2080,9 @@ if (requirementPageSlugs.length) {
 // Dropbox / Google Drive), grouped with the SAME submitViaLabel() the "Submit via"
 // row links from. The label on every detail page points at /submit-via/.
 const submitViaGroups = {
-  'website':      { label: 'Website',      short: 'Website / form', title: 'Open Calls You Submit Online',           desc: 'Open calls you enter through the organiser’s website, an online entry form, or a submission platform.' },
-  'email':        { label: 'Email',        short: 'Email',          title: 'Open Calls You Submit by Email',          desc: 'Open calls you enter by emailing your work directly to the organiser.' },
-  'post':         { label: 'Post',         short: 'Post / mail',    title: 'Open Calls You Submit by Post',           desc: 'Open calls that ask for physical prints, books, or materials sent by mail.' },
+  'website':      { label: 'Website',      short: 'Website / form', title: 'Open Calls You Submit Online',           desc: 'Open calls you enter through the organizer’s website, an online entry form or a submission platform.' },
+  'email':        { label: 'Email',        short: 'Email',          title: 'Open Calls You Submit by Email',          desc: 'Open calls you enter by emailing your work directly to the organizer.' },
+  'post':         { label: 'Post',         short: 'Post / mail',    title: 'Open Calls You Submit by Post',           desc: 'Open calls that ask for physical prints, books or materials sent by mail.' },
   'wetransfer':   { label: 'WeTransfer',   short: 'WeTransfer',     title: 'Open Calls You Submit via WeTransfer',    desc: 'Open calls that collect files through WeTransfer or a similar file-transfer service.' },
   'instagram':    { label: 'Instagram',    short: 'Instagram',      title: 'Open Calls You Submit via Instagram',     desc: 'Open calls you enter through Instagram — by tagging, posting, or direct message.' },
   'dropbox':      { label: 'Dropbox',      short: 'Dropbox',        title: 'Open Calls You Submit via Dropbox',       desc: 'Open calls that collect files through a shared Dropbox folder or link.' },
@@ -2152,7 +2152,7 @@ function buildSubmitViaIndexItems() {
 }
 
 if (submitViaPageSlugs.length) {
-  const submitViaDesc = 'How you send your work to the open calls listed here — through a website or online form, by email, by post, or via a file-transfer service.';
+  const submitViaDesc = 'How you send your work to the open calls listed here — through a website or online form, by email, by post or via a file-transfer service.';
   const submitViaIndexHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -2188,8 +2188,8 @@ if (submitViaPageSlugs.length) {
 // stored wording stays as written on the call page; aiPolicyBucket() (shared.js)
 // files it under one of three groups. Wordings it can't file stay unlinked.
 const aiPolicyGroups = {
-  'accepted':     { short: 'AI accepted',     title: 'Open Calls That Accept AI Work',        desc: 'Open calls that accept AI-generated or AI-assisted work — some ask you to disclose it, some keep a separate category for it.' },
-  'editing-only': { short: 'AI editing only', title: 'Open Calls That Allow AI Editing Only', desc: 'Open calls that allow AI editing or assistance but not AI-generated work. Read each call’s rules for exactly what it allows.' },
+  'accepted':     { short: 'AI accepted',     title: 'Open Calls That Accept AI Work',        desc: 'Open calls that accept AI-generated or AI-assisted work — some ask you to disclose it; some keep a separate category for it.' },
+  'editing-only': { short: 'AI editing only', title: 'Open Calls That Allow AI Editing Only', desc: 'Open calls that allow AI editing or assistance but not AI-generated work.' },
   'not-accepted': { short: 'No AI',           title: 'Open Calls That Do Not Accept AI',      desc: 'Open calls whose rules say AI is not accepted in the work you submit.' }
 };
 const aiPolicyOrder = ['accepted', 'editing-only', 'not-accepted'];
@@ -2240,7 +2240,7 @@ ${buildStaticCallList(tagCalls)}
 });
 
 if (aiPolicyPageSlugs.length) {
-  const aiPolicyDesc = 'Browse open calls by what their rules say about AI — calls that accept AI work, calls that allow AI editing only, and calls that do not accept AI.';
+  const aiPolicyDesc = 'Browse open calls by what their rules say about AI — calls that accept AI work, calls that allow AI editing only and calls that do not accept AI.';
   const aiPolicyIndexHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -2309,7 +2309,7 @@ const usStateIndexItems = buildIndexItems(Object.keys(stateCounts).map(state => 
 
 // === Country landing pages ===
 const countryNames = {
-  'USA': 'the United States', 'UK': 'the United Kingdom', 'UAE': 'the United Arab Emirates', 'Netherlands': 'the Netherlands'
+  'USA': 'the United States', 'UK': 'the United Kingdom', 'United Kingdom': 'the United Kingdom', 'UAE': 'the United Arab Emirates', 'United Arab Emirates': 'the United Arab Emirates', 'Netherlands': 'the Netherlands', 'Czech Republic': 'the Czech Republic', 'Philippines': 'the Philippines'
 };
 
 Object.entries(countryCounts)
@@ -2331,8 +2331,8 @@ Object.entries(countryCounts)
     const robotsDirective = robotsFor(indexable);
     const title = isOnline ? 'Online Open Calls for Artists' : `Open Calls for Artists in ${fullName}`;
     const desc = isOnline
-      ? 'Online open calls, competitions, and submissions for photographers and visual artists. No travel required — apply from anywhere.'
-      : `Find open calls, exhibitions, grants, and residencies for photographers and visual artists in ${fullName}. Browse and apply today.`;
+      ? 'Online open calls and competitions for photographers and visual artists.'
+      : `Find open calls, exhibitions, grants and residencies for photographers and visual artists in ${fullName}.`;
 
     const html = `<!DOCTYPE html>
 <html lang="en">
@@ -2380,7 +2380,7 @@ Object.entries(stateCounts).forEach(([state]) => {
   const indexable = shouldIndexStatePage(stats.open);
   const robotsDirective = robotsFor(indexable);
   const title = `Open Calls for Artists in ${fullStateName}`;
-  const desc = `Find open calls, exhibitions, grants, and residencies for photographers and visual artists in ${fullStateName}. Browse and apply today.`;
+  const desc = `Find open calls, exhibitions, grants and residencies for photographers and visual artists in ${fullStateName}.`;
 
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -2421,7 +2421,7 @@ Object.entries(orgCounts)
     const stats = listStats(orgCalls);
     const robotsDirective = 'noindex, follow';
     const title = `${org} - Open Calls`;
-    const desc = `Open calls and submission opportunities from ${org}. Browse exhibitions, grants, residencies, and more for photographers and visual artists.`;
+    const desc = `Open calls from ${org} for photographers and visual artists.`;
 
     // Check for slug collision with reserved system pages or call/country pages
     if (RESERVED.includes(slug)) {
@@ -2512,7 +2512,7 @@ function jurySentence(p) {
   if (!titles.length) return s1;
   const items = titles.slice(0, 3).map(t => `as ${t.role}${t.year ? ` (${t.year})` : ''}`);
   if (titles.length > 3) items.push(`${titles.length - 3} other title${titles.length - 3 > 1 ? 's' : ''}`);
-  return `${s1} Listed ${items.length === 1 ? items[0] : `${items.slice(0, -1).join(', ')}, and ${items[items.length - 1]}`}.`;
+  return `${s1} Listed ${items.length === 1 ? items[0] : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`}.`;
 }
 // A written summary holds while it was written for exactly the person's linked calls; otherwise it is STALE: the page
 // prints the generated sentence and the build says so (the update and verify jobs rewrite it, SPEC §6). A person on 2+
@@ -2623,7 +2623,7 @@ function artistSentence(a) {
   if (!items.length) return s1;
   const parts = items.slice(0, 3).map(t => `under ${t.label}${t.year ? ` (${t.year})` : ''}`);
   if (items.length > 3) parts.push(`${items.length - 3} other label${items.length - 3 > 1 ? 's' : ''}`);
-  return `${s1} Listed ${parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(', ')}, and ${parts[parts.length - 1]}`}.`;
+  return `${s1} Listed ${parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`}.`;
 }
 const artistFiles = new Map();
 {
@@ -2782,7 +2782,7 @@ const sortedResultsMonths = Object.keys(resultsMonthGroups).sort((a, b) => {
 // Results order under each heading once: today's named days, tomorrow's, then the months in turn, each by the last day the
 // words allow (2026-11-29: "end of November" calls, whose last day is tomorrow, sorted in among tomorrow's named days, and
 // "Results Tomorrow" and "November 2026" alternated six times on a page). resultsSection is defined below; this runs later.
-const resultsRank = c => { const s = resultsSection(c); return s === 'Results Today' ? 0 : s === 'Results Tomorrow' ? 1 : 2; };
+const resultsRank = c => { const s = resultsSection(c); return s === 'Results today' ? 0 : s === 'Results tomorrow' ? 1 : 2; };
 const resultsOrder = (a, b) => (resultsRank(a) - resultsRank(b)) || (resultsRank(a) === 2 ? resultsWhen(a).month.localeCompare(resultsWhen(b).month) : 0)
   || resultsWhen(a).last.localeCompare(resultsWhen(b).last) || b.deadline.localeCompare(a.deadline) || a.title.localeCompare(b.title);
 const resultsMonthLive = g => g.calls.some(c => isOpen(c) || resultsListed(c));
@@ -2790,8 +2790,8 @@ const resultsMonthLive = g => g.calls.some(c => isOpen(c) || resultsListed(c));
 const resultsSectionNow = new Date();
 const resultsSection = c => {
   const r = resultsText(c, resultsSectionNow);
-  if (r && r.text === 'Results today') return 'Results Today';
-  if (r && r.text === 'Results tomorrow') return 'Results Tomorrow';
+  if (r && r.text === 'Results today') return 'Results today';
+  if (r && r.text === 'Results tomorrow') return 'Results tomorrow';
   const m = resultsWhen(c).month;
   return MONTHS_CAP[+m.slice(5, 7) - 1] + ' ' + m.slice(0, 4);
 };
@@ -2824,7 +2824,7 @@ if (continuousCalls.length) {
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
-  ${HEAD({ title: 'Open Calls With Rolling Deadlines', description: `${stats.open} open calls for artists with no fixed deadline. Photography competitions, exhibitions, publications, and residencies that take submissions on a rolling basis.`, canonical: `${SITE}/deadlines/continuous`, jsonLd: collectionPageLd('Open Calls With Rolling Deadlines', desc, `${SITE}/deadlines/continuous/`), breadcrumbs: [{ name: 'Deadlines', url: `${SITE}/deadlines/` }, { name: 'Continuous', url: `${SITE}/deadlines/continuous/` }], cssVersion, robots: stats.open > 0 ? 'index, follow' : 'noindex, follow' })}
+  ${HEAD({ title: 'Open Calls with Rolling Deadlines', description: `${stats.open} open calls for artists with no fixed deadline: photography competitions, exhibitions, publications and residencies that take submissions on a rolling basis.`, canonical: `${SITE}/deadlines/continuous`, jsonLd: collectionPageLd('Open Calls With Rolling Deadlines', desc, `${SITE}/deadlines/continuous/`), breadcrumbs: [{ name: 'Deadlines', url: `${SITE}/deadlines/` }, { name: 'Continuous', url: `${SITE}/deadlines/continuous/` }], cssVersion, robots: stats.open > 0 ? 'index, follow' : 'noindex, follow' })}
 </head>
 <body>
 
@@ -2882,7 +2882,7 @@ const deadlinesIndexItems = [
 const deadlinesIndexHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
-  ${HEAD({ title: `Open Calls by Deadline ${YEAR}`, description: 'Browse open calls by deadline month. Find photography competitions, exhibitions, grants, and residencies organized by submission deadline.', canonical: `${SITE}/deadlines`, jsonLd: collectionPageLd(`Open Calls by Deadline ${YEAR}`, "Browse open calls by deadline month.", `${SITE}/deadlines/`), cssVersion })}
+  ${HEAD({ title: `Open Calls by Deadline ${YEAR}`, description: 'Browse open calls by deadline month. Find photography competitions, exhibitions, grants and residencies organized by submission deadline.', canonical: `${SITE}/deadlines`, jsonLd: collectionPageLd(`Open Calls by Deadline ${YEAR}`, "Browse open calls by deadline month.", `${SITE}/deadlines/`), cssVersion })}
 </head>
 <body>
 
@@ -2916,7 +2916,7 @@ const SUBMIT_HEADER = buildHeader();
 const submitHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
-  ${HEAD({ title: 'Submit an Open Call', description: 'Know an open call we should list? Submit it here. We review every suggestion.', canonical: `${SITE}/submit`, cssVersion })}
+  ${HEAD({ title: 'Submit an Open Call', description: 'Know an open call I should list? Submit it here. I review every suggestion.', canonical: `${SITE}/submit`, cssVersion })}
 </head>
 <body>
 
@@ -3013,11 +3013,11 @@ const submitHtml = `<!DOCTYPE html>
               document.getElementById('submitThanks').style.display = '';
               document.querySelector('.hero h1').innerHTML = 'Thanks for submitting. I’ll check it against <a href="#what-gets-listed">what gets listed</a> and add it if it fits.';
             } else {
-              btn.textContent = 'Something went wrong, try again';
+              btn.textContent = 'Something went wrong. Try again.';
               btn.style.opacity = '';
             }
           }).catch(function() {
-            btn.textContent = 'Something went wrong, try again';
+            btn.textContent = 'Something went wrong. Try again.';
             btn.style.opacity = '';
           });
         });
@@ -3105,11 +3105,11 @@ console.log('  Submit page');
               document.getElementById('contactThanks').style.display = '';
               document.querySelector('.hero h1').textContent = 'Thanks for your message';
             } else {
-              btn.textContent = 'Something went wrong, try again';
+              btn.textContent = 'Something went wrong. Try again.';
               btn.style.opacity = '';
             }
           }).catch(function() {
-            btn.textContent = 'Something went wrong, try again';
+            btn.textContent = 'Something went wrong. Try again.';
             btn.style.opacity = '';
           });
         });
@@ -3155,17 +3155,17 @@ const aboutHtml = `<!DOCTYPE html>
       <h1>Monographica Open Calls is an editorial directory of opportunities for photographers and visual artists.</h1>
     </section>
 
-    <p class="call-detail-description about-intro">It brings together exhibitions, grants, residencies, awards, publications, portfolio reviews, and educational programs, with an emphasis on opportunities with clear deadlines or rolling application windows.</p>
+    <p class="call-detail-description about-intro">It brings together exhibitions, grants, residencies, awards, publications, portfolio reviews and educational programs, with an emphasis on opportunities with clear deadlines or rolling application windows.</p>
     <p class="call-detail-description about-intro">The directory is curated and maintained by <a href="https://hh.sh" target="_blank" rel="noopener">HH</a>, a photographer and visual artist.</p>
 
     <section class="index-list about-list about-columns">
       <div class="about-block">
       <h2 class="section-header">How calls are selected</h2>
-      <p class="call-detail-description">Calls are gathered from official organization pages, organizer announcements, newsletters, public listings, and reader submissions. Priority is given to listings that provide enough practical information for artists to assess an opportunity: deadline, fee, prize or outcome, location, eligibility, submission requirements, organizer, and application link.</p>
+      <p class="call-detail-description">Calls are gathered from official organization pages, organizer announcements, newsletters, public listings and reader submissions. Priority is given to listings that provide enough practical information for artists to assess an opportunity: deadline, fee, prize or outcome, location, eligibility, submission requirements, organizer and application link.</p>
       </div>
       <div class="about-block">
       <h2 class="section-header">Verification</h2>
-      <p class="call-detail-description">Before publication, details are checked against the official call page where possible. Where shown, the "Verified by Monographica" date indicates when the listing was last checked against its official source. Because organizers can change deadlines, fees, juries, or eligibility after publication, each listing links to the official source and asks readers to confirm details before applying.</p>
+      <p class="call-detail-description">Before publication, details are checked against the official call page where possible. Where shown, the "Verified by Monographica" date indicates when the listing was last checked against its official source. Because organizers can change deadlines, fees, juries or eligibility after publication, each listing links to the official source.</p>
       </div>
       <div class="about-block">
       <h2 class="section-header">Updates and archives</h2>
@@ -3200,11 +3200,11 @@ writeGenerated('about/index.html', aboutHtml);
     ['privacy', 'Privacy', [
       'Monographica runs this site. It sets no cookies and stores nothing in your browser. Cloudflare counts visits without cookies and without identifying anyone. As with any website, Cloudflare and GitHub, which deliver the pages, see your IP address when you visit.']],
     ['submit-form', 'The submit form', [
-      'It sends what you type to Formspree, which passes it on to us. It asks for no name or email.']],
+      'It sends what you type to Formspree, which passes it on to me. It asks for no name or email.']],
     ['people', 'People named on this site', [
-      'Jurors are named as organisers name them on their own call pages, with the role as published. A juror also has a page listing the calls they judged. Artists are named as organisers name them in their published results, with the label as published, and each has a page listing the calls they were announced in. Nothing else is published about them. If something is wrong, send the organiser’s page through the <a href="/submit/">submit form</a>.']],
+      'Jurors are named as organizers name them on their own call pages, with the role as published. A juror also has a page listing the calls they judged. Artists are named as organizers name them in their published results, with the label as published, and each has a page listing the calls they were announced in. Nothing else is published about them. If something is wrong, send the organizer’s page through the <a href="/submit/">submit form</a>.']],
     ['contact', 'Contact', [
-      'The <a href="/contact/">contact form</a> sends your message, and your email address if you give one, to Formspree, which passes it on to us.']],
+      'The <a href="/contact/">contact form</a> sends your message, and your email address if you give one, to Formspree, which passes it on to me.']],
   ];
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -3326,8 +3326,8 @@ const browseCategories = Object.entries(categories).map(([cat]) => {
 
 const browseFees = [
   { label: 'Free', href: '/fees/free/', ...listStats(data.calls.filter(feeFilters['free'])) },
-  { label: 'Free Entry, Additional Fees', href: '/fees/free-entry/', ...listStats(data.calls.filter(feeFilters['free-entry'])) },
-  { label: 'Entry Fee', href: '/fees/entry-fee/', ...listStats(data.calls.filter(feeFilters['entry-fee'])) }
+  { label: 'Free entry, additional fees', href: '/fees/free-entry/', ...listStats(data.calls.filter(feeFilters['free-entry'])) },
+  { label: 'Entry fee', href: '/fees/entry-fee/', ...listStats(data.calls.filter(feeFilters['entry-fee'])) }
 ];
 const browsePrizes = prizeOrder.filter(t => prizeCatTags[t]).map(tag => ({
   label: prizeGroups[tag].short, href: `/prize/${tag}/`, total: prizeCatTags[tag] || 0, open: openPrizeCatTags[tag] || 0
@@ -3364,14 +3364,14 @@ const browseOrgs = Object.entries(orgCounts)
 const browseHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
-  ${HEAD({ title: `Browse All Open Calls ${YEAR}`, description: 'Browse open calls for photographers and visual artists by category, location, eligibility, and organization. Find exhibitions, grants, residencies, and competitions worldwide.', canonical: `${SITE}/browse`, jsonLd: collectionPageLd(`Browse All Open Calls ${YEAR}`, "Browse open calls for photographers and visual artists by category, location, eligibility, and organization.", `${SITE}/browse/`), cssVersion })}
+  ${HEAD({ title: `Browse All Open Calls ${YEAR}`, description: 'Browse open calls for photographers and visual artists by category, location, eligibility and organization. Find exhibitions, grants, residencies and competitions worldwide.', canonical: `${SITE}/browse`, jsonLd: collectionPageLd(`Browse All Open Calls ${YEAR}`, "Browse open calls for photographers and visual artists by category, location, eligibility and organization.", `${SITE}/browse/`), cssVersion })}
 </head>
 <body>
 
   ${buildHeader()}
 
   <main>
-    ${buildHero('', 'Browse our categories to navigate a growing collection of opportunities for artists, photographers and creatives.', '')}   ${/* the owner's sentence as the title, no line under it, as Home and Just Added (2026-11-28) */ ''}
+    ${buildHero('', 'Browse a growing collection of open calls for artists and photographers.', '')}   ${/* the owner's sentence as the title, no line under it, as Home and Just Added (2026-11-28) */ ''}
 
     <section class="index-list browse-list">
 ${buildBrowseSection('Deadlines', browseDeadlines, '/deadlines/', { keepOrder: true, see: [['/deadlines/', 'See all deadlines']] })}
@@ -3639,7 +3639,7 @@ const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
 <channel>
   <title>Open Calls for Artists — Monographica</title>
   <link>${SITE}</link>
-  <description>Curated list of open calls for photographers and visual artists. Exhibitions, grants, residencies, and publications worldwide.</description>
+  <description>Curated list of open calls for photographers and visual artists. Exhibitions, grants, residencies and publications worldwide.</description>
   <language>en</language>
   <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
   <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>
@@ -3817,7 +3817,7 @@ const justAnnouncedCalls = [];
   resultsCalls.push(...justAnnouncedCalls, ...data.calls.filter(c => !ja.has(c) && !isOpen(c) && closedResultsText(c, now)).sort(resultsOrder));
   const html = plainListHtml({ title: 'Upcoming Open Call Results', h1: 'Recent results and upcoming announcement dates for closed open calls.', desc: 'Upcoming results announcements from closed calls for photographers and visual artists, soonest first.', canonicalPath: '/results/' });
   resultsFiles.push(...writeListPages(html, '/results/', resultsCalls, (chunk, k, count) =>
-    renderSectionedCards(chunk, c => ja.has(c) ? 'Just Announced' : resultsSection(c), 'results') + paginationNav('/results/', k, count),
+    renderSectionedCards(chunk, c => ja.has(c) ? 'Just announced' : resultsSection(c), 'results') + paginationNav('/results/', k, count),
     { labelFor: k => k > 1 ? `Page ${k}` : '' }));
   console.log(`  Results: ${resultsCalls.length} calls on ${resultsFiles.length} page(s), ${justAnnouncedCalls.length} of them Just Announced`);
 }
@@ -3841,7 +3841,7 @@ const newFiles = [];
     return 'Added earlier';
   };
   const recent = data.calls.filter(isOpen).sort((a, b) => (b.dateAdded || '').localeCompare(a.dateAdded || ''));
-  const html = plainListHtml({ title: 'Recently Added Open Calls', h1: 'Recently added open calls and submission opportunities for photographers and visual artists.', desc: 'The newest open calls for photographers and visual artists, most recently added first.', canonicalPath: '/new/' });
+  const html = plainListHtml({ title: 'Recently Added Open Calls', h1: 'Recently added open calls for photographers and visual artists.', desc: 'The newest open calls for photographers and visual artists, most recently added first.', canonicalPath: '/new/' });
   newFiles.push(...writeListPages(html, '/new/', recent, (chunk, k, count) =>
     renderSectionedCards(chunk, addedSection) + paginationNav('/new/', k, count),
     { labelFor: k => k > 1 ? `Page ${k}` : '' }));
@@ -4189,7 +4189,7 @@ if (staleFiles.length) {
     for (const m of fs.readFileSync(f, 'utf8').matchAll(/<h3 class="section-header">([^<]*)<\/h3>|<h4 class="call-title"><a href="\/([^"]+)\/">[\s\S]*?<\/h4>\s*<p class="call-description"><a href="[^"]*" class="(call-date[^"]*)">([^<]*)<\/a>/g)) {
       if (m[1] !== undefined) { section = m[1]; continue; }
       const slug = m[2], text = m[4].replace(/&nbsp;/g, ' ');
-      if (section !== 'Just Announced') { other = true; if (want.has(slug)) errs.push(`${f}: /${slug}/ stands under "${section}", not Just Announced`); continue; }
+      if (section !== 'Just announced') { other = true; if (want.has(slug)) errs.push(`${f}: /${slug}/ stands under "${section}", not Just Announced`); continue; }
       if (other) errs.push(`${f}: /${slug}/ stands under Just Announced after another heading`);
       if (!want.has(slug)) errs.push(`${f}: /${slug}/ stands under Just Announced but was not just announced`);
       if (!/dl-results/.test(m[3]) || text !== 'Results announced') errs.push(`${f}: the Just Announced card of /${slug}/ says "${text}" (${m[3]}, the green stroke wanted)`);
