@@ -650,7 +650,6 @@ const FOOTER_STATE_SCRIPT = `<script>(function(){var h=location.pathname;if(h.sl
 // by HH."; on phones the credit is a line of its own under the copyright, without the full stop after Monographica (style.css).
 const FOOTER_COPY = `<p class="footer-copy">&copy; ${YEAR} Monographica<span class="footer-stop">.</span> <span class="footer-credit">An independent project by <a href="https://hh.sh" target="_blank" rel="noopener">HH</a>.</span></p>`;
 const FOOTER = `<footer class="about-section" id="footer">
-      
       ${FOOTER_LINKS}
       ${FOOTER_STATE_SCRIPT}
       ${FOOTER_COPY}
@@ -4075,7 +4074,7 @@ staleFiles.forEach(f => {
     const lean = html.replace(DATA_JSON_PRELOAD_RE, '').replace(DATA_JSON_FETCH_SCRIPT_RE, '\n');
     if (lean !== html) { html = lean; changed = true; }
     // A kept old page still has the footer of its day; it gets today's (the footer gate below checks every page).
-    const footed = html.replace(/<nav class="footer-links"[\s\S]*?<\/nav>/g, FOOTER_LINKS).replace(/<p class="footer-copy">[\s\S]*?<\/p>/g, FOOTER_COPY)
+    const footed = html.replace(/\s*<p class="disclaimer">[\s\S]*?<\/p>/g, '').replace(/<nav class="footer-links"[\s\S]*?<\/nav>/g, FOOTER_LINKS).replace(/<p class="footer-copy">[\s\S]*?<\/p>/g, FOOTER_COPY)
       .replace(/<nav>\s*<a href="\/" class="nav-link"[\s\S]*?<\/nav>/, HEADER_NAV).replace(/<div class="mobile-nav"[\s\S]*?<\/div>/, MOBILE_NAV);
     if (footed !== html) { html = footed; changed = true; }
   }
@@ -4530,7 +4529,7 @@ if (staleFiles.length) {
 
 // === FOOTER GATE — every page with a footer, built or hand-made (index.html, 404.html, organizations/index.html),
 // carries the one footer: Archive · About · Legal · RSS · Submit (owner 2026-11-26 16:02), and the one copyright line with
-// the credit (2026-11-28). Redirect stubs have none.
+// the credit (2026-11-28), and no disclaimer line (2026-11-30). Redirect stubs have none.
 {
   const bad = [];
   let withFooter = 0;
@@ -4544,7 +4543,8 @@ if (staleFiles.length) {
       withFooter++;
       const navs = h.match(/<nav class="footer-links"[\s\S]*?<\/nav>/g) || [];
       const copies = h.match(/<p class="footer-copy">[\s\S]*?<\/p>/g) || [];
-      if (navs.length !== 1 || navs[0] !== FOOTER_LINKS || copies.length !== 1 || copies[0] !== FOOTER_COPY) bad.push(fp);
+      // No disclaimer line on any page (owner, 2026-11-30: "remove"; notice sentences, 2026-11-26).
+      if (navs.length !== 1 || navs[0] !== FOOTER_LINKS || copies.length !== 1 || copies[0] !== FOOTER_COPY || h.includes('class="disclaimer"')) bad.push(fp);
     }
   } };
   walk('.');
