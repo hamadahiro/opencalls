@@ -398,6 +398,25 @@ const TODAY = _now.getFullYear() + '-' + String(_now.getMonth() + 1).padStart(2,
 const openCalls = data.calls.filter(c => c.deadline === 'Continuous' || c.deadline >= TODAY);
 function isOpen(c) { return c.deadline === 'Continuous' || c.deadline >= TODAY; }
 
+// === HOUSE STYLE GATE (owner, 2026-11-30: one editorial voice, "american 100%", dates "use it consistently") — the
+// mechanical part of TONE.md 'House style' (American spelling, "January 31, 2027", dashes, numbers, %, times, straight
+// quotes) holds for every title, summary, description and prose: the rules (scripts/house-style/, private, by the copy
+// editor) must find nothing left to change. Names, quotations and sizes are held back by the rules. The jobs run
+// `node scripts/house-style.js` before every build, which applies them. A checkout without the private scripts skips it.
+{
+  let hs = null;
+  try { hs = require('./scripts/house-style/mechanical.js'); } catch (e) { console.warn('  House style gate: skipped (no scripts/house-style/)'); }
+  if (hs) {
+    const { edits } = hs.run(data);
+    if (edits.length) {
+      console.error(`\nFATAL: HOUSE STYLE — ${edits.length} text(s) not in the house style (TONE.md 'House style'). Run: node scripts/house-style.js, then build again.`);
+      edits.slice(0, 20).forEach(e => console.error(`  - ${e.slug} ${e.field} (${e.rule}): "${e.old}" → "${e.new}"`));
+      process.exit(1);
+    }
+    console.log(`  House style gate: ${data.calls.length} calls' titles, summaries, descriptions and prose in the house style`);
+  }
+}
+
 // === JURY GATE (data) — a wrong link shows a person as juror of a call they did not judge; the build refuses every
 // state that could print one. Every call, every person, every build. Gate numbers are the SPEC's (D-build/SPEC.md §5).
 {
