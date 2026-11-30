@@ -24,6 +24,7 @@
         "endless-summer-photography-exhibit-decode-gallery",
         "home-photography-exhibit-decode-gallery",
         "human-dusk-gallery",
+        "motherhood-decode-gallery",
         "red-photography-exhibit-dusk-photo-gallery",
         "self-portrait-photography-exhibit-decode-gallery",
         "southwest-artist-dusk-gallery",
@@ -7796,6 +7797,11 @@
       "name": "Thierry Grillet",
       "names": [
         "Thierry Grillet"
+      ],
+      "summary": "Juror for Planches Contact Festival and Eurazeo, listed as an essayist and exhibition curator.",
+      "summaryCalls": [
+        "eurazeo-photo-prize-2026",
+        "prix-de-la-jeune-creation-photographique-2027-planches-contact-festival"
       ]
     },
     {
@@ -16302,10 +16308,11 @@
       "names": [
         "Nathalie Herschdorfer"
       ],
-      "summary": "Juror for PhotoIreland, the MUUS Collection and Association Sylvia S., listed as Director of Photo Elysée, Lausanne.",
+      "summary": "Juror for Planches Contact Festival, PhotoIreland, the MUUS Collection and Association Sylvia S., listed as Director of Photo Elysée, Lausanne.",
       "summaryCalls": [
         "muus-collection-research-fellowship-2026",
         "photoireland-futures-talents-2027",
+        "prix-de-la-jeune-creation-photographique-2027-planches-contact-festival",
         "prix-virginia-2026-association-sylvia-s"
       ]
     },
@@ -22723,7 +22730,8 @@
       "name": "Rima Abdul Malak",
       "names": [
         "Rima Abdul Malak"
-      ]
+      ],
+      "distinguish": "Kometa"
     },
     {
       "id": "p03410",
@@ -25003,6 +25011,95 @@
       "name": "Robi Chakraborty",
       "names": [
         "Robi Chakraborty"
+      ]
+    },
+    {
+      "id": "p03688",
+      "slug": "caitlin-ochs",
+      "name": "Caitlin Ochs",
+      "names": [
+        "Caitlin Ochs"
+      ]
+    },
+    {
+      "id": "p03689",
+      "slug": "rima-abdul-malak-2",
+      "name": "Rima Abdul Malak",
+      "names": [
+        "Rima Abdul Malak"
+      ],
+      "distinguish": "Planches Contact Festival"
+    },
+    {
+      "id": "p03690",
+      "slug": "philippe-augier",
+      "name": "Philippe Augier",
+      "names": [
+        "Philippe Augier"
+      ]
+    },
+    {
+      "id": "p03691",
+      "slug": "lionel-charrier",
+      "name": "Lionel Charrier",
+      "names": [
+        "Lionel Charrier"
+      ]
+    },
+    {
+      "id": "p03692",
+      "slug": "babeth-djian",
+      "name": "Babeth Djian",
+      "names": [
+        "Babeth Djian"
+      ]
+    },
+    {
+      "id": "p03693",
+      "slug": "alain-genestar",
+      "name": "Alain Genestar",
+      "names": [
+        "Alain Genestar"
+      ]
+    },
+    {
+      "id": "p03694",
+      "slug": "philippe-guionie",
+      "name": "Philippe Guionie",
+      "names": [
+        "Philippe Guionie"
+      ]
+    },
+    {
+      "id": "p03695",
+      "slug": "nicolas-jimenez",
+      "name": "Nicolas Jimenez",
+      "names": [
+        "Nicolas Jimenez"
+      ]
+    },
+    {
+      "id": "p03696",
+      "slug": "julie-jones",
+      "name": "Julie Jones",
+      "names": [
+        "Julie Jones"
+      ]
+    },
+    {
+      "id": "p03697",
+      "slug": "caroline-stein",
+      "name": "Caroline Stein",
+      "names": [
+        "Caroline Stein"
+      ]
+    },
+    {
+      "id": "p03698",
+      "slug": "jonas-tebib",
+      "name": "Jonas Tebib",
+      "names": [
+        "Jonas Tebib"
       ]
     }
   ]
