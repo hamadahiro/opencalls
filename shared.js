@@ -540,8 +540,9 @@ function closedResultsText(call, now) {
 
 // The results date in a card's words, for any call, or null when it names no month. coming: results still to come
 // (resultsListed's rule without the closed test) — then a named day reads as a deadline does ("Results in 6 days",
-// "Results on Feb 5, 2027") and any other date in its own words with the year ("Results late December 2026"); passed or
-// announced: the absolute form, no count ("Results on Oct 30, 2026", "Results in October 2026"). The cards of a results
+// "Results on Feb 5, 2027") and any other date in its own words with the year ("Results late December 2026"); announced
+// (artists recorded, or "Announced …"): "Results announced"; passed with nothing recorded: the absolute form, no count
+// ("Results on Oct 30, 2026", "Results in October 2026"). The cards of a results
 // month page all say this, the green stroke while still to come (owner, 2026-11-28: a results page showed "Ending
 // tomorrow"; "same design like /results/ … absolute/relative format, green underline").
 function resultsText(call, now) {
@@ -550,8 +551,11 @@ function resultsText(call, now) {
   if (!w) return null;
   const pad = n => String(n).padStart(2, '0');
   const today = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
-  // Artists recorded (call.announced): the results are out, as "Announced …" says (owner, 2026-11-28: Just Announced).
-  const coming = w.kind !== 'announced' && !hasAnnounced(call) && w.last >= today;
+  // Artists recorded (call.announced), or the organiser's date reads "Announced …": the results are out, and the card says
+  // so with no date, as a passed deadline says "Closed" (owner, 2026-11-30: "results on nov 28 … is it announced or will
+  // be announced"; "same as we say Closed, we dont say Closed on 26th November"). The call page keeps the date.
+  if (w.kind === 'announced' || hasAnnounced(call)) return { text: 'Results announced', coming: false };
+  const coming = w.last >= today;
   if (coming && w.kind === 'day' && !/ about /.test(w.label)) {
     const d = new Date(w.day + 'T00:00:00');
     const n = calendarDaysBetween(now, d);
@@ -560,8 +564,8 @@ function resultsText(call, now) {
     if (n <= 30) return { text: 'Results in ' + n + ' days', coming };
     return { text: 'Results on ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }), coming };
   }
-  // A named day already passed (or announced): the absolute form, as a far date reads.
-  if (w.day && (w.kind === 'day' || w.kind === 'announced') && !/ about /.test(w.label))
+  // A named day already passed, nothing recorded: the absolute form, as a far date reads.
+  if (w.day && w.kind === 'day' && !/ about /.test(w.label))
     return { text: 'Results on ' + new Date(w.day + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }), coming };
   const y = w.month.slice(0, 4);
   return { text: /\d{4}$/.test(w.label) ? w.label : /\d$/.test(w.label) ? w.label + ', ' + y : w.label + ' ' + y, coming };

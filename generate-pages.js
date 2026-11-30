@@ -2764,8 +2764,8 @@ ${buildStaticCallList(g.calls, { skipSections: true })}
 // is the link every card and call page uses), drawn exactly as /results/ is: a one-line title, no subtitle, the cards
 // in results order (the last day the words allow) under "Results Today", "Results Tomorrow" and the month, each card's
 // date its results date — relative up to 30 days or absolute, the green stroke while still to come (cardDate
-// 'results'). Calls accepting submissions are on it too (their results date links here); results already out read
-// "Results on Oct 30, 2026" without the stroke. Indexed while any call on it is open or still waiting; the meta
+// 'results'). Calls accepting submissions are on it too (their results date links here); results announced read
+// "Results announced", a passed date with nothing recorded "Results on Oct 30, 2026", neither with the stroke. Indexed while any call on it is open or still waiting; the meta
 // description is the month's counted sentence. The Month gate proves the lists, the cards and every results link.
 const resultsMonthGroups = {};
 data.calls.forEach(c => {
@@ -3804,8 +3804,8 @@ const archiveFiles = [];
 // out ones with result dates and group them like on home page"). Each card's date links to its results month page.
 // Just Announced heads it (owner, 2026-11-28: "first thing to be just announced and then results today, tomorrow… do not
 // show just announced for calls days old"; "lets try 2 days"): shared.js justAnnounced, newest first. On the day after
-// that a call leaves the list; its names stay on its page. The card is a results month page's card: "Results on Nov 27,
-// 2026", linking to its month, with the green stroke for those days (owner, 2026-11-29) and none after.
+// that a call leaves the list; its names stay on its page. The card is a results month page's card: "Results announced"
+// (owner, 2026-11-30), linking to its month, with the green stroke for those days (owner, 2026-11-29) and none after.
 const resultsFiles = [];
 const resultsCalls = [];
 const justAnnouncedCalls = [];
@@ -4174,7 +4174,8 @@ if (staleFiles.length) {
 
 // JUST ANNOUNCED GATE (owner, 2026-11-28): /results/ starts with exactly the calls justAnnounced picks — announced artists
 // recorded, results date today or one of the JUST_ANNOUNCED_DAYS days before — under "Just Announced", each once, no
-// other heading before them, each card saying its results date with no stroke.
+// other heading before them, each card saying "Results announced" with the green stroke. Every results card of a call
+// whose results are out (artists recorded, or "Announced …") says "Results announced", and no other card does.
 {
   const errs = [];
   const want = new Set(justAnnouncedCalls.map(c => c.slug));
@@ -4190,20 +4191,22 @@ if (staleFiles.length) {
       if (section !== 'Just Announced') { other = true; if (want.has(slug)) errs.push(`${f}: /${slug}/ stands under "${section}", not Just Announced`); continue; }
       if (other) errs.push(`${f}: /${slug}/ stands under Just Announced after another heading`);
       if (!want.has(slug)) errs.push(`${f}: /${slug}/ stands under Just Announced but was not just announced`);
-      if (!/dl-results/.test(m[3]) || !/^Results /.test(text)) errs.push(`${f}: the Just Announced card of /${slug}/ says "${text}" (${m[3]}, the green stroke wanted)`);
+      if (!/dl-results/.test(m[3]) || text !== 'Results announced') errs.push(`${f}: the Just Announced card of /${slug}/ says "${text}" (${m[3]}, the green stroke wanted)`);
       got.push(slug);
     }
   }
   if (got.length !== want.size || new Set(got).size !== got.length) errs.push(`Just Announced lists ${got.length} cards for ${want.size} calls`);
   // The green stroke on a results date, on every results card and every call page's Results row: exactly while the
   // results are still to come or the call is Just Announced (owner, 2026-11-29: "after that its removed").
-  let strokes = 0;
+  let strokes = 0, announcedCards = 0;
   const bySlugJA = new Map(data.calls.map(c => [c.slug || slugify(c.title), c]));
   for (const f of [...resultsFiles, ...Object.values(resultsMonthFiles).flat()]) {
     for (const m of fs.readFileSync(f, 'utf8').matchAll(/<h4 class="call-title"><a href="\/([^"]+)\/">[\s\S]*?<\/h4>\s*<p class="call-description"><a href="[^"]*" class="(call-date[^"]*)">([^<]*)<\/a>/g)) {
       const c = bySlugJA.get(m[1]); if (!c) continue;
       const r = resultsText(c, now), want = !!(r && r.coming) || justAnnounced(c, now), has = /dl-results/.test(m[2]);
       if (want !== has) errs.push(`${f}: /${m[1]}/ card "${m[3].replace(/&nbsp;/g, ' ')}" ${has ? 'has' : 'lacks'} the green stroke`); else if (has) strokes++;
+      const out = hasAnnounced(c) || resultsWhen(c).kind === 'announced', says = m[3].replace(/&nbsp;/g, ' ') === 'Results announced';
+      if (out !== says) errs.push(`${f}: /${m[1]}/ card says "${m[3].replace(/&nbsp;/g, ' ')}"${out ? ', its results are out' : ' with no results recorded'}`); else if (says) announcedCards++;
     }
   }
   for (const c of data.calls) {
@@ -4225,7 +4228,7 @@ if (staleFiles.length) {
     errs.slice(0, 20).forEach(e => console.error('  - ' + e));
     process.exit(1);
   }
-  console.log(`  Just Announced gate: ${want.size} call(s) head /results/ (artists recorded, results date in the last ${JUST_ANNOUNCED_DAYS} days); ${strokes} green results strokes, each on a date still to come or just announced`);
+  console.log(`  Just Announced gate: ${want.size} call(s) head /results/ (artists recorded, results date in the last ${JUST_ANNOUNCED_DAYS} days); ${strokes} green results strokes, each on a date still to come or just announced; ${announcedCards} cards say "Results announced", each a call with results out`);
 }
 
 // === ANNOUNCED GATE: a name on a call is linked, and its page lists that call (owner's rule for every name on a call) ===
