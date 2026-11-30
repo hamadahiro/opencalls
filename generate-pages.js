@@ -417,6 +417,24 @@ function isOpen(c) { return c.deadline === 'Continuous' || c.deadline >= TODAY; 
   }
 }
 
+// === FACT GATE (owner, 2026-11-30: "if factual mistakes are real then change them") — TONE.md 'Facts — one value,
+// settled'. An editorial read of every call found 184 factual errors no job had caught; what a build can measure is
+// refused here on every call: a date that does not exist, a weekday that is not its date's, a summary whose closing date
+// is not the deadline, one call listed twice (scripts/fact-gate.js, private). A checkout without it skips the gate.
+{
+  let fg = null;
+  try { fg = require('./scripts/fact-gate.js'); } catch (e) { console.warn('  Fact gate: skipped (no scripts/fact-gate.js)'); }
+  if (fg) {
+    const errs = fg.check(data, TODAY);
+    if (errs.length) {
+      console.error(`\nFATAL: FACT GATE — ${errs.length} fact(s) that cannot be true (TONE.md 'Facts — one value, settled'). Settle each on the organizer's page, fix every field that states it, then build again.`);
+      errs.slice(0, 30).forEach(e => console.error(`  - ${e}`));
+      process.exit(1);
+    }
+    console.log(`  Fact gate: ${data.calls.length} calls — every date exists, every weekday matches, summaries close on the deadline, one listing per call`);
+  }
+}
+
 // === JURY GATE (data) — a wrong link shows a person as juror of a call they did not judge; the build refuses every
 // state that could print one. Every call, every person, every build. Gate numbers are the SPEC's (D-build/SPEC.md §5).
 {
@@ -3973,6 +3991,9 @@ const REDIRECTS = {
   'slow-exposures': 'slowexposures',
   'ny': 'united-states/new-york'
 };
+// One call listed twice (FACT GATE F4): `node scripts/duplicate.js remove` drops the second listing and records its
+// address here, in scripts/listings.json (private), so it goes on working.
+try { Object.assign(REDIRECTS, require('./scripts/fact-gate.js').listings().redirects || {}); } catch (e) {}
 function redirectStubHtml(dest, message) {
   return `<!DOCTYPE html>
 <html lang="en">
