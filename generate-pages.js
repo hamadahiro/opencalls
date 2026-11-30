@@ -2498,7 +2498,7 @@ const JURY_JOB_WORDS = ['director', 'curator', 'editor', 'founder', 'photographe
 const JURY_JOB_RE = new RegExp(`\\b(?:${JURY_JOB_WORDS.join('|')})s?\\b`, 'i');
 const andList = xs => xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`;
 // Generated (owner's brief AC): "Juror for A, B and C." — distinct organisers as the site prints them, newest first, more
-// than 4 → the newest 3 and "N other organisers"; "Listed as T (2026), and as U (2025)." — each distinct title as
+// than 4 → the newest 3 and "N other organizers"; "Listed as T (2026) and as U (2025)." — each distinct title as
 // published with the year of its newest call, newest first, more than 3 → the newest 3 and "N other titles"; no title,
 // no second sentence; on one call, a role with no job word (JURY_JOB_RE) is no title. "Listed as", never "is": a title is
 // what that call printed, not a current job.
@@ -4434,7 +4434,7 @@ if (staleFiles.length) {
       written++;
       if (juryStale.includes(p.id)) errs.push(`${at}: shows a STALE summary (written for other calls than the person's)`);
       const cut = sub.search(/, listed as |\. Listed as |\.$/);
-      const left = strip(sub.slice(10, cut < 0 ? undefined : cut), orgs).replace(/\b(?:two|three|four|five|six|seven|eight|nine|ten|\d+) other organisers\b/g, ' ').replace(/\bthe\b|\band\b|,/g, ' ').trim();
+      const left = strip(sub.slice(10, cut < 0 ? undefined : cut), orgs).replace(/\b(?:two|three|four|five|six|seven|eight|nine|ten|\d+) other organizers\b/g, ' ').replace(/\bthe\b|\band\b|,/g, ' ').trim();
       if (left) errs.push(`${at}: the summary names "${left}" among the organisers — not one of ${p.id}'s (${orgs.join(', ')})`);
       const held = es.map(e => e.entry).join(' | ');
       // another organiser's name inside one of the person's own ("The Image Flow" in "The Image Flow / Praxis Gallery") is not another organiser
