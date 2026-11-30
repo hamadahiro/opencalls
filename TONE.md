@@ -275,10 +275,11 @@ name and place in them must agree with each other and with the official page.
 - **The organizer's own pages disagree:** settle it. Never print both values and never write the disagreement into a
   public text.
   - A later-dated source or a stated extension beats an earlier one.
-  - The page where artists submit or pay (entry platform, form, terms) beats a general information page for deadline,
-    fee, eligibility and requirements.
-  - Still undecided: the deadline and the text take the earlier date (an artist who meets it meets both), the fee is
-    what the checkout charges, eligibility is the narrower one.
+  - Deadline: the earlier date, unless an organizer source states an extension (an artist who meets the earlier date
+    meets both; one who trusts a later date we printed may miss the call).
+  - The page where artists submit or pay (entry platform, form, terms) beats a general information page for fee,
+    eligibility and requirements. Still undecided: the fee is what the checkout charges, eligibility is the narrower
+    one.
   - A number that changes nothing for an applicant (founding year, edition, follower count) and that no source settles
     is cut.
   - Write what disagreed and which source you followed in verifyNote, one line.
