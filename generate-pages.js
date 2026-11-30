@@ -2505,7 +2505,7 @@ const andList = xs => xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', '
 function jurySentence(p) {
   const es = juryEntries(p);
   const orgs = [...new Set(es.map(e => e.org))];
-  const s1 = `Juror for ${andList(orgs.length > 4 ? [...orgs.slice(0, 3), `${orgs.length - 3} other organisers`] : orgs)}.`;
+  const s1 = `Juror for ${andList(orgs.length > 4 ? [...orgs.slice(0, 3), `${orgs.length - 3} other organizers`] : orgs)}.`;
   const titles = [];
   es.forEach(e => { if (e.role && (es.length > 1 || JURY_JOB_RE.test(e.role)) && !titles.some(t => t.role === e.role)) titles.push(e); });
   if (!titles.length) return s1;
@@ -2616,7 +2616,7 @@ const artistEntries = a => [...a.calls.values()].sort((x, y) => artistResultsKey
 function artistSentence(a) {
   const es = artistEntries(a);
   const orgs = [...new Set(es.map(e => e.call.org))];
-  const s1 = `Announced by ${andList(orgs.length > 4 ? [...orgs.slice(0, 3), `${orgs.length - 3} other organisers`] : orgs)}.`;
+  const s1 = `Announced by ${andList(orgs.length > 4 ? [...orgs.slice(0, 3), `${orgs.length - 3} other organizers`] : orgs)}.`;
   const items = [];
   es.forEach(e => { const y = String(e.call.deadline || '').slice(0, 4); e.groups.forEach(g => { if (g.label && !items.some(t => t.label === g.label)) items.push({ label: g.label, year: /^\d{4}$/.test(y) ? y : '' }); }); });
   if (!items.length) return s1;
@@ -4445,7 +4445,7 @@ if (staleFiles.length) {
       const years = new Set(es.map(e => e.year).filter(Boolean));
       const left = strip(sub.slice(10), [...orgs, ...es.map(e => e.role)])
         .replace(/\((\d{4})\)/g, (m, y) => years.has(y) ? ' ' : m)
-        .replace(/\b\d+ other (?:organisers|titles?)\b/g, ' ').replace(/\bListed\b|\bas\b|\band\b|[,.]/g, ' ').trim();
+        .replace(/\b\d+ other (?:organizers|titles?)\b/g, ' ').replace(/\bListed\b|\bas\b|\band\b|[,.]/g, ' ').trim();
       if (left) errs.push(`${at}: "${left.slice(0, 60)}" in the subtitle is no organiser, title or year of ${p.id}'s linked entries`);
       if (es.length === 1 && / Listed as /.test(sub) && !JURY_JOB_RE.test(es[0].role)) errs.push(`${at}: "Listed as ${es[0].role}" — on one call, a role with no job word is no title`);
     }
