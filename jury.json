@@ -1177,6 +1177,7 @@
         "black-and-white-praxis-photo-arts-center",
         "solo-exhibition-april-2026-all-about-photo",
         "solo-exhibition-august-2026-all-about-photo",
+        "solo-exhibition-january-2027-all-about-photo",
         "solo-exhibition-july-2026-all-about-photo",
         "solo-exhibition-june-2026-all-about-photo",
         "solo-exhibition-may-2026-all-about-photo",
@@ -2548,6 +2549,7 @@
       ],
       "summary": "Juror for Fotofestiwal, Grenze Arsenali Fotografici and Fotograf Magazine, listed as a photography curator at Fotofestiwal.",
       "summaryCalls": [
+        "fotofestiwal-grant-2027",
         "fotofestiwal-open-program-2027",
         "fotograf-magazine-2026-open-call",
         "nachleben-2026"
@@ -4536,6 +4538,11 @@
       "name": "Adam Mazur",
       "names": [
         "Adam Mazur"
+      ],
+      "summary": "Juror for Fotofestiwal and PhotoArtDoc, listed as the director of inLodz21 / Kamienica Hilarego Majewskiego and as an art critic and curator.",
+      "summaryCalls": [
+        "fotofestiwal-grant-2027",
+        "photoartdoc-2026-open-call-state-of-transition"
       ]
     },
     {
@@ -14584,6 +14591,11 @@
       "name": "Emmanuelle Halkin",
       "names": [
         "Emmanuelle Halkin"
+      ],
+      "summary": "Juror for Fotofestiwal and Fondation Jean-Luc Lagardère, listed as an independent curator.",
+      "summaryCalls": [
+        "bourse-photographe-2026-fondation-jean-luc-lagardere",
+        "fotofestiwal-grant-2027"
       ]
     },
     {
@@ -25199,6 +25211,14 @@
       "name": "Randa Shaath",
       "names": [
         "Randa Shaath"
+      ]
+    },
+    {
+      "id": "p03719",
+      "slug": "magda-milewska",
+      "name": "Magda Milewska",
+      "names": [
+        "Magda Milewska"
       ]
     }
   ]

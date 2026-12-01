@@ -101,7 +101,7 @@ const eligibilityLabel = {
   'professional': 'Professional only', 'membership-required': 'Membership required',
   'puerto-rico': 'Puerto Rico focus', 'latin-america': 'Latin America', 'asian-american': 'Asian American focus',
   'south-asian': 'South Asian focus', 'african-diaspora': 'African diaspora focus', 'nigerian-diaspora': 'Nigerian diaspora only', 'black': 'Black artists',
-  'neurodivergent-disabled': 'Neurodivergent & disabled', 'immigrant': 'Immigrant artists', 'jewish': 'Jewish community focus', 'portugal': 'Portugal only', 'portugal-lusophone-africa': 'Portugal & Lusophone Africa only', 'taiwan': 'Taiwan only',
+  'neurodivergent-disabled': 'Neurodivergent & disabled', 'immigrant': 'Immigrant artists', 'jewish': 'Jewish community focus', 'poland': 'Poland only', 'portugal': 'Portugal only', 'portugal-lusophone-africa': 'Portugal & Lusophone Africa only', 'taiwan': 'Taiwan only',
   'morocco': 'Morocco only', 'non-european': 'Non-European only', 'australia': 'Australia only', 'south-australia': 'South Australia only', 'nsw-act': 'NSW & ACT only',
   'australia-new-zealand': 'Australia & NZ only', 'new-zealand': 'New Zealand only',
   'europe-mediterranean': 'Europe & Mediterranean only',
