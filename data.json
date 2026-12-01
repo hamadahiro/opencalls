@@ -95334,6 +95334,37 @@
       "orgInTitle": false,
       "summary": "One photographer wins a month-long online solo exhibition on All About Photo, with an interview, press coverage and commission-free sales.",
       "dateAdded": "2026-12-01T04:04:18Z"
+    },
+    {
+      "title": "Surrealism — Beyond the Threshold",
+      "org": "TAG Gallery",
+      "deadline": "2027-01-15",
+      "fee": "$35 for 1 image, $5 each additional",
+      "category": "exhibition",
+      "description": "Juried show of surreal work at TAG Gallery on Wilshire Boulevard in Los Angeles, judged by Torrance Art Museum director Max Presneill. Paintings, photography, printmaking, mixed media, sculpture, digital and video art are all accepted, from artists based in the United States. Best in Show wins a solo exhibition in the gallery's Lazarus space.",
+      "url": "https://www.taggallery.net/",
+      "location": "Los Angeles, CA, USA",
+      "prize": "Solo exhibition",
+      "eligibility": [
+        "united-states",
+        "18-plus"
+      ],
+      "submitVia": "CaFE",
+      "submitUrl": "https://opportunities.wearecreativewest.org/opportunity/18585/CAFE",
+      "requirements": "Up to 5 images",
+      "resultsDate": "January 23, 2027",
+      "ai": "Not accepted",
+      "slug": "surrealism-beyond-the-threshold-tag-gallery",
+      "orgInTitle": false,
+      "summary": "Juried surrealism show in Los Angeles judged by Max Presneill, with a solo exhibition for Best in Show.",
+      "dateAdded": "2026-12-01T08:19:58Z",
+      "verifyNote": "2026-12-01 08:00 add: found on the CaFE board (opportunities.wearecreativewest.org, CaFE id 18585) and the organizer confirmed on its own site, taggallery.net - The Artists Gallery (TAG), 5458 Wilshire Blvd, Los Angeles, open Wednesday to Sunday. TAG's own site carries only its LA OPEN 2027 page, not this show, so url is the gallery home page per the organizer-domain rule; the fields come from the org-authored CaFE prospectus, whose contact is \"The Artists Gallery (TAG)\". Prospectus text: \"The Artists Gallery (TAG) invites artists based in the United States, 18 years or older, to submit Surreal artwork... Surreal-style paintings, drawings, photography, printmaking, mixed media, sculpture, digital art, and video art. No AI.\" (photography named by the organizer, not inferred from the platform's medium filter); \"Deadline for Entries Friday January 15, 2027, 10:59 PST (11:59 MST)\"; \"Notice of Acceptance Saturday January 23, 2027\"; \"Entry Fee (Entry Fee): $35.00\", \"Media Fee (Additional Image Fee): $5.00\", \"Images | Min. 1, Max. 5\"; \"Best in Show: The winner receives a solo show in the Lazarus Gallery at TAG\"; \"Awards of Excellence: The Awards include Certificates of Excellence for each medium, there are no cash awards for this exhibition\", so prize is the solo show alone and no cash tag is written. Every printed weekday matches its date: January 15, 2027 is a Friday, January 23 a Saturday, February 24 a Wednesday, February 27 a Saturday and March 19 a Friday. Exhibition February 24 to March 19, 2027, reception February 27, 5-8pm. Eligibility \"National\" on the structured block is the organizer's \"based in the United States\". AI: the prospectus says \"No AI\" and the gallery's own /tag-statement-on-ai-art page states the 2023 \"No AI\" policy for its open juried exhibitions, allowing an AI image only as a declared starting point for digitally manipulated work; stored as Not accepted, matching the sibling TAG LA Open 2027 row. 2026-12-01 08:40 editor: kept after an independent re-read of CaFE 18585 (200, 102,041 B raw / 10,976 text, desktop-UA curl): juror line \"Juror: Max Presneill, Director and Head Curator Torrance Art Museum\" and \"Best in Show: The winner receives a solo show in the Lazarus Gallery at TAG\" both present, so the named-juror and published-award tests are met at source. Presneill is confirmed on the museum's own staff list (torranceartmuseum.com/about: \"Max Presneill Director / Head Curator\"), which is the city-run Torrance Art Museum, so the title is the organizer's and the museum's. taggallery.net carries no page for this show - its sitemap's only `surreal` route is a 2024 reception - so the gallery home page stays as url; the only other juried-show route is /la-open-2027, which belongs to the sibling row. Also measured: 40% sales commission and in-person or prepaid-return shipping, neither printed in a public field.",
+      "jury": [
+        "Max Presneill, Director and Head Curator, Torrance Art Museum"
+      ],
+      "juryPeople": [
+        "p03721"
+      ]
     }
   ]
 }
