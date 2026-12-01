@@ -95091,6 +95091,73 @@
       "dateAdded": "2026-11-30T20:51:57Z",
       "submitUrl": "https://www.mwcponline.com/emerge-entry.html",
       "verifyNote": "VERIFY 2026-11-30 22:00 batch (103 rows, 203 gap items, 25 warnings), measured 22:00-22:39 WET. METHOD: all 103 url values and every distinct submission portal fetched in one parallel desktop-UA curl pass (175 of 189 answered 200); the 18 blocks were re-probed on Safari and Firefox user agents, which returned 11 of them (decodegallery, duskphotogallery, asmithgallery, thefireflyartists, sohophoto, theaftermathproject, bridgeport, loeildelaphotographie, kentculture, vcca, cpacphoto, plus an Artwork Archive record), and the rest were read in CHROME: photopolis.gr and nmsaf.org both sit behind a browser check, the Arts to Hearts apply app and two Google Forms are login- or JS-only. Deadline was reproduced separator-blind in 15 date forms against the PLAIN TEXT, never the raw HTML; a 14-phrase closure sweep, a 6-phrase extension sweep and a figure-by-figure test of every fee, additional-fee and prize amount ran over the same text, with an AI-family sweep, a notification-with-date sweep and a 14-phrase eligibility sweep for every null or empty field, and every stored juror surname re-tested accent-blind on the row's own bytes. A CROSS-TEXT pass then read title, summary, description, prose, prize, fee, requirements, jury, deadline and results date of all 103 rows against each other - juror counts, edition ordinals, closing dates, image counts and prize sums - and a requirements pass tested every stored image count on the page that is supposed to print it. NOTHING WAS WRITTEN FROM AN AGGREGATOR. PER ROW: DEADLINE 2027-07-01: reproduced on these bytes in 1 date form(s). CLOSURE sweep: 0 hit(s). EXTENSION sweep: 0 hit(s). Every fee and prize figure reproduced on the page. AI policy: the AI family reads no clause on these bytes, so the field stays empty. Results date: no notification phrase here carries a date. THIS ROW: the entry page prints \"EMERGE 2027 ENTRY DEADLINE - JULY 1 - EXHIBITION DATES - OCTOBER 1 - 25, 2027 - $200 FELLOWSHIP AWARD - $50 ENTRY FEE - SUBMIT 5 IMAGES FOR $50 - $10 FOR EACH ADDITIONAL IMAGE\" and opens the call to emerging photographers worldwide - every stored field matches. Its terms still say \"EMERGE 2026 will feature 20 photographers\", the organizer's own stale year, and no stored field repeats it."
+    },
+    {
+      "title": "Artists on Photography 2027/2028",
+      "org": "Münchner Stadtmuseum",
+      "deadline": "2027-02-05",
+      "fee": "Free",
+      "category": "grant",
+      "description": "The Münchner Stadtmuseum's photography department commissions one artist and one researcher to work with its holdings of 9,036 camera instruction manuals and brochures, on a one-year project from April 2027. The artist receives €12,000 in fees, a production budget of up to €10,000, travel to Munich and an exhibition when the museum reopens in 2031.",
+      "url": "https://www.muenchner-stadtmuseum.de/en/collections/call-for-collections/artists-on-photography",
+      "instagram": "@muenchnerstadtmuseum",
+      "location": "Munich, Germany",
+      "prize": "€12,000 grant + €10,000 production + Museum exhibition",
+      "eligibility": [
+        "professional"
+      ],
+      "submitVia": "Picter",
+      "submitUrl": "https://site.picter.com/muenchner-stadtmuseum-artists-on-photography-2027-2028",
+      "requirements": "Portfolio + proposal + CV",
+      "slug": "artists-on-photography-2027-2028-muenchner-stadtmuseum",
+      "orgInTitle": false,
+      "summary": "A Münchner Stadtmuseum fellowship making new work from its camera manuals and brochures: €12,000 in fees plus up to €10,000 for production.",
+      "dateAdded": "2026-12-01T00:21:00Z"
+    },
+    {
+      "title": "2027 World Press Photo Contest",
+      "org": "World Press Photo",
+      "deadline": "2027-01-13",
+      "fee": "Free",
+      "category": "photography",
+      "description": "The annual contest for photojournalism and documentary work made over the past year, free to enter and open to professional photographers worldwide. Winners receive €1,000 each, inclusion in the traveling exhibition seen in more than 60 cities, the yearbook and a trip to Amsterdam; Photo of the Year adds €10,000.",
+      "url": "https://www.worldpressphoto.org/contest/2027",
+      "instagram": "@worldpressphoto",
+      "location": "Amsterdam, Netherlands",
+      "prize": "€11,000 prize + Exhibition + Yearbook",
+      "eligibility": [
+        "professional"
+      ],
+      "submitVia": "Picter",
+      "submitUrl": "https://site.picter.com/2027-world-press-photo-contest",
+      "ai": "AI editing OK, fully generated not accepted",
+      "resultsDate": "April 8, 2027",
+      "slug": "2027-world-press-photo-contest",
+      "orgInTitle": true,
+      "summary": "Free annual contest for professional photojournalism and documentary work, with cash prizes, a yearbook and a traveling exhibition.",
+      "dateAdded": "2026-12-01T00:23:00Z"
+    },
+    {
+      "title": "The Focal Point — Emerging Photographer Open Call",
+      "org": "Curated Travel Magazine",
+      "deadline": "2026-12-14",
+      "fee": "Free",
+      "category": "zine",
+      "description": "The Focal Point is Curated Travel Magazine's recurring two-page feature on one emerging photographic voice per issue, and it is now open for the March/April 2027 edition. One up-and-coming photographer is selected for a dedicated two-page editorial spread in the magazine. Entry is free, through EntryThingy.",
+      "url": "https://www.curatedtravelmagazine.com/",
+      "instagram": "@curatedtravelmagazine",
+      "location": "Online",
+      "prize": "Magazine publication",
+      "eligibility": [
+        "emerging"
+      ],
+      "submitVia": "EntryThingy",
+      "submitUrl": "https://app.entrythingy.com/calls/public/14593/",
+      "requirements": "Up to 5 images",
+      "slug": "the-focal-point-emerging-photographer-open-call-curated-travel-magazine",
+      "orgInTitle": false,
+      "summary": "Free open call for one emerging photographer to fill the two-page Focal Point spread in Curated Travel Magazine.",
+      "dateAdded": "2026-12-01T00:37:00Z"
     }
   ]
 }
