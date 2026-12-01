@@ -11671,6 +11671,11 @@
       "name": "Jodi Kwok",
       "names": [
         "Jodi Kwok"
+      ],
+      "summary": "Juror for the Kuala Lumpur Photo Awards and the Royal Photographic Society, listed as Curator at QUAD.",
+      "summaryCalls": [
+        "autoportrait-2026-play-kuala-lumpur-photo-awards",
+        "international-photography-exhibition-168-royal-photographic-society"
       ]
     },
     {
@@ -22577,7 +22582,8 @@
       "name": "Arpita Shah",
       "names": [
         "Arpita Shah"
-      ]
+      ],
+      "distinguish": "Photo Fringe"
     },
     {
       "id": "p03388",
@@ -25236,6 +25242,47 @@
       "names": [
         "Preston Jackson"
       ]
+    },
+    {
+      "id": "p03723",
+      "slug": "liz-whitehead",
+      "name": "Liz Whitehead",
+      "names": [
+        "Liz Whitehead"
+      ]
+    },
+    {
+      "id": "p03724",
+      "slug": "katherine-benson",
+      "name": "Katherine Benson",
+      "names": [
+        "Katherine Benson"
+      ]
+    },
+    {
+      "id": "p03725",
+      "slug": "lea-chen",
+      "name": "Léa Chen",
+      "names": [
+        "Léa Chen"
+      ]
+    },
+    {
+      "id": "p03726",
+      "slug": "jose-neves",
+      "name": "José Neves",
+      "names": [
+        "José Neves"
+      ]
+    },
+    {
+      "id": "p03727",
+      "slug": "arpita-shah-2",
+      "name": "Arpita Shah",
+      "names": [
+        "Arpita Shah"
+      ],
+      "distinguish": "Royal Photographic Society"
     }
   ]
 }
