@@ -154,7 +154,7 @@ is what made descriptions grow; it is withdrawn.
 
 - **description**: 2–3 sentences, one paragraph, 40–60 words. The build refuses more than 3 sentences or 75 words
   on any call added from 2026-11-16 (existing calls keep their text).
-- **summary**: one sentence, at most 25 words and 140 characters.
+- **summary**: one sentence, at most 25 words and 140 characters. The build refuses any other summary on every call (2026-12-02: the 1,539 that broke it were rewritten). It is the card line and the call page's description in search results, so it must make sense under the title alone.
 - Keep, in this order: what is actually offered; who can apply when restricted; the one catch (a fee charged on
   selection, rights, AI rule, membership). The tags already show deadline, fee, prize and location — don't repeat them.
 

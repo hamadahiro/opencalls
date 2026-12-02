@@ -315,7 +315,6 @@ data.calls.forEach((c, i) => {
     const dSent = (c.description || '').replace(/\b(e\.g|i\.e|etc|St|Dr|Mr|Mrs|Ms|No|vs|approx|incl|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|U\.S|U\.K|Inc|Ltd|Co|Ave|Mt|ca)\./g, '$1').trim().split(/(?<=[.!?])\s+(?=[A-Z0-9"“(])/).filter(Boolean).length;
     if (dWords > 75 || dSent > 3) err(`"${label}" description is ${dWords} words / ${dSent} sentences — at most 3 sentences and 75 words (aim for 2-3 sentences, 40-60 words). Keep what is offered, who can apply, and the one catch; the tags already show deadline, fee and prize.`);
     if (/\n/.test(c.description || '')) err(`"${label}" description has a line break — one short paragraph only`);
-    const sWords = (c.summary || '').trim().split(/\s+/).filter(Boolean).length;
     // Details list (owner, 2026-11-23): every value fits on one line on a desktop screen.
     // The text column stops growing at a 1440 px window (rows 1352 px, a value gets 75%,
     // about 98 characters); 90 keeps 1280 px laptops on one line too. New calls only,
@@ -325,8 +324,12 @@ data.calls.forEach((c, i) => {
         if (v && v.length > 90) err(`"${label}" ${field} is ${v.length} characters — a details value is at most 90 (one line on a desktop screen). Keep the core fact (for a fee: the basic entry price) and put the rest in the description.`);
       }
     }
-    // One sentence (TONE.md 'Length'): the summary is the card line and the call page's meta description. Abbreviations
-    // and a person's initial ("James J. Richey") do not end a sentence.
+  }
+  // SUMMARY, every call (2026-12-02: all 1,539 summaries that broke it were rewritten as one sentence by the editors;
+  // owner "you decide"). One sentence (TONE.md 'Length'): the summary is the card line and the call page's meta
+  // description. Abbreviations and a person's initial ("James J. Richey") do not end a sentence.
+  {
+    const sWords = (c.summary || '').trim().split(/\s+/).filter(Boolean).length;
     const sSent = (c.summary || '').replace(/\b(e\.g|i\.e|etc|St|Dr|Mr|Mrs|Ms|No|vs|approx|incl|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|U\.S|U\.K|Inc|Ltd|Co|Ave|Mt|ca)\./g, '$1').replace(/\b([A-Z])\.(?= [A-Z])/g, '$1').trim().split(/(?<=[.!?])\s+(?=[A-Z0-9"“(])/).filter(Boolean).length;
     if (sWords > 25 || (c.summary || '').length > 140 || sSent > 1) err(`"${label}" summary is ${sWords} words / ${(c.summary || '').length} chars / ${sSent} sentences — one sentence, at most 25 words and 140 characters; the tags already show deadline, fee and prize`);
   }
