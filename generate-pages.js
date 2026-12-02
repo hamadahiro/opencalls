@@ -2692,7 +2692,7 @@ juryStale.forEach(id => console.log(`JURY SUMMARY STALE: ${id}`));
 
 // === Announced artists (owner, 2026-11-28: "promoting artists to orgs") ===
 // Every name an organiser announced (call.announced) has a page, /artists/<artistSlug>/, in the juror pages' form: the
-// name, a generated sentence (artistSentence: 'Named in the results of "…", an open call by …'), then the calls as the site's cards —
+// name, a generated sentence (artistSentence: "Named in the results of an open call for …"), then the calls as the site's cards —
 // newest results first under their results month, each card's date its results date and its text the labels that call
 // gave the artist (linked to the organiser's list). One page per address: the spellings that fold to one address are one
 // page, titled with the spelling most calls print (a tie: the newest call's). noindex, as juror pages.
@@ -2706,24 +2706,17 @@ data.calls.forEach(c => (c.announced || []).forEach(g => g.names.forEach(n => {
   a.calls.get(c.slug).groups.push(g);
 })));
 const artistName = a => [...a.spellings].sort((x, y) => (y[1][0] - x[1][0]) || y[1][1].localeCompare(x[1][1]))[0][0];
-const artistResultsKey = c => { const w = resultsWhen(c); return w ? w.last : (c.deadline || ''); };
-const artistEntries = a => [...a.calls.values()].sort((x, y) => artistResultsKey(y.call).localeCompare(artistResultsKey(x.call)) || x.call.title.localeCompare(y.call.title));
-// The sentence under the name (owner 2026-12-02: "we cannot have description Announced by X.... announced what"): what the
-// person was named in and by whom, from the data only — the call's title and its organizer. One shape on every page (Lara,
-// round 2: the labels are on each card below, and in the sentence "Artwork", "Finalistes" or four labels made it noise):
-//   one call:   Named in the results of "Humorous: The Art of Laughter", an open call by Armory Art Center.
-//   2+ calls:   Named in the results of three open calls by Eyeshot, TCG Gallery and All About Photo.
-//               (distinct organizers, newest results first; more than four: the newest three and "two other organizers")
-// The title is quoted, as call texts quote a show's or a theme's title: a quoted name needs no article ("the results of
-// 12th Regional…"), keeps a colon inside a title apart from the sentence, and reads the same for every one of the 250
-// titles. A double quote inside a title becomes a single one; the comma stays outside (TONE.md 'Punctuation').
-const quoteTitle = t => `"${String(t).replace(/"/g, "'")}"`;
-function artistSentence(a) {
-  const es = artistEntries(a);
-  if (es.length === 1) return endSentence(`Named in the results of ${quoteTitle(es[0].call.title)}, an open call by ${es[0].call.org}`);
-  const orgs = [...new Set(es.map(e => e.call.org))];
-  return endSentence(`Named in the results of ${countNoun(es.length, 'open call', 'open calls')} by ${andList(orgs.length > 4 ? [...orgs.slice(0, 3), countNoun(orgs.length - 3, 'other organizer', 'other organizers')] : orgs)}`);
-}
+// The sentence under the name (owner 2026-12-02: "we cannot have description Announced by X.... announced what"): who the
+// person is on the site and why the page exists, from the data only — named in the results of an open call. It names no
+// call title and no organizer (owner 2026-12-02 16:49: "dont copy the titles of the calls.. what is someone won 5 calls
+// you'll put all 5 in description and list them below?"): each card below carries the title, the organizer and the
+// labels. No count either: the cards are the calls. One sentence that does not grow with the calls:
+//   one call:   Named in the results of an open call for photographers and visual artists.
+//   2+ calls:   Named in the results of open calls for photographers and visual artists.
+// "for photographers and visual artists" is the site's own scope, as the /artists/ index says it.
+const artistSentence = a => a.calls.size === 1
+  ? 'Named in the results of an open call for photographers and visual artists.'
+  : 'Named in the results of open calls for photographers and visual artists.';
 const artistFiles = new Map();
 {
   // The juror page's own template (owner 2026-11-28: "make this like jury page"): breadcrumb, name, sentence, then the
