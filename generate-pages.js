@@ -943,12 +943,14 @@ const MONTHS_CAP = ['January', 'February', 'March', 'April', 'May', 'June', 'Jul
 // computeUrgency() lives in shared.js (one contract for server + client).
 
 // Same markup as renderCard() in cards.js, which renders search results.
-function renderStaticCard(call, u, mode) {
+// note: a line under the title for this page only — on an artist page, the labels that call gave the person
+// ("Honorable mention"), so the person's result shows with its call.
+function renderStaticCard(call, u, mode, note) {
   const slug = call.slug || slugify(call.title);
   const title = escapeHtml(call.title) + (!call.orgInTitle ? ' · ' + escapeHtml(call.org) : '');
   return `      <div class="call-card">
         <h4 class="call-title"><a href="/${slug}/">${title}</a></h4>
-        ${renderCardBody(call, { esc: escapeHtml, urgency: u, mode })}
+        ${note ? `<p class="call-description">${escapeHtml(note)}</p>\n        ` : ''}${renderCardBody(call, { esc: escapeHtml, urgency: u, mode })}
       </div>\n`;
 }
 
@@ -985,7 +987,7 @@ function renderSectionedCards(calls, sectionOf, mode) {
 // One page of an open-then-past list. "Closed" heads the first closed card, and a page that starts among the closed
 // calls starts with it; with nothing open, page 1 starts straight with the closed calls. The site's status words are one
 // pair everywhere, the count line's: "accepting submissions" and "closed" (owner, 2026-11-27: "we mix terms").
-function renderOpenThenPast(chunk, anyOpen, k) {
+function renderOpenThenPast(chunk, anyOpen, k, notes) {
   const now = new Date();
   let html = '';
   let current = '', inPast = false;
@@ -995,7 +997,7 @@ function renderOpenThenPast(chunk, anyOpen, k) {
     if (past && !inPast) { inPast = true; current = ''; if (anyOpen) html += `      <h2 class="list-heading">Closed</h2>\n`; }
     const section = past ? pastSection(c, u) : openSection(c, u);
     if (section !== current) { current = section; html += `      <h3 class="section-header">${section}</h3>\n`; }
-    html += renderStaticCard(c, u);
+    html += renderStaticCard(c, u, undefined, notes && notes.get(c.slug));
   });
   return html;
 }
@@ -1086,7 +1088,7 @@ function writePagedListing(filepath, html, { calls, opts }) {
     // under the usual headers), then "Closed" (newest first). Paged like every list.
     const anyOpen = open.length > 0;
     files.push(...writeListPages(html, base, [...open, ...past], (chunk, k, count) =>
-      renderOpenThenPast(chunk, anyOpen, k) + paginationNav(base, k, count),
+      renderOpenThenPast(chunk, anyOpen, k, opts.notes) + paginationNav(base, k, count),
       { labelFor: k => k > 1 ? `Page ${k}` : '' }));
     pagedListings.set(base, { total: calls.length, open: open.length, files, allCalls: true, noHeroCounts: !!opts.noHeroCounts });
     return;
@@ -2735,7 +2737,7 @@ const artistFiles = new Map();
   <main>
     ${buildHero(buildBreadcrumbs('Artists', '/artists'), escapeHtml(name), escapeHtml(desc))}
     <section class="calls-list" id="callsList">
-${buildStaticCallList([...a.calls.values()].map(e => e.call), { allCalls: true, noHeroCounts: true })}
+${buildStaticCallList([...a.calls.values()].map(e => e.call), { allCalls: true, noHeroCounts: true, notes: new Map([...a.calls.values()].map(e => [e.call.slug, [...new Set(e.groups.map(g => g.label).filter(Boolean))].join(' · ')])) })}
     </section>
 
     ${FOOTER}
