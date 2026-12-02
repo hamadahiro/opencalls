@@ -1,5 +1,8 @@
 const fs = require('fs');
 const path = require('path');
+// Announced labels: no capitals, house style (TONE.md 'Capitals'); private like scripts/house-style/, so a checkout without it skips.
+let labelCase = null;
+try { labelCase = require('./scripts/label-case.js'); } catch (e) { console.warn('  Announced label case: skipped (no scripts/label-case.js)'); }
 
 // Single source of truth for pure logic + data maps shared with the browser
 // (cards.js). Defined once in shared.js; never re-declare these here.
@@ -241,6 +244,10 @@ data.calls.forEach((c, i) => {
         if (!g || typeof g.label !== 'string') err(`"${label}" announced[${i}] has no label string`);
         else if (/^\p{Ll}/u.test(g.label)) err(`"${label}" announced[${i}] label "${g.label}" must start with a capital letter (owner 2026-11-28: "the 27" read as a mistake)`);
         else if (/:\s*$/.test(g.label) || g.label.length > 100 || g.label !== g.label.trim()) err(`"${label}" announced[${i}] label "${g.label}" must be the heading as printed: no colon at the end, at most 100 characters`);
+        // TONE.md 'Capitals' (owner 2026-12-02: "now you're screaming with caps lock in winners"): a label is in the site's
+        // sentence case and house style like every heading — never in capitals as an organizer's page sets it.
+        else if (labelCase && labelCase.shouts(g.label)) err(`"${label}" announced[${i}] label "${g.label}" is in capitals — write it in sentence case ("Honorable mention", "First place"; a prize's own name keeps its capitals: "Mayor of Waverley Prize")`);
+        else if (labelCase && labelCase.houseStyle(g.label) !== g.label) err(`"${label}" announced[${i}] label "${g.label}" is not in the house style — write "${labelCase.houseStyle(g.label)}"`);
         if (!g || !isValidHttpUrl(g.url)) err(`"${label}" announced[${i}] url must be an http(s) URL`);
         if (!g || !Array.isArray(g.names) || !g.names.length || g.names.some(n => typeof n !== 'string' || !n.trim())) { err(`"${label}" announced[${i}] needs names`); return; }
         const low = g.names.map(n => n.trim().toLowerCase());

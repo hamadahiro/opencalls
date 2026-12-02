@@ -117,6 +117,10 @@ owner's set words (the status pair, the cards' date words, tags).
 - **Everything inside a page in sentence case** [build: the fixed strings]: section headings, labels, chips, buttons and
   date words — "Ending today", "Ended yesterday", "Results today", "Results tomorrow", "Just announced", "Added today",
   "Who can apply", "Membership required", "Cash prize".
+- **Announced labels** [build: no label in capitals, house style]: the heading over an organizer's announced artists is
+  written in sentence case whatever case the organizer's page sets it in ("WINNER" → "Winner", "Honorable Mention" →
+  "Honorable mention"). A name keeps its capitals, and so does the formal name of a prize that holds one ("Mayor of
+  Waverley Prize 2026"). Owner 2026-12-02: "now you're screaming with caps lock in winners".
 - **Running text**: "open call" in lower case unless it is part of a call's name. [judgment]
 - **Call titles** [judgment]: as the organizer prints them, except a title or a word set in capitals for display, which
   takes ordinary capitals ("REFLECTION: AI AND US" → "Reflection: AI and Us"); acronyms stay (AI, NYC, USA, LGBTQ+).
