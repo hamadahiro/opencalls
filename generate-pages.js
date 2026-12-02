@@ -1430,7 +1430,7 @@ const categories = {
   'exhibition': { title: 'Exhibition Open Calls', desc: 'Calls for entries to group and solo exhibitions: gallery shows, curated exhibitions and art fairs.'},
   'grant': { title: 'Grants for Photographers & Visual Artists', desc: 'Funding for photographers and visual artists: project grants, production funds and artist support programs.'},
   'residency': { title: 'Artist Residencies for Photographers', desc: 'Residency programs for photographers and visual artists: studio residencies, international programs and retreats.'},
-  'zine': { title: 'Zine & Photobook Open Calls', desc: 'Calls for publication in magazines, zines and photobooks, and photobook and dummy awards.'},
+  'zine': { title: 'Zine & Photobook Open Calls', desc: 'Calls for work to publish in magazines, zines and photobooks, and awards for photobooks and book dummies.'},
   'education': { title: 'Photography Workshops & Education', desc: 'Workshops, masterclasses, portfolio reviews and mentoring programs for photographers and visual artists.'}
 };
 
@@ -1545,7 +1545,7 @@ const feeIndexItems = buildIndexItems([
   { href: '/fees/free-entry/', label: 'Free entry, additional fees', ...listStats(data.calls.filter(feeFilters['free-entry'])) },
   { href: '/fees/entry-fee/', label: 'Entry fee', ...listStats(data.calls.filter(feeFilters['entry-fee'])) }
 ], { sort: 'given' });   // Free, Free entry, Entry fee: from nothing to pay to paying (owner, 2026-11-25)
-const FEES_INDEX_DESC = 'Open calls by what they cost: free at every stage, free to enter with other fees, or with an entry fee.';
+const FEES_INDEX_DESC = 'Open calls by cost: those with nothing to pay, those with free entry but other fees, and those with an entry fee.';
 const feesIndexHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1583,16 +1583,16 @@ const eligibilityGroups = {
   'europe-mediterranean': { short: 'Europe & Mediterranean', title: 'Open Calls for Europe & the Mediterranean', desc: 'Open calls restricted to photographers and artists based in Europe or in a country bordering the Mediterranean.' },
   'italy': { short: 'Italy', title: 'Italy-Only Open Calls', desc: 'Open calls restricted to photographers and artists based in Italy.' },
   'emerging': { short: 'Emerging artists', title: 'Open Calls for Emerging Artists', desc: 'Open calls for emerging, early-career and student photographers and visual artists.' },
-  'under-25': { short: 'Under 25', title: 'Open Calls for Artists Under 25', desc: 'Open calls with age restrictions for photographers and artists under 25.' },
-  'under-30': { short: 'Under 30', title: 'Open Calls for Artists Under 30', desc: 'Open calls with age restrictions for photographers and artists under 30.' },
-  'under-35': { short: 'Under 35', title: 'Open Calls for Artists Under 35', desc: 'Open calls with age restrictions for photographers and artists under 35.' },
-  'under-40': { short: 'Under 40', title: 'Open Calls for Artists Under 40', desc: 'Open calls with age restrictions for photographers and artists under 40.' },
-  'under-45': { short: 'Under 45', title: 'Open Calls for Artists Under 45', desc: 'Open calls with age restrictions for photographers and artists under 45.' },
+  'under-25': { short: 'Under 25', title: 'Open Calls for Artists Under 25', desc: 'Open calls restricted to photographers and artists under 25.' },
+  'under-30': { short: 'Under 30', title: 'Open Calls for Artists Under 30', desc: 'Open calls restricted to photographers and artists under 30.' },
+  'under-35': { short: 'Under 35', title: 'Open Calls for Artists Under 35', desc: 'Open calls restricted to photographers and artists under 35.' },
+  'under-40': { short: 'Under 40', title: 'Open Calls for Artists Under 40', desc: 'Open calls restricted to photographers and artists under 40.' },
+  'under-45': { short: 'Under 45', title: 'Open Calls for Artists Under 45', desc: 'Open calls restricted to photographers and artists under 45.' },
   'lgbtq': { short: 'LGBTQ+', title: 'LGBTQ+ Open Calls', desc: 'Open calls for LGBTQ+ photographers and visual artists.' },
   'analog-photography': { short: 'Analog & film', title: 'Analog & Film Photography Open Calls', desc: 'Open calls restricted to analog, film and non-digital photography.' },
   'alternative-process': { short: 'Alternative process', title: 'Alternative Process Open Calls', desc: 'Open calls for alternative and historic photographic processes, such as cyanotype, anthotype and wet plate.' },
   'professional': { short: 'Professional', title: 'Professional Photographers Only', desc: 'Open calls restricted to professional photographers.' },
-  'membership-required': { short: 'Membership required', title: 'Membership Required', desc: 'Open calls open only to members or subscribers of the organizing body.' },
+  'membership-required': { short: 'Membership required', title: 'Membership Required', desc: 'Open calls restricted to members or subscribers of the organizing body.' },
   'puerto-rico': { short: 'Puerto Rico', title: 'Puerto Rico Focus', desc: 'Open calls for projects related to Puerto Rico and its diaspora.' },
   'asian-american': { short: 'Asian American', title: 'Asian American Focus', desc: 'Open calls for projects exploring Asian American identity and experience.' },
   'south-asian': { short: 'South Asian', title: 'South Asian Focus', desc: 'Open calls for projects related to South Asian art and culture.' },
@@ -1630,7 +1630,7 @@ const eligibilityGroups = {
   'germany': { short: 'Germany', title: 'Germany-Only Open Calls', desc: 'Open calls restricted to photographers and artists based in Germany.' },
   'sweden': { short: 'Sweden', title: 'Sweden-Only Open Calls', desc: 'Open calls restricted to photographers and artists based in Sweden.' },
   'malta': { short: 'Malta', title: 'Malta-Only Open Calls', desc: 'Open calls restricted to photographers and artists who are Maltese nationals or based in Malta.' },
-  'bulgaria': { short: 'Bulgaria', title: 'Bulgaria-Only Open Calls', desc: 'Open calls restricted to Bulgarian nationals or artists based in Bulgaria, including Bulgarians living abroad.' },
+  'bulgaria': { short: 'Bulgaria', title: 'Bulgaria-Only Open Calls', desc: 'Open calls restricted to artists based in Bulgaria or to Bulgarian nationals, including those living abroad.' },
   'lithuania': { short: 'Lithuania', title: 'Lithuania-Only Open Calls', desc: 'Open calls restricted to artists living and working in Lithuania, or Lithuanian citizens based abroad.' },
   'lakewood-co': { short: 'Lakewood, CO', title: 'Lakewood, Colorado Open Calls', desc: 'Open calls restricted to residents of Lakewood, Colorado.' },
   '8-18': { short: 'Ages 8–18', title: 'Open Calls for Ages 8–18', desc: 'Open calls for young photographers ages 8 to 18.' },
@@ -1738,7 +1738,7 @@ const eligibilityGroups = {
   'waco-area': { short: 'Waco area', title: 'Waco Area Open Calls', desc: 'Open calls restricted to photographers and artists based in Waco and the surrounding counties of central Texas.' },
   'abilene-area': { short: 'Abilene area', title: 'Abilene Area Open Calls', desc: 'Open calls restricted to photographers and artists based in Abilene and the surrounding region of west central Texas.' },
   'sioux-falls-area': { short: 'Sioux Falls area', title: 'Sioux Falls Area Open Calls', desc: 'Open calls restricted to photographers and artists living within a short radius of Sioux Falls, South Dakota.' },
-  'hudson-valley': { short: 'Hudson Valley', title: 'Hudson Valley Open Calls', desc: 'Open calls restricted to photographers and artists living in New York\'s Hudson Valley, within commuting distance of a venue on the Hudson where the work is delivered by hand.' },
+  'hudson-valley': { short: 'Hudson Valley', title: 'Hudson Valley Open Calls', desc: 'Open calls restricted to photographers and artists living in New York\'s Hudson Valley, near enough to deliver their work by hand to a venue on the Hudson.' },
   'kansas-region': { short: 'Kansas region', title: 'Kansas Region Open Calls', desc: 'Open calls a Kansas organizer limits to artists of its own region.' },
   'inland-empire': { short: 'Inland Empire', title: 'Inland Empire Open Calls', desc: 'Open calls restricted to photographers and artists living in California\'s Inland Empire \u2014 San Bernardino and Riverside counties, east of Los Angeles.' },
   'inland-northwest': { short: 'Inland Northwest', title: 'Inland Northwest Open Calls', desc: 'Open calls restricted to photographers and artists living in the Inland Northwest \u2014 eastern Washington and northern Idaho.' },
@@ -1757,8 +1757,8 @@ const eligibilityGroups = {
   'mercer-county-nj': { short: 'Mercer County, NJ', title: 'Mercer County, New Jersey Open Calls', desc: 'Open calls restricted to photographers and artists who live in, or hold a permanent studio address in, Mercer County, New Jersey.' },
   'st-joseph-region': { short: 'St. Joseph region', title: 'St. Joseph, Missouri Region Open Calls', desc: 'Open calls restricted to photographers and artists residing within roughly 100 miles of St. Joseph, Missouri — northwest Missouri and the neighboring corners of Kansas, Nebraska and Iowa.' },
   'roanoke-area': { short: 'Roanoke area', title: 'Roanoke, Virginia Area Open Calls', desc: 'Open calls restricted to photographers and artists living within roughly 200 miles of Roanoke, Virginia — western and central Virginia and the neighboring corners of North Carolina, West Virginia, Tennessee, Kentucky and Maryland.' },
-  'richmond-area': { short: 'Richmond area', title: 'Richmond, Virginia Area Open Calls', desc: 'Open calls restricted to photographers and artists living in the Richmond, Virginia, metropolitan area — close enough to take part in gallery operations and events in person.' },
-  'southern-illinois': { short: 'Southern Illinois', title: 'Southern Illinois Open Calls', desc: 'Open calls restricted to photographers and artists in southern Illinois, by county.' },
+  'richmond-area': { short: 'Richmond area', title: 'Richmond, Virginia Area Open Calls', desc: 'Open calls restricted to photographers and artists who live in the Richmond, Virginia, metropolitan area and can take part in gallery operations and events in person.' },
+  'southern-illinois': { short: 'Southern Illinois', title: 'Southern Illinois Open Calls', desc: 'Open calls restricted to photographers and artists in named counties of southern Illinois.' },
   'st-louis-region': { short: 'St. Louis region', title: 'St. Louis Region Open Calls', desc: 'Open calls restricted to photographers and artists residing within roughly 150 miles of St. Louis, Missouri — eastern Missouri and neighboring southern Illinois.' },
   'tampa-bay': { short: 'Tampa Bay', title: 'Tampa Bay Open Calls', desc: 'Open calls restricted to photographers and artists based in the Tampa Bay region of Florida — Hillsborough, Manatee, Pasco, Pinellas and Sarasota counties.' },
   'tri-state': { short: 'Tri-State', title: 'Tri-State (NY/NJ/CT) Open Calls', desc: 'Open calls restricted to photographers, artists and curators based in the New York tri-state area — New York, New Jersey and Connecticut.' },
@@ -1959,8 +1959,8 @@ if (eligibilityPageSlugs.length) {
 
 // === Prize category pages ===
 const prizeGroups = {
-  'cash': { short: 'Cash prize', title: 'Open Calls with Cash Prizes', desc: 'Open calls whose prize includes money — a cash award, grant, stipend or budget — or a voucher, a subscription or equipment.' },
-  'exhibition': { short: 'Exhibition', title: 'Open Calls with Exhibition Prizes', desc: 'Open calls whose prize includes an exhibition, solo or group, or gallery representation.' },
+  'cash': { short: 'Cash prize', title: 'Open Calls with Cash Prizes', desc: 'Open calls whose prize includes cash, a grant, a stipend, a budget, a voucher, a subscription or equipment.' },
+  'exhibition': { short: 'Exhibition', title: 'Open Calls with Exhibition Prizes', desc: 'Open calls whose prize includes a solo or group exhibition or gallery representation.' },
   'publication': { short: 'Publication', title: 'Open Calls with Publication Prizes', desc: 'Open calls whose prize includes publication: a photobook, a catalog, a magazine feature or a print edition.' },
   'residency': { short: 'Residency', title: 'Open Calls with Residency Prizes', desc: 'Open calls whose prize includes a residency, studio access or accommodation.' },
   'fellowship': { short: 'Fellowship', title: 'Open Calls with Fellowship Prizes', desc: 'Open calls whose prize includes a fellowship.' }
@@ -2018,7 +2018,7 @@ ${buildStaticCallList(tagCalls)}
 });
 
 // Prize index page
-const PRIZE_INDEX_DESC = 'Open calls by what the prize includes: money, an exhibition, publication, a residency or a fellowship.';
+const PRIZE_INDEX_DESC = 'Open calls by what the prize includes: cash, an exhibition, a publication, a residency or a fellowship.';
 const prizeOrder = ['cash', 'exhibition', 'publication', 'residency', 'fellowship'];
 
 function buildPrizeIndexItems() {
@@ -2070,7 +2070,7 @@ const requirementGroups = {
   '21-plus-images': { short: '21+ images', title: 'Open Calls Requiring 21+ Images', desc: 'Open calls accepting more than 20 images.' },
   'unlimited': { short: 'Unlimited images', title: 'Open Calls With No Image Limit', desc: 'Open calls that place no cap on the number of images you can submit.' },
   'portfolio': { short: 'Portfolio / series', title: 'Open Calls Requiring a Portfolio', desc: 'Open calls asking for a portfolio, a cohesive series or a body of work rather than a fixed number of images.' },
-  'photobook': { short: 'Photobook / dummy', title: 'Open Calls Requiring a Photobook', desc: 'Open calls and awards asking for a photobook, book dummy or zine.' },
+  'photobook': { short: 'Photobook / dummy', title: 'Open Calls Requiring a Photobook', desc: 'Open calls asking for a photobook, a book dummy or a zine.' },
   'proposal': { short: 'Proposal / project', title: 'Open Calls Requiring a Proposal', desc: 'Open calls asking for a project proposal, a statement of intent or a budget alongside the work.' }
 };
 const requirementOrder = ['1-image', '2-5-images', '6-10-images', '11-20-images', '21-plus-images', 'unlimited', 'portfolio', 'photobook', 'proposal'];
@@ -2600,8 +2600,10 @@ function jurySentence(p) {
   es.forEach(e => { if (e.role && (es.length > 1 || JURY_JOB_RE.test(e.role)) && !titles.some(t => t.role === e.role)) titles.push(e); });
   if (!titles.length) return endSentence(who);
   const items = titles.slice(0, 3).map(t => `as ${t.role}${t.year ? ` (${t.year})` : ''}`);
-  if (titles.length > 3) items.push(`under ${countNoun(titles.length - 3, 'other title', 'other titles')}`);
-  return endSentence(`${who}, listed ${andList(items)}`);
+  // More than three: "listed as A (2026), as B (2025) and as C (2024), and under two other titles" (round 2: "as …, as …
+  // and under …" was not a parallel series).
+  const more = titles.length > 3 ? `, and under ${countNoun(titles.length - 3, 'other title', 'other titles')}` : '';
+  return endSentence(`${who}, listed ${andList(items)}${more}`);
 }
 // A written summary holds while it was written for exactly the person's linked calls; otherwise it is STALE: the page
 // prints the generated sentence and the build says so (the update and verify jobs rewrite it, SPEC §6). A person on 2+
@@ -2687,7 +2689,7 @@ juryStale.forEach(id => console.log(`JURY SUMMARY STALE: ${id}`));
 
 // === Announced artists (owner, 2026-11-28: "promoting artists to orgs") ===
 // Every name an organiser announced (call.announced) has a page, /artists/<artistSlug>/, in the juror pages' form: the
-// name, a generated sentence (artistSentence: "Listed under "Juror's choice" in the results of an open call by …"), then the calls as the site's cards —
+// name, a generated sentence (artistSentence: 'Named in the results of "…", an open call by …'), then the calls as the site's cards —
 // newest results first under their results month, each card's date its results date and its text the labels that call
 // gave the artist (linked to the organiser's list). One page per address: the spellings that fold to one address are one
 // page, titled with the spelling most calls print (a tie: the newest call's). noindex, as juror pages.
@@ -2704,27 +2706,18 @@ const artistName = a => [...a.spellings].sort((x, y) => (y[1][0] - x[1][0]) || y
 const artistResultsKey = c => { const w = resultsWhen(c); return w ? w.last : (c.deadline || ''); };
 const artistEntries = a => [...a.calls.values()].sort((x, y) => artistResultsKey(y.call).localeCompare(artistResultsKey(x.call)) || x.call.title.localeCompare(y.call.title));
 // The sentence under the name (owner 2026-12-02: "we cannot have description Announced by X.... announced what"): what the
-// person was named in and by whom, from the data only — the call's title, its organizer, the labels it gave them.
-//   one call:   Listed under "Finalists" in the results of an open call by St. Louis Artists' Guild: Small Wonders 2026.
-//               Named in the results of an open call by Rehoboth Art League: 12th Regional Juried Photography Exhibition.
-//               (no label: the page prints "Announced"). The title comes last, after a colon, so no title needs an article
-//               the build cannot choose ("the results of 12th Regional…"), and the organizer is named on every page, a
-//               title that holds it (orgInTitle) included ("38th NSA National Online Juried Show" names no organizer).
+// person was named in and by whom, from the data only — the call's title and its organizer. One shape on every page (Lara,
+// round 2: the labels are on each card below, and in the sentence "Artwork", "Finalistes" or four labels made it noise):
+//   one call:   Named in the results of "Humorous: The Art of Laughter", an open call by Armory Art Center.
 //   2+ calls:   Named in the results of three open calls by Eyeshot, TCG Gallery and All About Photo.
-//               (distinct organizers, newest results first; more than four: the newest three and "two other organizers";
-//               the labels are on each card below)
-// A label is the organizer's heading for a list of names ("Winner", "The 27", "Artists include", "出展作家"), so it is
-// quoted as a heading, which reads for every one of them; a double quote inside it becomes a single one (TONE.md
-// 'Punctuation').
-const quoteLabel = l => `"${String(l).replace(/"/g, "'")}"`;
+//               (distinct organizers, newest results first; more than four: the newest three and "two other organizers")
+// The title is quoted, as call texts quote a show's or a theme's title: a quoted name needs no article ("the results of
+// 12th Regional…"), keeps a colon inside a title apart from the sentence, and reads the same for every one of the 250
+// titles. A double quote inside a title becomes a single one; the comma stays outside (TONE.md 'Punctuation').
+const quoteTitle = t => `"${String(t).replace(/"/g, "'")}"`;
 function artistSentence(a) {
   const es = artistEntries(a);
-  if (es.length === 1) {
-    const { call, groups } = es[0];
-    const labels = [...new Set(groups.map(g => g.label).filter(Boolean))];
-    const where = `the results of an open call by ${call.org}: ${call.title}`;
-    return endSentence(labels.length ? `Listed under ${andList(labels.map(quoteLabel))} in ${where}` : `Named in ${where}`);
-  }
+  if (es.length === 1) return endSentence(`Named in the results of ${quoteTitle(es[0].call.title)}, an open call by ${es[0].call.org}`);
   const orgs = [...new Set(es.map(e => e.call.org))];
   return endSentence(`Named in the results of ${countNoun(es.length, 'open call', 'open calls')} by ${andList(orgs.length > 4 ? [...orgs.slice(0, 3), countNoun(orgs.length - 3, 'other organizer', 'other organizers')] : orgs)}`);
 }
@@ -2979,7 +2972,7 @@ const deadlinesIndexItems = [
   ...pastMonths.map(k => deadlineItem(k))
 ].join('\n');
 
-const DEADLINES_INDEX_DESC = 'Open calls by deadline month, upcoming and past, and the calls with no fixed deadline.';
+const DEADLINES_INDEX_DESC = 'Open calls by deadline month, upcoming and past, and open calls with no fixed deadline.';
 const deadlinesIndexHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -3463,7 +3456,7 @@ const browseOrgs = Object.entries(orgCounts)
   .map(([org, total]) => ({ label: org, href: `/${slugify(org)}/`, total, open: openOrgCounts[org] || 0 }));
 
 // Its sections, in the page's order (owner 2026-12-02 brief: no "Find … worldwide").
-const BROWSE_DESC = 'Open calls for photographers and visual artists by deadline, fee, category, location, eligibility, prize, requirements, AI policy and organization.';
+const BROWSE_DESC = 'Open calls for photographers and visual artists, grouped by deadline, fee, category, location, eligibility, prize, requirements, AI policy and organization.';
 const browseHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -3742,7 +3735,7 @@ const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
 <channel>
   <title>Open Calls for Artists — Monographica</title>
   <link>${SITE}</link>
-  <description>Open calls for photographers and visual artists accepting submissions, soonest deadline first: exhibitions, competitions, grants, residencies and publications.</description>
+  <description>Open calls accepting submissions from photographers and visual artists, soonest deadline first.</description>
   <language>en</language>
   <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
   <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>
@@ -3918,7 +3911,7 @@ const justAnnouncedCalls = [];
     .sort((a, b) => resultsWhen(b).last.localeCompare(resultsWhen(a).last) || a.title.localeCompare(b.title)));
   const ja = new Set(justAnnouncedCalls);
   resultsCalls.push(...justAnnouncedCalls, ...data.calls.filter(c => !ja.has(c) && !isOpen(c) && closedResultsText(c, now)).sort(resultsOrder));
-  const html = plainListHtml({ title: 'Upcoming Open Call Results', h1: 'Recent results and upcoming announcement dates for closed open calls.', desc: 'Results of closed calls for photographers and visual artists: those just announced, then the dates still to come, soonest first.', canonicalPath: '/results/' });
+  const html = plainListHtml({ title: 'Upcoming Open Call Results', h1: 'Recent results and upcoming announcement dates for closed open calls.', desc: 'Closed calls for photographers and visual artists: those with results just announced, then those with results still to come, soonest first.', canonicalPath: '/results/' });
   resultsFiles.push(...writeListPages(html, '/results/', resultsCalls, (chunk, k, count) =>
     renderSectionedCards(chunk, c => ja.has(c) ? 'Just announced' : resultsSection(c), 'results') + paginationNav('/results/', k, count),
     { labelFor: k => k > 1 ? `Page ${k}` : '' }));
@@ -3944,7 +3937,7 @@ const newFiles = [];
     return 'Added earlier';
   };
   const recent = data.calls.filter(isOpen).sort((a, b) => (b.dateAdded || '').localeCompare(a.dateAdded || ''));
-  const html = plainListHtml({ title: 'Recently Added Open Calls', h1: 'Recently added open calls for photographers and visual artists.', desc: 'Open calls for photographers and visual artists accepting submissions, most recently added first.', canonicalPath: '/new/' });
+  const html = plainListHtml({ title: 'Recently Added Open Calls', h1: 'Recently added open calls for photographers and visual artists.', desc: 'Open calls accepting submissions from photographers and visual artists, most recently added first.', canonicalPath: '/new/' });
   newFiles.push(...writeListPages(html, '/new/', recent, (chunk, k, count) =>
     renderSectionedCards(chunk, addedSection) + paginationNav('/new/', k, count),
     { labelFor: k => k > 1 ? `Page ${k}` : '' }));
