@@ -784,12 +784,17 @@ function callKinds(calls) {
   calls.forEach(c => { const w = KIND_WORDS[c.category] || 'open calls'; n[w] = (n[w] || 0) + 1; });
   return andList(Object.keys(n).sort((a, b) => (n[b] - n[a]) || a.localeCompare(b)));
 }
-// "from 12 organizers across three countries": the organizers as the site prints them; the countries of the calls'
-// locations (getCountry, as the country pages count them), "Online" not a country; one country or none: no country clause.
+// "from five organizers across three countries", "from 12 organizers across 4 countries": the organizers as the site
+// prints them; the countries of the calls' locations (getCountry, as the country pages count them), "Online" not a
+// country; one country or none: no country clause. Numbers in one series take one form (TONE.md 'Numbers'): either count
+// at 10 or more puts both in digits.
 function callSources(calls, { countries = true } = {}) {
   const orgs = new Set(calls.map(c => c.org).filter(Boolean)).size;
   const places = new Set(calls.map(c => getCountry(c.location)).filter(x => x && x !== 'Online')).size;
-  return `from ${countNoun(orgs, 'organizer', 'organizers')}` + (countries && places > 1 ? ` across ${countNoun(places, 'country', 'countries')}` : '');
+  const across = countries && places > 1;
+  const digits = orgs >= 10 || (across && places >= 10);
+  const n = (k, one, many) => digits ? `${k} ${k === 1 ? one : many}` : countNoun(k, one, many);
+  return `from ${n(orgs, 'organizer', 'organizers')}` + (across ? ` across ${n(places, 'country', 'countries')}` : '');
 }
 
 // === INDEX RULE (one rule, every index page) ===
@@ -1952,7 +1957,7 @@ if (eligibilityPageSlugs.length) {
 
 // === Prize category pages ===
 const prizeGroups = {
-  'cash': { short: 'Cash prize', title: 'Open Calls with Cash Prizes', desc: 'Open calls whose prize includes money or its equivalent: a cash award, grant, stipend or budget, a voucher, a subscription or equipment.' },
+  'cash': { short: 'Cash prize', title: 'Open Calls with Cash Prizes', desc: 'Open calls whose prize includes money — a cash award, grant, stipend or budget — or a voucher, a subscription or equipment.' },
   'exhibition': { short: 'Exhibition', title: 'Open Calls with Exhibition Prizes', desc: 'Open calls whose prize includes an exhibition, solo or group, or gallery representation.' },
   'publication': { short: 'Publication', title: 'Open Calls with Publication Prizes', desc: 'Open calls whose prize includes publication: a photobook, a catalog, a magazine feature or a print edition.' },
   'residency': { short: 'Residency', title: 'Open Calls with Residency Prizes', desc: 'Open calls whose prize includes a residency, studio access or accommodation.' },
@@ -2680,7 +2685,7 @@ juryStale.forEach(id => console.log(`JURY SUMMARY STALE: ${id}`));
 
 // === Announced artists (owner, 2026-11-28: "promoting artists to orgs") ===
 // Every name an organiser announced (call.announced) has a page, /artists/<artistSlug>/, in the juror pages' form: the
-// name, a generated sentence (artistSentence: "Listed under "Juror's choice" in the results of …"), then the calls as the site's cards —
+// name, a generated sentence (artistSentence: "Listed under "Juror's choice" in the results of an open call by …"), then the calls as the site's cards —
 // newest results first under their results month, each card's date its results date and its text the labels that call
 // gave the artist (linked to the organiser's list). One page per address: the spellings that fold to one address are one
 // page, titled with the spelling most calls print (a tie: the newest call's). noindex, as juror pages.
@@ -2698,9 +2703,11 @@ const artistResultsKey = c => { const w = resultsWhen(c); return w ? w.last : (c
 const artistEntries = a => [...a.calls.values()].sort((x, y) => artistResultsKey(y.call).localeCompare(artistResultsKey(x.call)) || x.call.title.localeCompare(y.call.title));
 // The sentence under the name (owner 2026-12-02: "we cannot have description Announced by X.... announced what"): what the
 // person was named in and by whom, from the data only — the call's title, its organizer, the labels it gave them.
-//   one call:   Listed under "Finalists" in the results of Small Wonders 2026, an open call by St. Louis Artists' Guild.
-//               Named in the results of Small Wonders 2026, an open call by St. Louis Artists' Guild.   (no label: "Announced")
-//               …in the results of Eyeshot Open Call 2026.   (a title that holds its organizer, orgInTitle, as cards print it)
+//   one call:   Listed under "Finalists" in the results of an open call by St. Louis Artists' Guild: Small Wonders 2026.
+//               Named in the results of an open call by Rehoboth Art League: 12th Regional Juried Photography Exhibition.
+//               (no label: the page prints "Announced"). The title comes last, after a colon, so no title needs an article
+//               the build cannot choose ("the results of 12th Regional…"), and the organizer is named on every page, a
+//               title that holds it (orgInTitle) included ("38th NSA National Online Juried Show" names no organizer).
 //   2+ calls:   Named in the results of three open calls by Eyeshot, TCG Gallery and All About Photo.
 //               (distinct organizers, newest results first; more than four: the newest three and "two other organizers";
 //               the labels are on each card below)
@@ -2713,7 +2720,7 @@ function artistSentence(a) {
   if (es.length === 1) {
     const { call, groups } = es[0];
     const labels = [...new Set(groups.map(g => g.label).filter(Boolean))];
-    const where = `the results of ${call.title}${call.orgInTitle ? '' : `, an open call by ${call.org}`}`;
+    const where = `the results of an open call by ${call.org}: ${call.title}`;
     return endSentence(labels.length ? `Listed under ${andList(labels.map(quoteLabel))} in ${where}` : `Named in ${where}`);
   }
   const orgs = [...new Set(es.map(e => e.call.org))];
