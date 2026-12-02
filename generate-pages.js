@@ -325,7 +325,10 @@ data.calls.forEach((c, i) => {
         if (v && v.length > 90) err(`"${label}" ${field} is ${v.length} characters — a details value is at most 90 (one line on a desktop screen). Keep the core fact (for a fee: the basic entry price) and put the rest in the description.`);
       }
     }
-    if (sWords > 25 || (c.summary || '').length > 140) err(`"${label}" summary is ${sWords} words / ${(c.summary || '').length} chars — at most 25 words and 140 characters, one sentence`);
+    // One sentence (TONE.md 'Length'): the summary is the card line and the call page's meta description. Abbreviations
+    // and a person's initial ("James J. Richey") do not end a sentence.
+    const sSent = (c.summary || '').replace(/\b(e\.g|i\.e|etc|St|Dr|Mr|Mrs|Ms|No|vs|approx|incl|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|U\.S|U\.K|Inc|Ltd|Co|Ave|Mt|ca)\./g, '$1').replace(/\b([A-Z])\.(?= [A-Z])/g, '$1').trim().split(/(?<=[.!?])\s+(?=[A-Z0-9"“(])/).filter(Boolean).length;
+    if (sWords > 25 || (c.summary || '').length > 140 || sSent > 1) err(`"${label}" summary is ${sWords} words / ${(c.summary || '').length} chars / ${sSent} sentences — one sentence, at most 25 words and 140 characters; the tags already show deadline, fee and prize`);
   }
   // RESULTS (owner, 2026-11-25, the Results due pages): a new call's results date is one the Results pages can place —
   // "December 23, 2026", "Around December 9, 2026", "December 11–13, 2026", "By December 1, 2026", "December 2026",
