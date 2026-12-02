@@ -1736,9 +1736,9 @@ const eligibilityGroups = {
   'waco-area': { short: 'Waco area', title: 'Waco Area Open Calls', desc: 'Open calls restricted to photographers and artists based in Waco and the surrounding counties of central Texas.' },
   'abilene-area': { short: 'Abilene area', title: 'Abilene Area Open Calls', desc: 'Open calls restricted to photographers and artists based in Abilene and the surrounding region of west central Texas.' },
   'sioux-falls-area': { short: 'Sioux Falls area', title: 'Sioux Falls Area Open Calls', desc: 'Open calls restricted to photographers and artists living within a short radius of Sioux Falls, South Dakota.' },
-  'hudson-valley': { short: 'Hudson Valley', title: 'Hudson Valley Open Calls', desc: 'Open calls restricted to photographers and artists living in New York\u2019s Hudson Valley, within commuting distance of a venue on the Hudson where the work is delivered by hand.' },
+  'hudson-valley': { short: 'Hudson Valley', title: 'Hudson Valley Open Calls', desc: 'Open calls restricted to photographers and artists living in New York\'s Hudson Valley, within commuting distance of a venue on the Hudson where the work is delivered by hand.' },
   'kansas-region': { short: 'Kansas region', title: 'Kansas Region Open Calls', desc: 'Open calls a Kansas organizer limits to artists of its own region.' },
-  'inland-empire': { short: 'Inland Empire', title: 'Inland Empire Open Calls', desc: 'Open calls restricted to photographers and artists living in California\u2019s Inland Empire \u2014 San Bernardino and Riverside counties, east of Los Angeles.' },
+  'inland-empire': { short: 'Inland Empire', title: 'Inland Empire Open Calls', desc: 'Open calls restricted to photographers and artists living in California\'s Inland Empire \u2014 San Bernardino and Riverside counties, east of Los Angeles.' },
   'inland-northwest': { short: 'Inland Northwest', title: 'Inland Northwest Open Calls', desc: 'Open calls restricted to photographers and artists living in the Inland Northwest \u2014 eastern Washington and northern Idaho.' },
   'art-educators': { short: 'Art educators', title: 'Open Calls for Art Educators', desc: 'Open calls restricted to practicing and retired art teachers, lecturers and arts educators.' },
   'los-angeles': { short: 'Los Angeles', title: 'Los Angeles Open Calls', desc: 'Open calls restricted to photographers and artists based in the greater Los Angeles area.' },
@@ -2166,7 +2166,7 @@ if (requirementPageSlugs.length) {
 // Dropbox / Google Drive), grouped with the SAME submitViaLabel() the "Submit via"
 // row links from. The label on every detail page points at /submit-via/.
 const submitViaGroups = {
-  'website':      { label: 'Website',      short: 'Website / form', title: 'Open Calls You Submit Online',           desc: 'Open calls you enter through the organizer’s website, an online entry form or a submission platform.' },
+  'website':      { label: 'Website',      short: 'Website / form', title: 'Open Calls You Submit Online',           desc: 'Open calls you enter through the organizer\'s website, an online entry form or a submission platform.' },
   'email':        { label: 'Email',        short: 'Email',          title: 'Open Calls You Submit by Email',          desc: 'Open calls you enter by emailing your work directly to the organizer.' },
   'post':         { label: 'Post',         short: 'Post / mail',    title: 'Open Calls You Submit by Post',           desc: 'Open calls that ask for physical prints, books or materials sent by mail.' },
   'wetransfer':   { label: 'WeTransfer',   short: 'WeTransfer',     title: 'Open Calls You Submit via WeTransfer',    desc: 'Open calls that collect files through WeTransfer or a similar file-transfer service.' },
@@ -2507,7 +2507,7 @@ Object.entries(orgCounts)
     const robotsDirective = 'noindex, follow';
     const title = `${org} - Open Calls`;
     // What the organizer's calls are, counted from them, and who runs them, in the call page's words ("Organized by").
-    const desc = `${capFirst(callKinds(orgCalls))} organized by ${org}.`;
+    const desc = endSentence(`${capFirst(callKinds(orgCalls))} organized by ${org}`);   // an organizer named "Association Sylvia S." ends it
 
     // Check for slug collision with reserved system pages or call/country pages
     if (RESERVED.includes(slug)) {
@@ -2596,7 +2596,7 @@ function jurySentence(p) {
   const who = `Juror for ${andList(orgs.length > 4 ? [...orgs.slice(0, 3), countNoun(orgs.length - 3, 'other organizer', 'other organizers')] : orgs)}`;
   const titles = [];
   es.forEach(e => { if (e.role && (es.length > 1 || JURY_JOB_RE.test(e.role)) && !titles.some(t => t.role === e.role)) titles.push(e); });
-  if (!titles.length) return `${who}.`;
+  if (!titles.length) return endSentence(who);
   const items = titles.slice(0, 3).map(t => `as ${t.role}${t.year ? ` (${t.year})` : ''}`);
   if (titles.length > 3) items.push(`under ${countNoun(titles.length - 3, 'other title', 'other titles')}`);
   return endSentence(`${who}, listed ${andList(items)}`);
