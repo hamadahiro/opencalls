@@ -1548,7 +1548,7 @@ const feeIndexItems = buildIndexItems([
   { href: '/fees/free-entry/', label: 'Free entry, additional fees', ...listStats(data.calls.filter(feeFilters['free-entry'])) },
   { href: '/fees/entry-fee/', label: 'Entry fee', ...listStats(data.calls.filter(feeFilters['entry-fee'])) }
 ], { sort: 'given' });   // Free, Free entry, Entry fee: from nothing to pay to paying (owner, 2026-11-25)
-const FEES_INDEX_DESC = 'Open calls by cost: those with nothing to pay, those with free entry but other fees, and those with an entry fee.';
+const FEES_INDEX_DESC = 'Open calls for photographers and visual artists, grouped by cost.';
 const feesIndexHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1928,7 +1928,7 @@ function buildEligibilityIndexItems() {
   return html;
 }
 
-const ELIGIBILITY_INDEX_DESC = 'Open calls by who can apply and what they accept: calls for women, emerging artists or LGBTQ+ photographers, calls for analog photography and calls limited to one place.';
+const ELIGIBILITY_INDEX_DESC = 'Open calls for photographers and visual artists, grouped by who can apply and what work each call accepts.';
 if (eligibilityPageSlugs.length) {
   const eligIndexHtml = `<!DOCTYPE html>
 <html lang="en">
@@ -2021,7 +2021,7 @@ ${buildStaticCallList(tagCalls)}
 });
 
 // Prize index page
-const PRIZE_INDEX_DESC = 'Open calls by what the prize includes: cash, an exhibition, a publication, a residency or a fellowship.';
+const PRIZE_INDEX_DESC = 'Open calls for photographers and visual artists, grouped by what the prize includes.';
 const prizeOrder = ['cash', 'exhibition', 'publication', 'residency', 'fellowship'];
 
 function buildPrizeIndexItems() {
@@ -2125,7 +2125,7 @@ ${buildStaticCallList(tagCalls)}
 });
 
 // Requirements index page
-const REQUIREMENTS_INDEX_DESC = 'Open calls by what you submit: a single image, a set of images, a portfolio or series, a photobook or a project proposal.';
+const REQUIREMENTS_INDEX_DESC = 'Open calls for photographers and visual artists, grouped by what you submit.';
 function buildRequirementIndexItems() {
   return buildIndexItems(requirementOrder.filter(t => requirementTags[t]).map(tag => ({
     href: `/requirements/${tag}/`,
@@ -2243,7 +2243,7 @@ function buildSubmitViaIndexItems() {
 }
 
 if (submitViaPageSlugs.length) {
-  const submitViaDesc = 'Open calls by how you send your work: through a website or online form, by email, by post, through a file-transfer service or through Instagram.';
+  const submitViaDesc = 'Open calls for photographers and visual artists, grouped by how you send your work.';
   const submitViaIndexHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -2331,7 +2331,7 @@ ${buildStaticCallList(tagCalls)}
 });
 
 if (aiPolicyPageSlugs.length) {
-  const aiPolicyDesc = 'Open calls by what their rules say about AI: calls that accept AI work, calls that allow AI editing only and calls that do not accept AI.';
+  const aiPolicyDesc = "Open calls for photographers and visual artists, grouped by what each call's rules say about AI.";
   const aiPolicyIndexHtml = `<!DOCTYPE html>
 <html lang="en">
 <head>
