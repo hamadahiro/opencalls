@@ -749,7 +749,9 @@ function statLine({ total, open }) {
   if (total - open) parts.push(`${total - open} closed`);
   return `${parts.join(', ')}.`;
 }
-const STAT_LINE_RE = /(?:^|\. )(?:(\d+) accepting submissions(?:, (\d+) closed)?|(\d+) closed)\.$/;
+// The count line follows the page sentence after any sentence end: "… organized by NEU! 1 closed." (2026-12-02: an organizer's
+// name can end the sentence on "!" or "?"; the pattern read only ". ").
+const STAT_LINE_RE = /(?:^|[.?!]["')]? )(?:(\d+) accepting submissions(?:, (\d+) closed)?|(\d+) closed)\.$/;
 function readStatLine(text) {
   const m = String(text).trim().match(STAT_LINE_RE);
   if (!m) return null;
