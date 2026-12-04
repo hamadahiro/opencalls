@@ -240,7 +240,11 @@ data.calls.forEach((c, i) => {
     if (!Array.isArray(c.announced) || !c.announced.length) err(`"${label}" announced must be a non-empty list`);
     else {
       let total = 0;
+      // An English-language site (owner 2026-12-04: "why are these names in hebrew?!"): labels and names in Latin letters,
+      // accents composed. A name the organizer prints only in another script is recorded as none (scripts/RESULTS-BRIEF.md).
+      const latinOnly = s => /^[\p{Script=Latin}\p{M}\p{N}\p{P}\p{Zs}\p{Sc}\p{Sm}]*$/u.test(s) && s === s.normalize('NFC');
       c.announced.forEach((g, i) => {
+        if (g && typeof g.label === 'string' && !latinOnly(g.label)) err(`"${label}" announced[${i}] label "${g.label}" is not in English — write the heading in English`);
         if (!g || typeof g.label !== 'string') err(`"${label}" announced[${i}] has no label string`);
         else if (/^\p{Ll}/u.test(g.label)) err(`"${label}" announced[${i}] label "${g.label}" must start with a capital letter (owner 2026-11-28: "the 27" read as a mistake)`);
         else if (/:\s*$/.test(g.label) || g.label.length > 100 || g.label !== g.label.trim()) err(`"${label}" announced[${i}] label "${g.label}" must be the heading as printed: no colon at the end, at most 100 characters`);
@@ -253,6 +257,7 @@ data.calls.forEach((c, i) => {
         const low = g.names.map(n => n.trim().toLowerCase());
         if (new Set(low).size !== low.length) err(`"${label}" announced[${i}] repeats a name`);
         g.names.forEach(n => {
+          if (!latinOnly(n)) err(`"${label}" announced name "${n}" is not in Latin letters \u2014 the organizer's own Latin form, or no names`);
           if (/[A-Za-z]/.test(n) && /[\u0370-\u03ff\u0400-\u04ff]/.test(n)) err(`"${label}" announced name "${n}" mixes Latin with Cyrillic or Greek letters`);
           if (/https?:|www\.|@/i.test(n)) err(`"${label}" announced name "${n}" holds an address or link`);
           if (nameCase(n) !== n) err(`"${label}" announced name "${n}" must be written "${nameCase(n)}" (owner: capital first letters)`);
