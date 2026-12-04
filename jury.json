@@ -692,10 +692,11 @@
       "names": [
         "Fiona Shields"
       ],
-      "summary": "Juror for the World Food Photography Awards and LensCulture, listed as Head of Photography at The Guardian.",
+      "summary": "Juror for the World Food Photography Awards, the 1839 Awards and LensCulture, listed as Head of Photography at Guardian News & Media.",
       "summaryCalls": [
-        "lensculture-critics-choice-2026",
-        "world-food-photography-awards-2027"
+        "world-food-photography-awards-2027",
+        "1839-awards-art-of-photography-contest",
+        "lensculture-critics-choice-2026"
       ]
     },
     {
@@ -707,8 +708,9 @@
       ],
       "summary": "Juror for the 1839 Awards, listed as a senior editor at Serpentine.",
       "summaryCalls": [
-        "1839-awards-color-photography-contest",
-        "1839-awards-photographer-of-the-year-contest"
+        "1839-awards-art-of-photography-contest",
+        "1839-awards-photographer-of-the-year-contest",
+        "1839-awards-color-photography-contest"
       ]
     },
     {
@@ -2746,9 +2748,10 @@
       ],
       "summary": "Juror for the 1839 Awards and the Black & White Spider Awards, listed as Head of Photographs at Bonhams.",
       "summaryCalls": [
-        "1839-awards-color-photography-contest",
+        "1839-awards-art-of-photography-contest",
         "1839-awards-photographer-of-the-year-contest",
-        "black-white-spider-awards-2026"
+        "black-white-spider-awards-2026",
+        "1839-awards-color-photography-contest"
       ]
     },
     {
@@ -3108,8 +3111,9 @@
       ],
       "summary": "Juror for the 1839 Awards, listed as Director of Graphic Design at the Whitney Museum.",
       "summaryCalls": [
-        "1839-awards-color-photography-contest",
-        "1839-awards-photographer-of-the-year-contest"
+        "1839-awards-art-of-photography-contest",
+        "1839-awards-photographer-of-the-year-contest",
+        "1839-awards-color-photography-contest"
       ]
     },
     {
@@ -3965,6 +3969,11 @@
       "name": "Dmitry Rollins",
       "names": [
         "Dmitry Rollins"
+      ],
+      "summary": "Juror for the 1839 Awards, listed as Art Director at UNOPOSTPRODUCTION / CLOS Inc.",
+      "summaryCalls": [
+        "1839-awards-art-of-photography-contest",
+        "1839-awards-photographer-of-the-year-contest"
       ]
     },
     {
@@ -25410,6 +25419,46 @@
       "name": "Alison Zavos",
       "names": [
         "Alison Zavos"
+      ]
+    },
+    {
+      "id": "p03745",
+      "slug": "elisabeth-biondi",
+      "name": "Elisabeth Biondi",
+      "names": [
+        "Elisabeth Biondi"
+      ]
+    },
+    {
+      "id": "p03746",
+      "slug": "gaelle-morel",
+      "name": "Gaelle Morel",
+      "names": [
+        "Gaelle Morel"
+      ]
+    },
+    {
+      "id": "p03747",
+      "slug": "imani-williford",
+      "name": "Imani Williford",
+      "names": [
+        "Imani Williford"
+      ]
+    },
+    {
+      "id": "p03748",
+      "slug": "favie-chiu",
+      "name": "Favie Chiu",
+      "names": [
+        "Favie Chiu"
+      ]
+    },
+    {
+      "id": "p03749",
+      "slug": "dilys-ng",
+      "name": "Dilys Ng",
+      "names": [
+        "Dilys Ng"
       ]
     }
   ]
