@@ -124,7 +124,7 @@ const eligibilityLabel = {
   'boston-area': 'Boston area only', 'twin-cities-area': 'Twin Cities area only', 'waco-area': 'Waco area only', 'abilene-area': 'Abilene area only', 'west-michigan': 'West Michigan only', 'sioux-falls-area': 'Sioux Falls area only', 'chippewa-valley': 'Chippewa Valley only', 'hudson-valley': 'Hudson Valley only', 'inland-empire': 'Inland Empire only', 'inland-northwest': 'Inland Northwest only', 'kansas-region': 'Kansas region only', 'philadelphia': 'Philadelphia only',
   'new-york-city': 'NYC only', 'new-york-state': 'NY State only', 'central-new-york': 'Central NY only', 'western-new-york': 'Western NY only', 'san-ramon': 'San Ramon only', 'greensboro': 'Greensboro only', 'kazakhstan': 'Kazakhstan only', 'mid-career': 'Mid-career',
   'united-kingdom': 'UK only', 'midwest-us': 'Midwest US only', 'western-us': 'Western US only',
-  'japan': 'Japan only', 'southeast-us': 'Southeast US only',
+  'japan': 'Japan only', 'vietnam': 'Vietnam only', 'southeast-us': 'Southeast US only',
   'england': 'England only', 'north-east-england': 'North East England only', 'wales': 'Wales only', 'london': 'London only',
   'oxfordshire': 'Oxfordshire only', 'south-west-england': 'South West England only',
   'lower-austria': 'Lower Austria only',
