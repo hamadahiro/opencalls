@@ -142,7 +142,7 @@ const eligibilityLabel = {
   'wisconsin': 'Wisconsin only', 'vermont': 'Vermont only', 'new-hampshire-vermont': 'NH & VT only', 'central-us': 'MO/KS/IA/NE/AR/OK/TX only', 'ks-ne-mo-ok-co': 'KS/NE/MO/OK/CO only', 'mn-ia-wi': 'MN/IA/WI only', 'wi-ia-mn-il-mi': 'WI/IA/MN/IL/MI only', 'in-oh-il-mi-ky-mo-ia-wi-ks-ne': 'IN/OH/IL/MI/KY/MO/IA/WI/KS/NE only', 'continental-us': 'Continental US only',
   'michigan': 'Michigan only', 'florida': 'Florida only', 'ark-la-tex': 'AR/LA/OK/TX only', 'de-pa-md-nj-va-dc': 'DE/PA/MD/NJ/VA/DC only', 'detroit-area': 'Metro Detroit only',
   'south-central-us': 'AR/LA/NM/OK/TX only',
-  'curators': 'Curators & academics', 'art-educators': 'Art educators', 'scientists': 'Scientists', 'military-community': 'Military community'
+  'curators': 'Curators & academics', 'organizations': 'Organizations only', 'art-educators': 'Art educators', 'scientists': 'Scientists', 'military-community': 'Military community'
 };
 
 // ---- TAG LIMITS — owner 2026-11-16: "tags is for 1 or sometimes 2 words not whole sentences".
