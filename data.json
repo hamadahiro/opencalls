@@ -98394,6 +98394,72 @@
       ],
       "ai": null,
       "verifyNote": "2026-12-06 00:22 EDITOR, on bytes fetched 00:22 WET. fmopa.org/2027-members-show/ (200 / 465,001 B) carries the heading \"26th Annual Members' Show Call for Entries\" and every figure in the row: \"A panel of industry professionals will jury the submissions, awarding prizes in each category\", the People's Choice vote by attendees, the five categories (Portraits, Abstract, Documentary, Nature, Conceptual), \"Winners in each category will receive prizes generously provided by our partners and sponsors\", \"Call for entries: November 10, 2026 - December 22, 2026\", drop-off December 26, 2026 - January 7, 2027, exhibition January 14 - February 28, 2027, \"Award ceremony and closing reception: February 25, 2027 | 5:30 - 7 PM\", \"Open to all current FMoPA members, aged 18 and older\" with membership valid through February 28, 2027, the 60-inch H+W frame limit, printed/framed/ready to hang, name and title visible front or back, one photo for Individual and two for Dual and above, and \"First Photo: $45 / Second Photo: $40\". The EntryThingy record (app.entrythingy.com/calls/public/14520/, 200 / 62,780 B) adds the file specs (JPG or PNG, 50 MB), the terms paragraph and the sentence the description rests on: \"Once installed in the Museum, a panel of industry professionals will award prizes in each category.\" Its own \"Number of pieces: 1 - 2\" sits beside a platform-default \"Only one entry per artist\"; the museum's membership-level split settles it at 1-2. MEMBERSHIP PRICE MEASURED, replacing the add's \"amount not stated\": fmopa.org/membership/ prices the levels only in PNG images, but its own Join link, secure.lglforms.com/form_engine/s/3-kMaMetu9IMnwPde0jUeA (200 / 29,579 B), prints \"Select Your Membership Level - $60 Individual, $100 Dual/Household, $250 Supporter's Circle, $500 Collector's Circle, $750 Director's Circle\". AI: the 7-form family reads 0 on the call page and on the EntryThingy record including its Terms & Conditions, so ai is a measured null. Jury stays the organizer's own phrase, no person named. DUP: fmopa 3 rows, the other two the 2026 International Photography Competition and The Soldier's Lens 2026, both past."
+    },
+    {
+      "title": "41st Chelsea International Fine Art Competition",
+      "org": "Agora Gallery",
+      "deadline": "2027-05-04",
+      "fee": "$55 for up to 5 images, $5 each additional ($65 from January 1, 2027)",
+      "category": "exhibition",
+      "description": "Thirty artists working in any accepted medium, photography included, are selected for a collective exhibition at Agora Gallery in Chelsea. Five receive $1,000 each, five are featured in ArtisSpectrum, the gallery's art publication, and 10 take an honorable mention. Submitted work must be available for sale, framed and shipped at the artist's cost.",
+      "url": "https://nyartcompetitions.com/cifac/",
+      "instagram": "@nyartcompetitions",
+      "location": "New York, NY, USA",
+      "prize": "$1,000 ×5 + Exhibition",
+      "eligibility": [
+        "18-plus"
+      ],
+      "submitVia": "Website form",
+      "submitUrl": "https://enter.nyartcompetitions.com/enter/cifac-41",
+      "requirements": "Up to 5 images",
+      "slug": "41st-chelsea-international-fine-art-competition-agora-gallery",
+      "orgInTitle": false,
+      "summary": "Collective exhibition at Agora Gallery in Chelsea for 30 artists worldwide, with five cash prizes of $1,000.",
+      "jury": [
+        "Hayley Ferber, Independent curator and educator",
+        "Shlomit Dror, Curator and Managing Director, Jerusalem Culture Unlimited",
+        "Sara Reisman, Curator, educator and writer"
+      ],
+      "juryPeople": [
+        "p03782",
+        "p03783",
+        "p03784"
+      ],
+      "ai": "Not accepted",
+      "resultsDate": "June 8, 2027",
+      "dateAdded": "2026-12-06T04:06:36Z",
+      "verifyNote": "2026-12-06: nyartcompetitions.com/cifac/ read by curl. Deadline May 4, 2027, results June 8, 2027, exhibition August 2027. Fee $55 for up to 5 images until December 31, 2026, then $65, $5 per additional image - written as the range the house uses on the sibling photography competition. Accepted media name photography; video, film, performance, jewelry, crafts and AI-generated art are not accepted. 2D up to 75 x 85 in, 3D up to 72 x 72 x 24 in. DUP: one Agora row stored, the 8th Chelsea International Photography Competition, deadline 2026-11-03. 2026-12-06 04:35 EDITOR, on bytes fetched 04:28 WET. nyartcompetitions.com/cifac/ (200 / 74,496 B) reproduces the deadline May 4, 2027, results June 8, 2027, exhibition August 2027, \"$55 for up to 5 images until December 31, 2026, then $65. $5 per additional image\", 30 artists selected per edition, five cash prizes of $1,000, five in ArtisSpectrum, ten honorable mentions with a complimentary entry to the next edition, \"All visual artists worldwide, aged 18 and over. Submitted work must be available for sale\", photography inside the accepted media and \"AI-generated art\" inside Not accepted. FEE RESHAPED: the add wrote the two prices as a range, the shape the sibling photography row uses for its two ENTRANT CATEGORIES; here they are early and late pricing on one category, so the house time-tier shape is used - current price first, the later price and its date in parentheses, as in \"$30 ($35 after Dec 31)\". With the deadline in May 2027 a reader arriving after January 1 pays $65. /cifac/jurors/ (200 / 68,999 B) is headed \"41st edition - Jury panel\" and carries all three jurors. JURY STRING CORRECTED: that page's subtitle line reads \"Chief Curator, National Academy of Design\" while its own bio on the same page dates the post \"(2021-2025)\" - two values on one surface, settled to the heading the organizer gives her there, \"Curator, Educator, and Writer\". /faq/ (200 / 96,273 B; its 86 answers live in a JSON blob the text extractor drops, 1,430 rendered chars) adds the 60/40 sales commission, shipping, customs, insurance and framing all at the selected artist's cost, three monitors for artists who cannot ship an original, and that the competition is not juried by the gallery's paid AGI Fine Art arm and entrants who hold an AGI agreement pay the fee like everyone else. submitUrl enter.nyartcompetitions.com/enter/cifac-41 is 200 / 25,578 B and titled \"41st Chelsea International Fine Art Competition\", which settles the edition number."
+    },
+    {
+      "title": "Cars Reimagined: Where Art Meets the Automobile",
+      "org": "Agora Gallery",
+      "deadline": "2027-01-26",
+      "fee": "$45 for up to 5 artworks, $5 each additional",
+      "category": "exhibition",
+      "description": "Twenty artists are selected for an exhibition on the automobile as subject at Agora Gallery in Chelsea, held during the New York International Auto Show. Any medium is eligible except video, film, performance art, jewelry, crafts and AI-generated work; giclee prints are accepted for photography and digital work. Selected work must be available for sale, framed and shipped at the artist's cost.",
+      "url": "https://nyartcompetitions.com/cars-reimagined/",
+      "instagram": "@nyartcompetitions",
+      "location": "New York, NY, USA",
+      "prize": "Exhibition",
+      "eligibility": [
+        "18-plus"
+      ],
+      "submitVia": "Website form",
+      "submitUrl": "https://enter.nyartcompetitions.com/enter/cars-reimagined-2027",
+      "requirements": "Up to 5 artworks",
+      "slug": "cars-reimagined-agora-gallery",
+      "orgInTitle": false,
+      "summary": "Exhibition at Agora Gallery in Chelsea for 20 artists during the New York International Auto Show.",
+      "jury": [
+        "Agora Gallery curatorial team"
+      ],
+      "juryPeople": [
+        "not-person"
+      ],
+      "ai": "Not accepted",
+      "resultsDate": "February 16, 2027",
+      "dateAdded": "2026-12-06T04:06:36Z",
+      "verifyNote": "2026-12-06: nyartcompetitions.com/cars-reimagined/ read by curl. Inaugural edition, deadline January 26, 2027, results February 16, 2027, exhibition 2027 during the New York International Auto Show, exact dates not yet set. Guidelines say all mediums welcome and the competitions overview names photographers, so photography is eligible. AI barred at every stage of the work, including for feedback or composition advice. Shipping and customs are the artist's own cost, so no additionalFees. Jury is the organizer's own phrase, no person named. 2026-12-06 04:35 EDITOR, on bytes fetched 04:28 WET. nyartcompetitions.com/cars-reimagined/ (200 / 107,238 B) reproduces \"Now Open - 20 Artists - Closes Jan 26\", deadline January 26, 2027, results February 16, 2027, exhibition 2027 during the New York International Auto Show with exact dates to be announced, \"$45 per entry (up to 5 artworks). Additional images: $5 each\", the twenty exhibiting artists, five editorial features, five social posts, ten honorable mentions, \"artists, designers, and creative thinkers aged 18 and above, from any country\", and the AI bar at every stage of the creative process including feedback, critique and composition advice. PHOTOGRAPHY MEASURED ON THIS CALL'S OWN PAGE, not on the competitions overview: the media list (\"painting, sculpture, digital art, concept design, new media, and more\") does not enumerate it, the not-eligible list (\"Video art, film, performance art, jewelry, AI-generated art, and crafts\") does not bar it, and the page's own FAQ prints \"Giclee prints will only be accepted for digital and photography work\" - a sentence about what is accepted, not about what the room holds - so the description now says so instead of leaving a photographer to guess. Also measured and now in the description: the 60/40 sales commission, framing required with the cost on the artist if work arrives unframed, shipping and customs the artist's own. The page's own ENTER anchor is /go/enter-cars-reimagined/, which 302s once to enter.nyartcompetitions.com/enter/cars-reimagined-2027 (200 / 25,002 B) - the stored submitUrl."
     }
   ]
 }
