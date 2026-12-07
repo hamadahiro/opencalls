@@ -98621,6 +98621,67 @@
       "juryPeople": [
         "p03789"
       ]
+    },
+    {
+      "title": "Journal X 2027",
+      "org": "Xinachtli Journal",
+      "deadline": "2027-01-08",
+      "fee": "Free",
+      "category": "zine",
+      "description": "Xinachtli Journal, the social justice literary arts magazine of Cabrillo College's Watsonville Center, is accepting art and photography for its seventh edition. Entry is free and open to work in English, Spanish or Spanglish on themes from immigration to indigeneity. Submissions carry no byline, and published work is unpaid.",
+      "prose": [
+        "Xinachtli Journal — Journal X — is the social justice literary arts magazine of Cabrillo College's Watsonville Center in California, founded in 2021 and now reading for its seventh edition. Alongside short fiction, memoir, plays, screenplays, essays and poetry, the journal publishes art and photography, and it names its ground plainly: social inequity and community activism, immigration, spirituality, decolonization, incarceration and police violence, feminist approaches, gentrification, environmental justice, indigeneity, intersectionality, LGBTQ+ rights, and race, class, gender and sexuality. Experimental work is encouraged, and submissions in English, Spanish or Spanglish are all read.",
+        "Photographers may send up to 10 pieces at 300 dpi or better, with no byline or other identifying information on the files. A short bio of 50 to 75 words goes in with a name and contact details, and artists are also invited to propose a logo for the journal. There is no entry fee, and the reading period runs from October to the close on Friday, January 8, 2027.",
+        "The board is a team of college English students working with their faculty mentor, and the journal holds a Superior Distinction from the National Council of Teachers of English and belongs to the Community of Literary Magazines and Presses. Nothing is paid for published work and all rights revert to the contributor. The print edition is available at local libraries, and the PDF edition is always free to read online."
+      ],
+      "url": "https://www.cabrillo.edu/journal-x/",
+      "location": "Watsonville, CA, USA",
+      "prize": "Publication",
+      "eligibility": [],
+      "ai": null,
+      "submitVia": "Submittable",
+      "submitUrl": "https://cabrillocollege.submittable.com/submit",
+      "requirements": "Up to 10 images",
+      "slug": "journal-x-2027-xinachtli-journal",
+      "orgInTitle": false,
+      "summary": "A free call for photography and art in a Cabrillo College social justice journal, entered without a byline, published in print and online.",
+      "dateAdded": "2026-12-07T00:16:55Z",
+      "verifyNote": "ADD 2026-12-07 00:00 run, measured 00:14-00:17 WET on the organizer's own surfaces. DISCOVERY: the EntryThingy photography board (app.entrythingy.com/calls_list/?medium=photography&hide_expired=1, page 2 in Chrome) listed \"Journal X Submissions 2027 / Cabrillo College - Journal X (Xinachtli Journal), Jan 9, 2027, Paid\"; both of those last two values are the board's and NEITHER survived the organizer's own page. ORGANIZER SURFACES, Firefox-UA curl on HTTP/1.1: www.cabrillo.edu/journal-x/ (200, 371,079 raw / 11,744 text) and the submission manager at cabrillocollege.submittable.com/submit (200, 20,815 / 3,304). DEADLINE: cabrillo.edu prints \"SUBMISSION DEADLINE FOR OUR SUMMER/FALL 2026 EDITION: Friday, January 8, 2027\" - the board's Jan 9 is one day late, and the stored value is the organizer's Jan 8, 2027, which IS a Friday. The organizer's own \"SUMMER/FALL 2026 EDITION\" label on a 2027 deadline is its stale heading; the Submittable form, the live surface, is named \"Journal X Submissions 2027\" and calls this \"Journal X's 7th edition\", with the 6th (2026) edition linked as a finished PDF - so seventh edition stands and no issue number is invented. FEE MEASURED FREE ON BOTH SURFACES, not inferred from the absence of a figure: cabrillo.edu reads \\bfee\\b 0, \\bprice\\b 0 and $<digit> 0; the Submittable page carries no payment field at all (\"amount\", \"price\", \"fee\", hasFee, feeAmount all 0 in the raw bytes) - the board's \"Paid\" is its own template word. AI: null MEASURED over both surfaces - A.I.|artificial intelligen|generative|machine learning|midjourney|dall|stable diffusion each 0; there is no AI clause to carry. SUBMISSION TERMS taken from the Submittable guidelines, which are the longer of the two: up to 10 pieces of art or photography at 300+ dpi, up to two literary submissions in one document, no byline or identifying information on the files, a 50-75 word bio, and \"we do not offer compensation for submissions, and all rights revert to writers\". The two surfaces disagree once more and the public text avoids it: cabrillo.edu says the journal can no longer pay postage \"for contributors outside the US\", the Submittable form says \"outside the county\" - neither is printed here, and the prose says only that the print edition reaches libraries around Watsonville and Santa Cruz County while the PDF is free online. ORG COLLISION CHECKED, the GAZE lesson: the stored Cabrillo row is org \"Cabrillo Gallery\" (latinxperiencia-2026-la-resiliencia-cabrillo-gallery, the college's exhibition space) - this row is org \"Xinachtli Journal\", a different organizer at the same college, so no /org/ page merges two bodies. DUP, every hit printed: \"journal x\" 0, \"xinachtli\" 0, \"cabrillo\" 1 (the gallery row, deadline 2026-08-04, closed), submittable.com/submit on cabrillocollege 0. SKIP GATE: the standing skip list reads cabrillo 0, xinachtli 0, journal x 0 - no reject touches this organizer. JURY LEFT OUT: the page says the editorial board \"is composed of a diverse team of English 1B college students and their English faculty mentor\" and names three faculty, but no surface says any of them selects the work, so no person is named on the call and none is added to jury.json. INSTAGRAM LEFT OUT: the only handle on the page is @cabrillocollege, the institution's own account, not the journal's. The journal's standing is on its own page: founded 2021, a Superior Distinction from the National Council of Teachers of English in 2024 and membership of the Community of Literary Magazines and Presses since 2024. GATES RUN ON THIS ROW ALONE, generate-pages.js 121-393 extracted so no data.json write could fire: validator clean, house-style gate 0 edits, fact gate 0 errors."
+    },
+    {
+      "title": "40th Annual McNeese National Works on Paper Exhibition",
+      "org": "McNeese State University",
+      "deadline": "2027-02-17",
+      "resultsDate": "March 5, 2027",
+      "fee": "$35 for up to 3 entries",
+      "category": "exhibition",
+      "description": "The 40th edition of this national juried show at McNeese State University takes work in any medium that uses paper as a component part, photographic prints included. Elizabeth Kathleen Mitchell of the McNay Art Museum selects, and $3,000 is set aside to purchase work for the university's permanent collection. Artists must live in the United States.",
+      "prose": [
+        "The McNeese National Works on Paper Exhibition reaches its 40th edition in 2027, hung in the Grand Gallery of the Shearman Fine Arts Annex at McNeese State University in Lake Charles, Louisiana. The medium rule is the whole brief: work in any medium using paper as a component part is eligible, and the university's account of the 32nd edition describes the 66 works chosen that year as paintings, drawings, photographs, prints and mixed media. Artwork including its frame should not exceed 40 inches in any dimension, and everything submitted must be original and completed in the last two years.",
+        "The juror is Elizabeth Kathleen Mitchell, Curator of Prints and Drawings and Curator of Modern Art at the McNay Art Museum in San Antonio, who also became the museum's Head of Curatorial Affairs in February 2026. She specializes in modern prints and photographs from Mexico and the United States, and she spent 12 years as the McMurtry Curator of prints, drawings and photographs at Stanford University's Cantor Arts Center, where she published catalogs on Jacob Lawrence and on the early California photographer Carleton Watkins.",
+        "Entry is $35 for up to three works, open to artists living in the United States, and closes February 17, 2027. Acceptances go out March 5, shipped work is due March 19 and must include a prepaid return shipping label, and the exhibition runs April 8 to May 21, 2027. Awards are announced at the opening reception on Thursday, April 8, 6 to 8pm, with the juror's gallery talk at 7pm: $3,000 buys work for the university's Works on Paper permanent collection, and a 40% commission applies to other sales. Every entrant receives a copy of the exhibition catalog."
+      ],
+      "url": "https://www.mcneese.edu/about-us/leadership-team/academic-affairs/division-of-academic-affairs/liberal/visual-arts/",
+      "location": "Lake Charles, LA, USA",
+      "prize": "Exhibition + $3,000 purchase",
+      "eligibility": [
+        "united-states"
+      ],
+      "jury": [
+        "Elizabeth Kathleen Mitchell, Curator of Prints and Drawings, McNay Art Museum"
+      ],
+      "juryPeople": [
+        "p03790"
+      ],
+      "ai": null,
+      "submitVia": "CaFE",
+      "submitUrl": "https://artist.callforentry.org/festivals_unique_info.php?ID=18579",
+      "requirements": "Up to 3 works",
+      "slug": "40th-annual-mcneese-national-works-on-paper-exhibition-mcneese-state-university",
+      "orgInTitle": false,
+      "summary": "Work in any medium on paper, photographs included, juried for a Louisiana university gallery with $3,000 in purchase awards.",
+      "dateAdded": "2026-12-07T00:31:00Z",
+      "verifyNote": "ADD 2026-12-07 00:00 run, measured 00:23-00:40 WET. Discovery: CaFE/Creative West GraphQL searchOpportunities, q=photography, status OPEN. Deadline: the board row's machine instant 2027-02-18T05:59:59Z is Feb 17 23:59 CST and the organizer-authored prospectus prose agrees (February 17, 2027), so one value, the prose one, is stored. Organizer domain: mcneesevis.art is a PRIVATE WordPress.com site behind a sign-in wall; www.mcneese.edu/visual-arts/ 403s to curl but Chrome resolves it to the canonical department path, which returns 200 / 168,633 bytes to curl with title 'Department of Visual Arts - McNeese State University' - that canonical URL is the stored url. mcneese.edu's sitemap (53 KB) holds only past-edition news posts and /40th-annual-... 404s, so no call page exists on the org domain and the CaFE prospectus stays in submitUrl alone. Photography eligible, measured three ways: the prospectus MEDIA SPECIFICATIONS line is 'Work in any medium using paper as a component part is eligible' with no exclusion (the Philadelphia Sketch Club works-on-paper trap is an explicit exclusion sentence, absent here); the organizer's own news post on the 32nd edition reads 'selected 66 works representing diverse variety of paintings, drawings, photographs, prints and mixed media pieces'; and this edition's juror bio names 'modern prints and photographs from Mexico and the United States' plus a published catalogue on the photographer Carleton Watkins. Fee $35 for up to three entries (prospectus ENTRY FEE and the board's Entry Fee row agree). Nothing is owed if selected, but accepted work must carry a prepaid return shipping label and a 40 percent commission applies to sales other than the purchase awards - both are in the prose; neither is an amount that could open an additionalFees item. Awards $3,000 for purchases into the McNeese Works on Paper Permanent Collection, announced at the April 8 reception. Calendar from the prospectus: Feb 17 deadline, Mar 5 notification, Mar 19 receipt of accepted works, exhibition April 8 - May 21, 2027, reception Thursday April 8 6 to 8pm (April 8, 2027 is a Thursday, checked in python), juror's talk 7pm. Each entrant receives the catalog. Eligibility: 'Open to all artists living in the United States' -> united-states. AI: 'AI', 'artificial', 'A.I.' and 'generat' read 0 on the prospectus, so ai is null. Jury: the prospectus names one juror for THIS edition, Elizabeth Kathleen Mitchell, Curator of Prints and Drawings, McNay Art Museum (she also holds Curator of Modern Art and, since February 2026, Head of Curatorial Affairs). NOT to be conflated with Stephanie Mitchell of Lawndale Arts Center, who juried the 32nd edition in 2019. scripts/jury-match.js found no match; scripts/jury-add.js created p03790 with no link, a name alone is not a link. Dup probes printed in full, never sliced: 'mcneese' across org+title+url+submitUrl 0 rows, url/submitUrl host mcneese.edu 0, submitUrl ID=18579 0, org equal to 'McNeese State University' 0 (so no /org/ page collision), location 'Lake Charles' 1 row which is Gallery by the Lake's bird photography competition, title 'works on paper' 5 rows, all other organizers (Firefly, Arkansas Arts Council, Rosewood, Arts Benicia, Green & Stone). Skip list: 'mcneese' 0, 'lake charles' 0, 'mcnay' 0; the 6 'works on paper' hits are Green & Stone, Philadelphia Sketch Club, a mezzotint workshop and two award pages, none this organizer. Contact addresses printed on the prospectus are deliberately left out of every field, [address]. Gates run on this row alone: the generate-pages.js validator block (lines 125-376 extracted, no data.json write), scripts/house-style/mechanical.js and scripts/fact-gate.js."
     }
   ]
 }
