@@ -134,7 +134,7 @@ const eligibilityLabel = {
   'arkansas': 'Arkansas only', 'maryland': 'Maryland only', 'baltimore-region': 'Baltimore region only', 'washington-dc': 'Washington, DC only', 'dc-maryland-virginia': 'DC, Maryland & Virginia only', 'frederick-county-md': 'Frederick County, MD only', 'palm-beach-county': 'Palm Beach County, FL only', 'ventura-county': 'Ventura County, CA only', 'prince-georges-county-md': "Prince George's County, MD only", 'mercer-county-nj': 'Mercer County, NJ only', 'st-joseph-region': 'St. Joseph region only', 'st-louis-region': 'St. Louis region only', 'southern-illinois': 'Southern Illinois only', 'southwest-us': 'Southwest US only',
   'virginia': 'Virginia only', 'roanoke-area': 'Roanoke area only', 'richmond-area': 'Richmond area only', 'arizona': 'Arizona only', 'utah': 'Utah only', 'georgia': 'Georgia only', 'native-american': 'Native American artists',
   'sonoma-county': 'Sonoma County only', 'boulder-area': 'Boulder area only', 'northern-california': 'Northern California only', 'southern-california': 'Southern California only', 'tampa-bay': 'Tampa Bay only',
-  'new-mexico': 'New Mexico only', 'massachusetts-rhode-island': 'MA & RI only', 'cape-cod-and-islands': 'Cape Cod & Islands only', 'new-england': 'New England only',
+  'new-mexico': 'New Mexico only', 'massachusetts': 'Massachusetts only', 'massachusetts-rhode-island': 'MA & RI only', 'cape-cod-and-islands': 'Cape Cod & Islands only', 'new-england': 'New England only',
   'connecticut': 'Connecticut only',
   'berkshires': 'Berkshires area only',
   'northeast-us': 'Northeast US only',
