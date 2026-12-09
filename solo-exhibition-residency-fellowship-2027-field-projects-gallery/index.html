@@ -136,7 +136,7 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(decide);
 })();</script>
 
-      <div class="call-detail-info" id="detailInfo"><div class="info-row"><span class="info-label"><a href="/deadlines/">Deadline</a></span><span class="dots"></span><span class="info-value"><a href="/deadlines/march-2027/" title="March 14, 2027">March 14, 2027</a></span></div><div class="info-row"><span class="info-label"><a href="/prize/">Prizes</a></span><span class="dots"></span><span class="info-value"><span class="info-part"><a href="/prize/exhibition/" title="Solo exhibition">Solo exhibition</a>,</span> <span class="info-part"><a href="/prize/residency/" title="Residency">Residency</a>,</span> <span class="info-part"><a href="/prize/cash/" title="$1,500 stipend">$1,500 stipend</a></span></span></div><div class="info-row"><span class="info-label"><a href="/fees/">Entry fee</a></span><span class="dots"></span><span class="info-value"><a href="/fees/entry-fee/" title="$25 ($45 after Dec 31)">$25 ($45 after Dec 31)</a></span></div><div class="info-row"><span class="info-label"><a href="/locations/">Location</a></span><span class="dots"></span><span class="info-value"><a href="/united-states/new-york/" title="New York, NY">New York, NY</a></span></div><div class="info-row"><span class="info-label"><a href="/submit-via/">Submit via</a></span><span class="dots"></span><span class="info-value"><a href="https://fieldprojectsgallery.submittable.com/submit" target="_blank" rel="nofollow noopener" title="Submittable">Website</a></span></div></div>
+      <div class="call-detail-info" id="detailInfo"><div class="info-row"><span class="info-label"><a href="/deadlines/">Deadline</a></span><span class="dots"></span><span class="info-value"><a href="/deadlines/march-2027/" title="March 14, 2027">March 14, 2027</a></span></div><div class="info-row"><span class="info-label"><a href="/prize/">Prizes</a></span><span class="dots"></span><span class="info-value"><span class="info-part"><a href="/prize/exhibition/" title="Solo exhibition">Solo exhibition</a>,</span> <span class="info-part"><a href="/prize/residency/" title="Residency">Residency</a>,</span> <span class="info-part"><a href="/prize/cash/" title="$1,500 stipend">$1,500 stipend</a></span></span></div><div class="info-row"><span class="info-label"><a href="/fees/">Entry fee</a></span><span class="dots"></span><span class="info-value"><a href="/fees/entry-fee/" title="$25 ($45 after December 31)">$25 ($45 after December 31)</a></span></div><div class="info-row"><span class="info-label"><a href="/locations/">Location</a></span><span class="dots"></span><span class="info-value"><a href="/united-states/new-york/" title="New York, NY">New York, NY</a></span></div><div class="info-row"><span class="info-label"><a href="/submit-via/">Submit via</a></span><span class="dots"></span><span class="info-value"><a href="https://fieldprojectsgallery.submittable.com/submit" target="_blank" rel="nofollow noopener" title="Submittable">Website</a></span></div><div class="info-row"><span class="info-label"><a href="/results/">Results</a></span><span class="dots"></span><span class="info-value"><a href="/results/april-2027/" title="Early April 2027">Early April 2027</a></span></div></div>
 
       <div class="call-detail-jury">
         <p class="call-detail-description"><a href="/jury/">Jury</a>: <a href="/jury/candace-jensen/">Candace Jensen</a>, Creative Director &amp; Cofounder, In Situ Polyculture · <a href="/jury/jacob-rhodes/">Jacob Rhodes</a>, Founder &amp; Director, Field Projects · <a href="/jury/melissa-joseph/">Melissa Joseph</a>, Artist &amp; Board Member, In Situ Polyculture</p>
@@ -149,7 +149,7 @@
         <a href="https://www.fieldprojectsgallery.com/solo-exhibition-residency-fellowship" target="_blank" rel="nofollow noopener" class="call-detail-btn call-detail-apply" id="applyBtn">Go to submission</a>
         <a href="#" class="call-detail-btn call-detail-calendar" id="calBtn" onclick="downloadICS(event)">Add to calendar</a>
       </div>
-
+      <div class="call-detail-jury"><span class="breadcrumbs">Verified by Monographica on December 9, 2026</span></div>
     </section>
 
     <section class="related-calls">
@@ -165,7 +165,7 @@
 
   <script>
     const CURRENT_SLUG = 'solo-exhibition-residency-fellowship-2027-field-projects-gallery';
-    const CURRENT_CALL = {"title":"Solo Exhibition + Residency Fellowship 2027","category":"residency","org":"Field Projects Gallery","location":"New York, NY, USA","fee":"$25 ($45 after Dec 31)","deadline":"2027-03-14","eligibility":[]};
+    const CURRENT_CALL = {"title":"Solo Exhibition + Residency Fellowship 2027","category":"residency","org":"Field Projects Gallery","location":"New York, NY, USA","fee":"$25 ($45 after December 31)","deadline":"2027-03-14","eligibility":[]};
     function downloadICS(e) {
       e.preventDefault();
       function icsE(s){return s.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');}
@@ -175,8 +175,8 @@
       var u = 'https://www.fieldprojectsgallery.com/solo-exhibition-residency-fellowship';
       var o = 'Field Projects Gallery';
       var dl = new Date('2027-03-14T00:00:00').toLocaleDateString('en-US', {month: 'long', day: 'numeric', year: 'numeric'});
-      var desc = 'Open call by ' + icsE(o) + '\\n\\nDeadline: ' + icsE(dl) + '\\nPrize: ' + icsE('Solo exhibition + Residency + $1,500 stipend') + '\\nEntry fee: ' + icsE('$25 ($45 after Dec 31)');
-      var ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Monographica//Open Calls//EN\r\nBEGIN:VEVENT\r\nDTSTART;VALUE=DATE:' + d + '\r\nDTEND;VALUE=DATE:' + de + '\r\nSUMMARY:' + icsE(t) + ' - Deadline\r\nDESCRIPTION:' + desc + '\r\nURL:' + u + '\r\nBEGIN:VALARM\r\nTRIGGER:-P1D\r\nACTION:DISPLAY\r\nDESCRIPTION:Deadline tomorrow: ' + icsE(t) + '\r\nEND:VALARM\r\nEND:VEVENT\r\n' + 'END:VCALENDAR';
+      var desc = 'Open call by ' + icsE(o) + '\\n\\nDeadline: ' + icsE(dl) + '\\nPrize: ' + icsE('Solo exhibition + Residency + $1,500 stipend') + '\\nEntry fee: ' + icsE('$25 ($45 after December 31)');
+      var ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Monographica//Open Calls//EN\r\nBEGIN:VEVENT\r\nDTSTART;VALUE=DATE:' + d + '\r\nDTEND;VALUE=DATE:' + de + '\r\nSUMMARY:' + icsE(t) + ' - Deadline\r\nDESCRIPTION:' + desc + '\r\nURL:' + u + '\r\nBEGIN:VALARM\r\nTRIGGER:-P1D\r\nACTION:DISPLAY\r\nDESCRIPTION:Deadline tomorrow: ' + icsE(t) + '\r\nEND:VALARM\r\nEND:VEVENT\r\n' + 'BEGIN:VEVENT\r\nDTSTART;VALUE=DATE:20270410\r\nDTEND;VALUE=DATE:20270411\r\nSUMMARY:' + icsE(t) + ' - Results\r\nDESCRIPTION:' + icsE('Results: Early April 2027') + '\r\nURL:' + u + '\r\nEND:VEVENT\r\n' + 'END:VCALENDAR';
       var blob = new Blob([ics], {type: 'text/calendar'});
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
