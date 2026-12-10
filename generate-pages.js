@@ -3390,7 +3390,7 @@ function midTruncateHtml(str, minLen) {
   const splitAt = Math.ceil(words.length * 0.6);
   const front = words.slice(0, splitAt).join(' ');
   const back = words.slice(splitAt).join(' ');
-  return `<span class="tag-front">${escapeHtml(front)}</span><span class="tag-back">${escapeHtml(back)}</span>`;
+  return `<span class="tag-front">${escapeHtml(front)}</span><span class="tag-back">&nbsp;${escapeHtml(back)}</span>`;
 }
 
 // /browse/ is the short index: a section with few rows is printed whole, a long
@@ -3420,7 +3420,7 @@ ${see ? `      <p class="browse-see">\n${see}      </p>\n` : ''}      </div>
 // on /organizations/ (the id is written there by buildIndexItems, letters).
 function browseLetters(items, base = '/organizations/') {
   const letters = [...new Set(items.filter(i => i.open > 0).map(i => indexLetter(i.label)))]
-    .sort((a, b) => (a === '0-9') - (b === '0-9') || a.localeCompare(b));
+    .sort((a, b) => (b === '0-9') - (a === '0-9') || a.localeCompare(b));   // "0–9" first, as the headings on the page
   return `        <p class="browse-letters">${letters.map(l =>
     `<a href="${base}#${l.toLowerCase()}">${letterText(l)}</a>`).join('')}</p>\n`;
 }
@@ -4602,12 +4602,16 @@ if (staleFiles.length) {
   }
   const browse = fs.readFileSync('browse/index.html', 'utf8');
   for (const p of browse.match(/<p class="browse-letters">[\s\S]*?<\/p>/g) || []) {
+    const order = [...p.matchAll(/#([^"]+)">/g)].map(m => m[1] === '0-9' ? '0-9' : m[1].toUpperCase());
+    order.forEach((l, i) => { if (i && rank(l) <= rank(order[i - 1])) errs.push(`/browse/ letter ${letterText(l)} after ${letterText(order[i - 1])} — "0–9" first, then A–Z, as the headings on the page`); });
     for (const [, page, id] of p.matchAll(/<a href="(\/[^"#]*)#([^"]+)">/g)) {
       links++;
       const f = page.slice(1) + 'index.html';
       if (!fs.existsSync(f) || !fs.readFileSync(f, 'utf8').includes(` id="${id}"`)) errs.push(`/browse/ letter ${page}#${id} lands on no id`);
     }
   }
+  for (const m of browse.matchAll(/<span class="tag-front">[^<]*<\/span><span class="tag-back">(?!&nbsp;)([^<]*)/g))
+    errs.push(`/browse/ "${m[1]}" is printed against the word before it — the back half of a long name starts with a no-break space`);
   if (errs.length) {
     console.error(`\nFATAL: LETTERS — ${errs.length} problem(s):`);
     errs.slice(0, 20).forEach(e => console.error('  - ' + e));
