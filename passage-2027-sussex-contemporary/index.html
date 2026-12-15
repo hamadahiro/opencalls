@@ -39,7 +39,7 @@
     "name": "Sussex Contemporary"
   },
   "datePublished": "2026-10-15",
-  "dateModified": "2026-12-13"
+  "dateModified": "2026-12-15"
 }
   </script>
   <script type="application/ld+json">
@@ -149,7 +149,7 @@
         <a href="https://www.thesussexcontemporary.co.uk/passageexhibition" target="_blank" rel="nofollow noopener" class="call-detail-btn call-detail-apply" id="applyBtn">Go to submission</a>
         <a href="#" class="call-detail-btn call-detail-calendar" id="calBtn" onclick="downloadICS(event)">Add to calendar</a>
       </div>
-      <div class="call-detail-jury"><span class="breadcrumbs">Verified by Monographica on December 13, 2026</span></div>
+      <div class="call-detail-jury"><span class="breadcrumbs">Verified by Monographica on December 15, 2026</span></div>
     </section>
 
     <section class="related-calls">
@@ -175,7 +175,7 @@
       var u = 'https://www.thesussexcontemporary.co.uk/passageexhibition';
       var o = 'Sussex Contemporary';
       var dl = new Date('2027-01-31T00:00:00').toLocaleDateString('en-US', {month: 'long', day: 'numeric', year: 'numeric'});
-      var desc = 'Open call by ' + icsE(o) + '\\n\\nDeadline: ' + icsE(dl) + '\\nPrize: ' + icsE('Exhibition + catalog') + '\\nEntry fee: ' + icsE('£20 per small work, £40 per medium work, £80 per large work (sizes up to A4, A2, A0)');
+      var desc = 'Open call by ' + icsE(o) + '\\n\\nDeadline: ' + icsE(dl) + '\\nPrize: ' + icsE('Exhibition + Catalog') + '\\nEntry fee: ' + icsE('£20 per small work, £40 per medium work, £80 per large work (sizes up to A4, A2, A0)');
       var ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Monographica//Open Calls//EN\r\nBEGIN:VEVENT\r\nDTSTART;VALUE=DATE:' + d + '\r\nDTEND;VALUE=DATE:' + de + '\r\nSUMMARY:' + icsE(t) + ' - Deadline\r\nDESCRIPTION:' + desc + '\r\nURL:' + u + '\r\nBEGIN:VALARM\r\nTRIGGER:-P1D\r\nACTION:DISPLAY\r\nDESCRIPTION:Deadline tomorrow: ' + icsE(t) + '\r\nEND:VALARM\r\nEND:VEVENT\r\n' + 'END:VCALENDAR';
       var blob = new Blob([ics], {type: 'text/calendar'});
       var a = document.createElement('a');
