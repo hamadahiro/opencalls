@@ -7395,6 +7395,11 @@
       "name": "Tobias Friedrich",
       "names": [
         "Tobias Friedrich"
+      ],
+      "summary": "Juror for Underwater Photographer of the Year and DivePhotoGuide / Underwater Australasia, listed as a judge.",
+      "summaryCalls": [
+        "underwater-awards-australasia-2026",
+        "underwater-photographer-of-the-year-2027"
       ]
     },
     {
@@ -14133,10 +14138,11 @@
       "names": [
         "Michael Itkoff"
       ],
-      "summary": "Juror for Atlanta Photography Group and the International Photography Awards, listed as co-founder of Daylight Books.",
+      "summary": "Juror for Atlanta Photography Group and the International Photography Awards, listed as publisher and co-founder of Daylight Books.",
       "summaryCalls": [
         "deep-focus-2027-long-term-projects",
-        "international-photography-awards-2026"
+        "international-photography-awards-2026",
+        "portfolio-reviews-with-michael-itkoff-atlanta-photography-group"
       ]
     },
     {
@@ -18696,7 +18702,13 @@
       "slug": "alexander-mustard",
       "name": "Alexander Mustard",
       "names": [
-        "Alexander Mustard"
+        "Alexander Mustard",
+        "Alex Mustard"
+      ],
+      "summary": "Juror for Underwater Photographer of the Year and Golden Turtle, listed as its chair and as an underwater photographer.",
+      "summaryCalls": [
+        "golden-turtle-international-wildlife-festival-2026",
+        "underwater-photographer-of-the-year-2027"
       ]
     },
     {
@@ -26228,6 +26240,22 @@
       "name": "Shelley Vandegrift",
       "names": [
         "Shelley Vandegrift"
+      ]
+    },
+    {
+      "id": "p03841",
+      "slug": "peter-rowlands",
+      "name": "Peter Rowlands",
+      "names": [
+        "Peter Rowlands"
+      ]
+    },
+    {
+      "id": "p03842",
+      "slug": "kat-zhou",
+      "name": "Kat Zhou",
+      "names": [
+        "Kat Zhou"
       ]
     }
   ]
