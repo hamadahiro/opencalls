@@ -103753,6 +103753,68 @@
         "The show hangs in the Gresham Council Chambers Visual Arts Gallery and in GALA's online galleries from March 8 to May 14, 2027, with an artists' reception on March 11 and an art talk on April 15. Entry is $30 for up to three original works, one entry per artist, and GALA keeps 20% commission on sales.",
         "Preference goes to artists in the greater Gresham area, and accepted work has to be delivered to the gallery in person on March 6 and collected on May 15. The gallery is a multi-use public space, so work must be family-friendly and free of nudity, sexual content and divisive themes."
       ]
+    },
+    {
+      "title": "25th Annual Exploring the Light Photo Show",
+      "org": "Lone Tree Arts Center",
+      "deadline": "2027-02-04",
+      "fee": "$37 for up to 3 images",
+      "category": "exhibition",
+      "description": "The Lone Tree Arts Commission and the Lone Tree Photo Club fill the arts center's gallery each spring with Colorado landscapes, wild animals, architecture, macro and abstract work. Up to three images per photographer are juried blind, with cash awards in each category and for Best of Show, Commissioners' Choice and People's Choice. Accepted prints must be hand-delivered and collected in person.",
+      "url": "https://opportunities.wearecreativewest.org/opportunity/18666/CAFE",
+      "instagram": "@ltartscenter",
+      "location": "Lone Tree, CO, USA",
+      "prize": "Exhibition + $3,450 awards",
+      "eligibility": [],
+      "submitVia": "CaFE",
+      "submitUrl": "https://opportunities.wearecreativewest.org/opportunity/18666/CAFE",
+      "requirements": "Up to 3 images",
+      "resultsDate": "February 8, 2027",
+      "ai": null,
+      "slug": "25th-annual-exploring-the-light-photo-show-lone-tree-arts-center",
+      "orgInTitle": false,
+      "summary": "Juried photography show at the Lone Tree Arts Center in Colorado, about $3,450 in cash awards, closing February 4, 2027.",
+      "dateAdded": "2026-12-16T00:12:45Z",
+      "jury": [
+        "J.R. Schnelzer, Juror"
+      ],
+      "juryPeople": [
+        "p03846"
+      ],
+      "verifyNote": "ADD 2026-12-16 00:12 (00:00 add run), discovered on the CaFE GraphQL board and measured on the organizer's own domain plus its own CaFE prospectus. lonetreeartscenter.org/photoshow (200, 93,497 B, read 00:10) is the Lone Tree Photo Show page and confirms the organizer, the venue at 10075 Commons Street and the series, but it still carries the 24th Annual (March 26 - June 21, 2026, deadline February 11, 2026) - it has not been updated for the 25th. The 25th edition's facts come from the organizer-authored prospectus at artist.callforentry.org/festivals_unique_info.php?ID=18666 (200, 93,378 B), which prints 'The 25th Annual Exploring the Light juried photo competition runs March 25th - June 20th, 2027 at the Lone Tree Arts Center', 'Deadline for Entry Thursday, February 4th, 2027 by 11:59pm' (February 4, 2027 is a Thursday), the Important Dates 'December 16 - Call for Entry opens / February 4 - Deadline / February 5 - February 7 - Jurying / February 8 - Notification / March 23 - Drop-off / June 21 - Pick-up', the 2027 categories Colorado Landscapes, Wild Animals, Architecture, Macro and Abstract, 'Total cash awards are estimated at $3,450', 'Up to 3 entries may be submitted by an individual. A non-refundable $37 entry fee is required' with the fee table '2nd/3rd Category Entry Fee: $0' beside 'Lone Tree Arts Center: $37', and the 2027 juror J.R. (Joseph) Schnelzer. The CaFE instant applicationDeadline 2027-02-05T06:59:59Z decodes to 23:59:59 Mountain on February 4, which is the organizer's own zone and the prospectus's own date. eligibility [] because the Eligibility section names no age or residency bar at all - 'Photographers of all ages who can deliver and pick-up their work in person at the Lone Tree Arts Center' - and there is no tag for a hand-delivery requirement; the requirement is in the description instead. ai omitted: no AI word on either surface. Commission is 20% on sales and is not a fee. DUP PROBE over title, org, slug, url and submitUrl, every hit printed: 'Lone Tree|Exploring the Light' 0 hits. SKIP LIST read myself at 00:08: 'lone tree' 6 lines, every one about the 2026 Lone Tree Art Expo (CaFE 17948), rejected because its categories are Painting, Drawing, Watercolor and Mixed Media with no photography - a limb about a DIFFERENT call of the same org, which this photography show meets. Owed queue 'lone tree' 0. EDITOR 2026-12-16 00:30 WET over the 00:00 add's diff, both surfaces re-fetched: lonetreeartscenter.org/photoshow (200, 93,497 B) and the prospectus artist.callforentry.org/festivals_unique_info.php?ID=18666 (200, 93,378 B). THE URL WAS MOVED OFF THE ORG PAGE: /photoshow carries the 24th Annual end to end - \"The 24th Annual Exploring the Light Photo Show will be from March 26 - June 21, 2026\", \"February 11th - Deadline\", the 2026 categories Landscape, Animals, Portraits, Sports and Still Life, \"$3,350\" in awards and the 2026 juror Cliff Lawson - and the detail page's one button (generate-pages.js:1335) targets url, so it sent an applicant to a page about a show that closed in February 2026 with no route to this edition. url now points at the organizer-authored prospectus on the CaFE listing (200, 93,379 B through opportunities.wearecreativewest.org), the pattern 44 other CaFE rows already use. RE-CHECK /photoshow NEXT PASS: if the org has published the 25th, url goes back to lonetreeartscenter.org/photoshow. Two description facts corrected on the prospectus' own words: the show is \"presented by the Lone Tree Arts Commission and the Lone Tree Photo Club\" (both editions say so), not by the Arts Center, which is the venue and the org here; and the awards are not \"spread across the five categories\" - \"Awards include first, second, and third place in each category, along with Best of Show, Commissioners' Choice, and People's Choice\". Deadline, fee, image count, results date, blind jurying, the five 2027 categories, the $3,450 estimate and the juror all re-read and unchanged. Instagram @ltartscenter is the href in the page footer."
+    },
+    {
+      "title": "POV (Point of View) — 10th Juried Exhibition",
+      "org": "Sohn Fine Art",
+      "deadline": "2027-01-28",
+      "fee": "$35 for up to 20 artworks ($25 before January 1)",
+      "category": "exhibition",
+      "description": "Sohn Fine Art in the Berkshires picks about six artists and 24 works for a spring group show, open to artists worldwide in any medium and judged anonymously. Entry covers up to 20 artworks. First place takes a $250 printing or framing credit at the gallery's partner studio, and the gallery takes 50% commission on sales.",
+      "url": "https://www.sohnfineart.com/callforart",
+      "instagram": "@sohnfineart",
+      "location": "Lenox, MA, USA",
+      "prize": "Exhibition + $250 credit + Portfolio review",
+      "eligibility": [],
+      "submitVia": "CaFE",
+      "submitUrl": "https://opportunities.wearecreativewest.org/opportunity/18661/CAFE",
+      "requirements": "Up to 20 works",
+      "resultsDate": "February 8, 2027",
+      "ai": null,
+      "slug": "pov-point-of-view-10th-juried-exhibition-sohn-fine-art",
+      "orgInTitle": false,
+      "summary": "Juried group show at Sohn Fine Art in Lenox, any medium including photography, closing January 28, 2027.",
+      "dateAdded": "2026-12-16T00:13:28Z",
+      "jury": [
+        "Cassandra Johnson, Director, Sohn Fine Art",
+        "Grigori Fateyev, Principal and Owner, Art Forms Architecture",
+        "Montague Hermann, Founder, Montague Contemporary"
+      ],
+      "juryPeople": [
+        "p03847",
+        "p03848",
+        "p03849"
+      ],
+      "verifyNote": "ADD 2026-12-16 00:13 (00:00 add run), discovered on the CaFE GraphQL board and measured on the organizer's own domain. sohnfineart.com/callforart (200, 102,854 B, read 00:12; found through the Squarespace search API /api/search/GeneralSearch?q=call+for+art, which returned the one item '/callforart' where the site navigation carries no link to it) prints 'Sohn Fine Art is currently accepting submissions for their 10th juried exhibition, POV (point of View)', 'Submission deadline: January 28, 2027 ($35 for up to 20 artworks) Submit prior to January 1 for $25 (code: earlybird)', 'Accepted artists notified by: February 8', 'Exhibition at Sohn Fine Art: April 2 - May 3', 'Approximately 24 artworks will be accepted into the exhibition. All work will be judged anonymously', 'a group exhibition of approximately six artists', the three jurors with their roles, and the prize ladder: 1st Place '$250 fine art printing or framing credit ... through the Sohn Fine Art's partner business, Sohn Studio. Plus, one-on-one in-person or virtual portfolio reviews with Sohn Fine Art's Director, Cassandra Johnson as well as Montague Contemporary's Founder, Montague Hermann', 2nd and 3rd Place, Honorable Mention, and a People's Choice Award of a $250 credit. 'Artists world-wide are invited to submit 2-D and 3-D artworks in any size and any genre that is made with any medium, this includes photography', so eligibility [] - no age or residency bar is stated. The organizer-authored prospectus at artist.callforentry.org/festivals_unique_info.php?ID=18661 (200, 94,019 B) carries the same deadline, the same $35, and 'Location Eligibility Type: International' with 'Total Min: 2, Max: 20'; its CaFE instant applicationDeadline 2027-01-29T04:59:59Z decodes to 23:59:59 Eastern on January 28, the organizer's own date. THE TWO SURFACES DISAGREE ON ONE FIGURE ONLY - the reception reads 4:00-6:00 on the prospectus and 3:00-6:00 on the gallery's own page - so the reception time is in no public field; the gallery's own page binds. ai omitted: 'artificial', 'generative', 'AI' and 'machine learning' all 0 on both surfaces. The 50% commission and the artist's own shipping both ways are not fees, so additionalFees is left out. NEXT PASS: the $25 early bird expires after December 31, 2026 - the fee bracket is a field error from January 1. DUP PROBE over title, org, slug, url and submitUrl, every hit printed: 'Sohn Fine Art|Point of View' 0 hits; 'POV' and 'Berkshires' checked by hand against the stored rows. SKIP LIST read myself at 00:08: 'sohn' 0; the one owed-queue 'sohn' hit is the substring inside the juror name Carolyn Mendelsohn on another org's call, not this gallery. EDITOR 2026-12-16 00:30 WET over the 00:00 add's diff, both surfaces re-fetched: sohnfineart.com/callforart (200, 102,854 B) and artist.callforentry.org/festivals_unique_info.php?ID=18661 (200, 94,019 B). Deadline January 28, 2027, $35 for up to 20 artworks, $25 before January 1, notification February 8, exhibition April 2 - May 3, about six artists and 24 works, anonymous judging, worldwide, 50% commission: all re-read and unchanged. THREE EDITS. The juror line for Grigori Fateyev gave his curator role to the wrong organisation: the call page reads \"Curator as well as principal and owner of Art Forms Architecture\" and his own bio puts the curating at Turn Park Art Space in West Stockbridge - Art Forms Architecture is the practice he owns - and the string becomes his /jury/ subtitle verbatim, so it now reads \"Principal and Owner, Art Forms Architecture\", which both surfaces state. The description said \"a $250 printing credit\" and \"portfolio reviews with two gallery directors\": the prize is a \"$250 fine art printing or framing credit\" at Sohn Studio, the gallery's partner business, and the reviewers are Sohn's Director Cassandra Johnson and Montague Contemporary's FOUNDER Montague Hermann, not two directors; the sentence now carries the credit and the 50% commission, the call's one real catch. The fee bracket now reads \"before January 1\", the organizer's own wording (\"Submit prior to January 1 for $25\"), with the month in full. STILL TRUE AND STILL OWED: the $25 early bird expires after December 31, 2026 - the bracket is a field error from January 1."
     }
   ]
 }
