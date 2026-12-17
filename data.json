@@ -105036,6 +105036,91 @@
       ],
       "verifyNote": "VERIFY 2026-12-17: added from the CaFE new-opportunities board (id 18645), the organizer-authored prospectus, which states Deadline 3/13/27, Drop off 3/27/27, Show dates 04/02/27-04/23/27, First Friday Reception 04/02/27 6-9pm, Pick up 4/24/27, Entry Fee $25 with a 2nd Submission at $25, Images Min 1 Max 2, Location Eligibility National, 2D and 3D artwork, work for sale with 40% to the gallery, ready to hang or display, digital artwork shown only if printed and framed or mounted, and out-of-state artists paying shipping both ways. April 2, 2027 is a Friday and the first Friday of that month, so the reception date and its First Friday label agree. The organizer's own site mementomorigallery.co/events (curl 200) currently lists only Keyhole, so the stored url is the gallery's exhibitions page on its own domain, as on the four sibling rows; the call itself is published on CaFE only so far. Photography: the gallery takes printed and framed photographic work, as the stored sibling keyhole-memento-mori-gallery records from the same gallery's own wording. Jury omitted: no selector is named. Instagram: the four stored rows carry @mementomori.gallerytattoo while this prospectus prints @mementomori.gallery. EDITOR 2026-12-17 16:41: SETTLED ON THE GALLERY’S OWN SITE — mementomorigallery.co/events (curl 200, 159,291 B, Firefox UA + --http1.1) carries exactly one instagram.com href in its own footer and it is instagram.com/mementomori.gallerytattoo, so the stored handle binds and the prospectus’s shorter string is the stale one. The prospectus was re-read in full this pass (curl 200, 85,200 B) and every stored figure holds; it also settles the medium question in the organizer’s own words, “We will also not accept any photographic work that depicts another artist’s artwork without express permission from the artist to show and sell the photograph”, a rule that only exists because photographic work is taken. No AI clause on either surface. READER PASS: the built page named no medium at all, so a photographer had nothing on it to go by; prose[2] and description now carry the gallery’s own photographic rules, in the same shape as the stored sibling keyhole-memento-mori-gallery — “Piece must be ready to hang or display physically (will not display digital artwork unless it is printed and framed/mounted properly)”, “‘Ready to Hang’ means hanging hardware is already attached”, “We will reject anything not ready to hang at drop off. Hanging wire preferred, no adhesive mounts” and the street-art permission rule, all quoted from this prospectus.",
       "resultsDate": null
+    },
+    {
+      "title": "Regional Juried Spring Open 2027",
+      "org": "Wayne Art Center",
+      "deadline": "2027-02-05",
+      "fee": "$50",
+      "category": "exhibition",
+      "description": "Wayne Art Center's spring open fills the Davenport and Vidinghoff Galleries outside Philadelphia from March 24 to April 24, 2027, with photography among the eligible media. Artists aged 18 or over in Pennsylvania, New Jersey, New York, Delaware, Maryland, Virginia or Washington DC may enter up to two works, hand delivered only.",
+      "url": "https://www.wayneart.org/exhibitions/regional-juried-spring-open-2027",
+      "instagram": "@wayne_art_center",
+      "location": "Wayne, PA, USA",
+      "prize": "$5,000 awards + Exhibition",
+      "eligibility": [
+        "mid-atlantic-us",
+        "18-plus"
+      ],
+      "submitVia": "CaFE",
+      "submitUrl": "https://opportunities.wearecreativewest.org/opportunity/18397/CAFE",
+      "requirements": "1–2 works",
+      "resultsDate": "February 20, 2027",
+      "slug": "regional-juried-spring-open-2027-wayne-art-center",
+      "orgInTitle": false,
+      "summary": "Regional open at Wayne Art Center outside Philadelphia, up to two works from Mid-Atlantic artists, juried by painter Edmond Praybe.",
+      "dateAdded": "2026-12-17T20:06:45Z",
+      "verifyNote": "ADDED 2026-12-17 20:00 run. Verified on wayneart.org/exhibitions/regional-juried-spring-open-2027 (HTTP 200): exhibition March 24 - April 24, 2027, Davenport and Vidinghoff Galleries, 'Entry Deadline: February 5', 'Call for Entry closes at midnight February 5, 2027', 'Notifications to Artists February 20, 2027', juror Edmond Praybe, 'Prizes in the amount of $5,000+ will be awarded', media list names photography, mid-Atlantic region (PA, NJ, NY, DE, MD, VA, Washington DC), up to two entries. CaFE 18397 read 2026-12-17 20:05 WET: originalStatus OPEN (it read CLOSED on three earlier passes), openDate 2026-12-17T07:00:00Z, applicationDeadline 2027-02-06T06:59:59Z = February 5 local, lowestFee = highestFee = 50 (the org page states no fee), eligibilityDescription 'Open to artists 18 and older from PA, NJ, NY, DE, MD, VA and Washington, D.C. HAND DELIVERY ONLY', work completed after January 1, 2025 and not previously exhibited at Wayne Art Center, all works must be for sale, no work over 70 lbs. No AI clause on either surface. CraftForms is skip-listed as fine craft; this call is a different exhibition and names photography. EDITOR 2026-12-17 20:34: RE-MEASURED. wayneart.org/exhibitions/regional-juried-spring-open-2027 answers 301 on the stored www host and 200 / 40,638 B on the apex, and every stored figure holds in its own words: \"March 24 - April 24, 2027\", \"Entry Deadline: February 5\", \"February 5, 2027 Call for Entry closes at midnight\", \"February 20, 2027 Notifications to Artists\", \"juror, Edmond Praybe\", \"Prizes in the amount of $5,000+ will be awarded\", photography in the media list, \"mid-Atlantic region (PA, NJ, NY, DE, MD, VA and Washington, DC)\" and \"UP TO TWO entries\". CaFE 18397 re-read 20:31: originalStatus OPEN, originalTimezone MST, applicationDeadline 2027-02-06T06:59:59Z = 23:59:59 February 5 MST, so the stored February 5 is the right day and not the day after; lowestFee = highestFee = 50, eligibilityDescription \"HAND DELIVERY ONLY. No exceptions.\" The $50 is published only on CaFE, and the organizer's own \"Entry Information\" link on wayneart.org/exhibitions/calls-for-entry/ points at exactly the stored submitUrl, so the two surfaces are one. READER PASS: the description called this a \"biennial\" spring open. \"biennial\" appears 0 times on the call page, 0 times on the calls-for-entry page and 0 times in the CaFE record, and the site's own 2021-2026 year archives name no earlier Spring Open, so the word was removed rather than kept on nothing.",
+      "jury": [
+        "Edmond Praybe, Painter"
+      ],
+      "juryPeople": [
+        "p03871"
+      ]
+    },
+    {
+      "title": "Winter White: Bringing Light into the Darkness of Winter",
+      "org": "Drawing Rooms",
+      "deadline": "2027-01-25",
+      "fee": "$35",
+      "category": "exhibition",
+      "description": "Drawing Rooms, a nonprofit gallery in the Mana Contemporary complex in Jersey City, fills its winter show with work on the theme of light. Photography is among the accepted media, and artists over 18 may enter up to three images. The exhibition runs February 18 to March 21, 2027.",
+      "url": "https://www.drawingrooms.org/winter-white-call.html",
+      "instagram": "@drawingrooms_jc",
+      "location": "Jersey City, NJ, USA",
+      "prize": "Exhibition",
+      "eligibility": [
+        "18-plus"
+      ],
+      "submitVia": "CaFE",
+      "submitUrl": "https://opportunities.wearecreativewest.org/opportunity/18670/CAFE",
+      "requirements": "Up to 3 images",
+      "resultsDate": "January 29, 2027",
+      "slug": "winter-white-drawing-rooms",
+      "orgInTitle": false,
+      "summary": "A light-themed winter group show at Drawing Rooms in Jersey City, open to work in any fine art medium including photography.",
+      "dateAdded": "2026-12-17T20:11:30Z",
+      "verifyNote": "ADDED 2026-12-17 20:00 run. Verified on drawingrooms.org/winter-white-call.html (HTTP 200): 'OPEN CALL: WINTER WHITE: Bringing Light into the Darkness of Winter', 'Exhibition Dates 2/18/27 - 3/21/27 Submissions Due 1/25/27 Artist Notification 1/29/27', 'Acceptable media for this exhibition includes painting, drawing, printmaking, collage, photography, sculpture or any other fine art medium', venue 926 Newark Ave T101, Jersey City, a project of Victory Hall Inc 501(c)3. The page's three event weekdays all check out for 2027 (Saturday February 27, Sunday March 14, Sunday March 21). No jury, prize, fee, commission or AI clause on the organizer's page; no strikethrough markup. CaFE 18670 read 2026-12-17 20:10 WET: originalStatus OPEN, openDate 2026-12-15, lowestFee = highestFee = 35, imagesMax 3, 'You must be over 18. Trained artists preferred', eventStart 2027-02-18, eventEnd 2027-03-21 - all matching. DEADLINE CONFLICT FOR THE NEXT PASS: the CaFE applicationDeadline FIELD reads 2027-01-19T09:59:59Z with originalTimezone HST, which decodes to January 18, 2027, and a second, stale block lower on the organizer's page repeats 'Submissions Due 1/18/27' beside an impossible 'Exhibition Dates 2/11/26 - 3/14/27'. Stored January 25 because the organizer's live call block and the CaFE listing's own description text both read 1/25/27 while only the machine date field and the stale block read the 18th. RE-READ BEFORE JANUARY 18 and move the deadline back if the portal has closed. EDITOR 2026-12-17 20:34: DEADLINE SETTLED, NOT CARRIED. drawingrooms.org/winter-white-call.html re-read in full (200 / 110,655 B): the live call block reads \"Exhibition Dates 2/18/27 - 3/21/27 / Submissions Due 1/25/27 / Artist Notification 1/29/27\" and the stale block below it reads \"2/11/26 - 3/14/27 / 1/18/27 / 1/22/27\", a block whose own exhibition dates run backwards across two years. CaFE 18670's shortDescription repeats the LIVE block verbatim, including \"Submissions Due 1/25/27\" and \"Artist Notification 1/29/27\", so two of the three surfaces carry January 25 and only the machine applicationDeadline field (2027-01-19T09:59:59Z, originalTimezone HST = January 18) carries the 18th; its eventStart/eventEnd decode to February 18 and March 21, which match the live block, not the stale one. The stored January 25 holds. Page events check out for 2027: Saturday February 27, Sunday March 14, Sunday March 21. 0 matches for line-through, <del>, <s> or <strike> in the page source. The $35 is published on CaFE only (lowestFee = highestFee = 35); the organizer's page names no fee, no commission, no prize and no AI clause. READER PASS: the description gave the theme as \"light, white and brightness\" where the organizer writes only \"work that inspires and brightens, dealing with the theme of light\"; settled to the organizer's own word."
+    },
+    {
+      "title": "MINORIA — LATENT",
+      "org": "A Space Gallery",
+      "deadline": "2026-12-20",
+      "fee": "€35 for 1–3 works",
+      "category": "exhibition",
+      "description": "A Space Gallery, in the Castello district of Venice, shows up to 12 photographers and digital artists over two days in January 2027, curated by Monika Turczyńska on the theme of the latent image. The gallery prints and hangs one work for each artist, with nothing further to pay and nothing to ship.",
+      "url": "https://www.castelloart.com/post/minoria-latent-photography-and-digital-art-open-call",
+      "location": "Venice, Italy",
+      "prize": "Exhibition + PDF catalog",
+      "eligibility": [
+        "18-plus"
+      ],
+      "ai": "AI-assisted OK (must disclose), fully generated not accepted",
+      "submitVia": "Official website",
+      "submitUrl": "https://www.castelloart.com/latent-apply",
+      "requirements": "1–3 works",
+      "resultsDate": "December 27, 2026",
+      "slug": "minoria-latent-a-space-gallery",
+      "orgInTitle": false,
+      "summary": "Curated Venice exhibition on the latent image: 12 artists, each with a print made and hung by the gallery, nothing to ship.",
+      "dateAdded": "2026-12-17T20:22:25Z",
+      "verifyNote": "ADDED 2026-12-17 20:00 run. SKIP-LIST RESTORE, on the condition the 2026-12-17 00:30 entry itself set: 'a page on A Space Gallery's or ORAC Gallery's own domain carrying the 2027 call'. That page exists and was read in full: castelloart.com/post/minoria-latent-photography-and-digital-art-open-call (HTTP 200), and castelloart.com's home page is titled 'A Space Gallery Venice | Contemporary Art in Castello' and lists a year of the gallery's own exhibitions plus CONTEXT Art Miami 2026 and ArtExpo New York 2026. The earlier skip stood on an EntryThingy external record with no outbound link; the organizer's domains were reached this run through the ArtConnect listing the EntryThingy /go/ redirect resolves to. Verified on the organizer's page: 'Deadline: 20 December 2026, 23:59 CET (Venice time)', 'By 27 December 2026 - selection results sent by email', '9-10 January 2027 - public exhibition', 'Up to 12 artists will be selected', 'Artists aged 18 and over, based anywhere in the world', 'Submit one application containing one to three works', 'Up to 200 applications will be accepted; the form may close earlier when this limit is reached', 'Entirely AI-generated images are not eligible; any AI-assisted processes must be disclosed', and for each selected artist 'production of one exhibition print on a 30 x 40 cm sheet', mounting, installation, a work label, PDF catalogue, an online presentation kept at least 12 months and at least two documentation photographs. FEE: the EntryThingy and ArtConnect badges print $25, which is the EARLY BIRD that 'ended on 31 October 2026'; the organizer's own page reads 'Standard fee: EUR 35 from 1 November through 20 December 2026', so EUR 35 is stored. 'There is no additional participation, printing or installation fee for selected artists' - no additionalFees. No cash prize, no external jury: the page says Monika Turczynska selects. No strikethrough content (the only line-through matches are Wix CSS). Travel and accommodation optional and at the artist's cost, no shipping. EDITOR 2026-12-17 20:34: RESTORE RE-CHECKED AT THE CHARGING SURFACE. castelloart.com/post/minoria-latent-photography-and-digital-art-open-call re-read in full (200 / 1,089,844 B) and the live application form read with it: the stored submitUrl castelloart.com/latent-apply answers 302 to castelloart.com/latent-application (200), which prints \"Deadline: 20 December 2026 - 23:59 CET\", \"Application fee: EUR 35 - up to 3 artworks\", \"No additional exhibition fee for selected artists\" and a single pay button reading \"LATENT application fee - EUR 35 - up to 3 works\". So the EUR 35 is this call's own charge, not the sibling MINORIA - PERSONA call's, and the $25 on the EntryThingy and ArtConnect badges stays what the organizer calls it, an early bird that \"ended on 31 October 2026\". Every other stored figure holds in the organizer's words: results \"By 27 December 2026\", \"9-10 January 2027 - public exhibition\", \"Up to 12 artists will be selected\", \"Artists aged 18 and over, based anywhere in the world\", \"one to three works\", \"production of one exhibition print on a 30 x 40 cm sheet\", mounting, a work label, a PDF catalogue, \"Entirely AI-generated images are not eligible; any AI-assisted processes must be disclosed\" and \"No physical shipment or travel is required\". The 3 line-through matches in the source are Wix stylesheet rules (del{text-decoration:line-through}), not struck-through copy. READER PASS: the description sent a photographer to a show running \"over two days in January\" with no year anywhere on the built page; it now reads January 2027.",
+      "jury": [
+        "Monika Turczyńska, Curator"
+      ],
+      "juryPeople": [
+        "p03872"
+      ]
     }
   ]
 }
