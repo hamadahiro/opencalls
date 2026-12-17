@@ -476,6 +476,7 @@ function submitViaLabel(submitVia) {
   const s = (submitVia || '').toLowerCase().trim();
   if (!s) return '';
   if (/\b(post|postal)\b|physical|parcel/.test(s) && !/website|online|form|platform|portal|email|dropbox|drive|instagram|wetransfer|app/.test(s)) return 'Post';
+  if (/\bin[- ]person\b|hand[- ]deliver/.test(s) && !/website|online|form|platform|portal|email|dropbox|drive|instagram|wetransfer|app/.test(s)) return 'In person';
   if (/website|online|form|platform|portal/.test(s)) return 'Website';
   if (/email/.test(s)) return 'Email';
   if (/wetransfer|swisstransfer/.test(s)) return 'WeTransfer';

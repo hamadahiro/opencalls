@@ -2196,12 +2196,13 @@ const submitViaGroups = {
   'website':      { label: 'Website',      short: 'Website / form', title: 'Open Calls You Submit Online',           desc: 'Open calls you enter through the organizer\'s website, an online entry form or a submission platform.' },
   'email':        { label: 'Email',        short: 'Email',          title: 'Open Calls You Submit by Email',          desc: 'Open calls you enter by emailing your work directly to the organizer.' },
   'post':         { label: 'Post',         short: 'Post / mail',    title: 'Open Calls You Submit by Post',           desc: 'Open calls that ask for physical prints, books or materials sent by mail.' },
+  'in-person':    { label: 'In person',    short: 'In person',      title: 'Open Calls You Submit in Person',         desc: 'Open calls where the work or the entry form is handed in at the venue.' },
   'wetransfer':   { label: 'WeTransfer',   short: 'WeTransfer',     title: 'Open Calls You Submit via WeTransfer',    desc: 'Open calls that collect files through WeTransfer or a similar file-transfer service.' },
   'instagram':    { label: 'Instagram',    short: 'Instagram',      title: 'Open Calls You Submit via Instagram',     desc: 'Open calls you enter through Instagram, by tagging, posting or sending a direct message.' },
   'dropbox':      { label: 'Dropbox',      short: 'Dropbox',        title: 'Open Calls You Submit via Dropbox',       desc: 'Open calls that collect files through a shared Dropbox folder or link.' },
   'google-drive': { label: 'Google Drive', short: 'Google Drive',   title: 'Open Calls You Submit via Google Drive',  desc: 'Open calls that collect files through a shared Google Drive folder or link.' }
 };
-const submitViaOrder = ['website', 'email', 'post', 'wetransfer', 'instagram', 'dropbox', 'google-drive'];
+const submitViaOrder = ['website', 'email', 'post', 'in-person', 'wetransfer', 'instagram', 'dropbox', 'google-drive'];
 const submitViaSlugByLabel = {};
 submitViaOrder.forEach(slug => { submitViaSlugByLabel[submitViaGroups[slug].label] = slug; });
 
