@@ -105474,6 +105474,32 @@
         "p00324",
         "p03875"
       ]
+    },
+    {
+      "title": "Works on Paper 2027",
+      "org": "Long Beach Island Foundation of the Arts & Sciences",
+      "deadline": "2027-03-27",
+      "fee": "$35 for up to 3 images",
+      "category": "exhibition",
+      "description": "The 29th annual national juried competition takes work made on paper, photographic and digital prints among them. A juror picks 65 pieces for a gallery show from May 15 to July 4, 2027, with a printed catalog. Open to artists 18 and over in the continental United States; the foundation keeps 40% of sales.",
+      "url": "https://lbifoundation.org/apply-exhibitions/",
+      "instagram": "@lbif",
+      "location": "Loveladies, NJ, USA",
+      "prize": "Exhibition + $1,350 awards + Catalog",
+      "eligibility": [
+        "continental-us",
+        "18-plus"
+      ],
+      "submitVia": "CaFE",
+      "submitUrl": "https://opportunities.wearecreativewest.org/opportunity/18565/CAFE",
+      "requirements": "Up to 3 images",
+      "resultsDate": "By April 10, 2027",
+      "ai": null,
+      "slug": "works-on-paper-2027-long-beach-island-foundation",
+      "orgInTitle": false,
+      "summary": "The Long Beach Island Foundation's 29th national paper show selects 65 works, photography included, for a New Jersey gallery exhibition.",
+      "dateAdded": "2026-12-18T16:10:31Z",
+      "verifyNote": "ADDED 2026-12-18 16:10 (add run). Found on the CaFE GraphQL board (record 18565, openDate 2026-12-18, status OPEN) and verified against the organizer's own CaFE prospectus (artist.callforentry.org/festivals_unique_info.php?ID=18565, 104,703 B), which carries the LBIF contact and phone. 29th annual National Juried Competition; deadline March 27, 2027 (CaFE applicationDeadline 2027-03-28T03:59:59Z = 23:59:59 EDT on March 27); fee $35.00 for up to 3 entries; awards $1,000 first, $250 second, $100 third plus three honorable mentions = $1,350; 65 works selected; exhibition May 15 - July 4, 2027; printed catalog; eligibility 'Artists 18 years and older, residing in the continental USA'; media list names 'photography' and 'photographic prints' outright. 40% commission on sales and artist-paid return shipping are not fees. JURY OMITTED: the prospectus says 'The Juror for 2027 to be announced' twice. url is lbifoundation.org/apply-exhibitions/, the organizer's own calls page, which today still carries the 2026 (28th) edition and reads 'Check back soon for 2027 Exhibition open calls!' - the 2027 call has no page of its own on their domain yet. ORGANIZER COPY ERROR RECORDED, NOT COPIED: the prospectus prints its apply link twice as opportunity/18566/CAFE, but 18566 resolves to the title 'Plein Air Plus' while 18565 resolves to 'Works on Paper 2027'; submitUrl uses 18565. DUP GATE: 'works on paper' = 6 stored rows, all other organizers (Firefly, Arkansas Arts Council, Rosewood, Arts Benicia, Green and Stone, McNeese); 'long beach island' and 'lbifoundation' = 0; no tracked page dir for this slug. SKIP GATE: 'long beach island' and 'lbifoundation' = 0 in the standing skip list. AI null, a checked absence: the prospectus's only AI words are 'Please do not submit images that have been altered in any way by AI or other digital means that does not represent the actual, tangible artwork', which sits in the image-sizing instructions beside 'reserves the right to reject any work not resembling the submitted entry' - a fidelity rule about the submitted JPEGs, not a creation or authorship clause about the artwork, so no stored wording fits. AI, A.I., artificial intelligence, generative, machine learning and human-made all grep 0 on lbifoundation.org/apply-exhibitions/ (281,530 B) and /art-exhibitions/ (233,884 B), rendered and raw. EDITOR 2026-12-18 16:45: every figure above re-measured on the prospectus; resultsDate added from its timeline, 'April 10: Accepted entries posted on LBIF website by this date; artists will also be notified by email' (the reception and awards date is 'to be announced'). The url stays the organizer's calls page under the standing rule (call page, else calls page, else homepage), so the 'Go to submission' button lands on a page whose Works on Paper section is still the 2026 edition; the 2027 facts live on the prospectus the 'Submit via' row links."
     }
   ]
 }
