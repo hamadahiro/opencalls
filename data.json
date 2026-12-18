@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-17",
+  "lastUpdated": "2026-12-18",
   "calls": [
     {
       "title": "Counter-Memory — January 2027 Open Call",
@@ -105270,6 +105270,67 @@
       ],
       "juryPeople": [
         "p03872"
+      ]
+    },
+    {
+      "title": "Residency for Iranian Artists 2027",
+      "org": "Gasworks",
+      "deadline": "2027-02-08",
+      "fee": "Free",
+      "category": "residency",
+      "description": "Gasworks hosts one emerging or mid-career Iranian artist based outside the United Kingdom for 11 self-led weeks in London, from July 14 to September 27, 2027. Flights, visa costs, a private studio, a single room, a £175 weekly stipend and an £800 materials budget are covered. Duos and collectives cannot be hosted, and applications close at 1pm UK time.",
+      "url": "https://www.gasworks.org.uk/opportunities/residency-open-call-for-iranian-artists-2027",
+      "instagram": "@gasworkslondon",
+      "location": "London, United Kingdom",
+      "prize": "Residency + £175 weekly",
+      "eligibility": [
+        "iranian",
+        "emerging",
+        "mid-career"
+      ],
+      "jury": [
+        "Selection panel of Gasworks representatives and external advisors with specialist knowledge of contemporary Iranian art"
+      ],
+      "juryPeople": [
+        "not-person"
+      ],
+      "submitVia": "Official website",
+      "requirements": "Up to 15 images",
+      "resultsDate": "Week of March 8, 2027",
+      "ai": null,
+      "slug": "residency-for-iranian-artists-2027-gasworks",
+      "orgInTitle": false,
+      "summary": "Free: a fully funded 11-week London residency with flights, studio, room and £175 a week for an Iranian artist based outside the UK.",
+      "dateAdded": "2026-12-18T04:08:50Z",
+      "verifyNote": "ADDED 2026-12-18 04:00 run from the organizer's own page, read in full at 04:01 WET: gasworks.org.uk/opportunities/residency-open-call-for-iranian-artists-2027 (HTTP 200, 31,646 B) and its Application Guidelines PDF /2026/12/04/Gasworks_Residency_Open_Call_Iranian_artists_2027.pdf (HTTP 200, 189,106 B, 3 pages, pypdf). Verified there: 'Application deadline: 8 February 2027, 1pm (UK time)', '14 July - 27 September 2027', 'emerging and mid-career Iranian artists based outside of the UK', 'at least a moderate level of spoken English', 'offered subject to approval of a visa application', and the package - private studio with 24-hour access, single room in Gasworks' Residency House, 'Economy return flights and taxi transfers from the artist's home country to London', 'All visa costs and support with the visa application process', 'A weekly stipend of 175 GBP', 'A materials budget of up to 800 GBP', a prepaid TFL zones 1+2 travel card, an Open Studio event on Saturday 18 September, two individual studio visits, a residency page with a video interview. 'we are not able to offer residencies to artistic duos or collectives'. Application: one PDF, 250-word practice statement, 250-word plan, 'Up to 15 images or video/sound clips of recent work', CV up to 3 pages, 15 MB limit. No entry fee anywhere on either surface - 'Free'. JURY: the guidelines name no individuals ('a selection panel including representatives from Gasworks and external advisors with specialist knowledge of contemporary Iranian art'), so the entry is the group and juryPeople is not-person. RESULTS DATE: the PDF timeline prints 'week beginning 22 February 2026' and 'Successful applicant notified: week beginning 8 March 2026' - both years are typos settled by the weekday, since 22 February and 8 March fall on a Monday in 2027 and on a Sunday in 2026, and the deadline they follow is 8 February 2027; stored as Week of March 8, 2027. AI: the guidelines mention AI only as advice on writing the application, not as a policy on the work, so no ai field. DUP GATE 2026-12-18 04:02: probe over title/org/slug/url/submitUrl/location/jury printed every hit - 'gasworks' 2 rows (residency-for-artists-based-in-argentina-2027-gasworks, dl 2026-11-16; residency-for-artists-based-in-the-baltic-region-2027-gasworks, dl 2027-02-02), 'iranian' 1 row (rak-art-festival-2027-lost-in-translation), 'togo' 0. SKIP GATE before the write: grep -icE 'gasworks' over the standing skip list = 0 and over the owed queue = 0; the memory dir names gasworks only in run logs and dup-probe notes, no reject. EDITOR 2026-12-18 04:40: RE-MEASURED ON ALL THREE LINKED SURFACES. gasworks.org.uk/opportunities/residency-open-call-for-iranian-artists-2027 (200 / 31,646 B), the guidelines PDF /2026/12/04/Gasworks_Residency_Open_Call_Iranian_artists_2027.pdf (200 / 189,106 B, 3 pages, pypdf 6.19.0) and the shared Residency FAQ PDF /2026/11/30/Gasworks_Residency_FAQ_updated_260511_awQ2bMN.pdf (200 / 158,416 B, 4 pages) carry every stored figure in their own words: 'This residency open call is for emerging and mid-career Iranian artists based outside of the UK', '14 July - 27 September 2027', 'Application deadline: 8 February 2027, 1pm (UK time)', 'A weekly stipend of 175 GBP', 'A materials budget of up to 800 GBP', 'Economy return flights and taxi transfers', 'All visa costs', the 24-hour private studio, the single room in the Residency House, the prepaid TFL zones 1+2 card and 'we are not able to offer residencies to artistic duos or collectives'. FIT holds as it did for the two stored siblings: the FAQ's excluded list is 'dancer / performer / architect', never photography. The guidelines' 'Open Studio event ... Saturday 18 September' is NOT the carried-over copy the Baltics row had - 18 September 2027 is a Saturday. The timeline's two 2026 years are typos settled by weekday, as the add said: 22 February and 8 March are Mondays in 2027 and Sundays in 2026, so 'Week of March 8, 2027' stands. FIXED, three things no gate looks at. (1) eligibility carried only 'iranian' while both surfaces bar everyone outside 'emerging and mid-career'; both career-stage tags added, the shape 15 stored rows already use and the one the Argentina sibling carries. (2) The deadline's time of day was in neither description nor prose - the same gap the 2026-11-12 editor pass fixed on both siblings - and is now in the description. (3) 'ai' was an absent key and is now an explicit null: the only AI sentence on any of the three surfaces governs writing the application, not the artwork. The minted 'iranian' facet was filed under the eligibility index's 'Focus' heading, beside 'African diaspora focus' and 'Jewish community focus', where it reads as a theme rather than the bar it is; moved to 'Who can apply' beside 'Black artists' and 'Immigrant artists', the label shortened from 'Iranian artists only' to 'Iranian artists' (2 words, 15 chars, so the chip override is dead and was removed), and the facet description's 'artists of Iranian nationality or heritage' replaced with the organizer's own scope. GATES RE-RUN, UNTRUNCATED: identity-field probe over title/org/slug/url/submitUrl/location/instagram/jury printed every hit - 'gasworks' 3 (Argentina 2026-11-16, Baltic 2027-02-02, this row), 'iranian' 2 (rak-art-festival-2027-lost-in-translation, this row), 'iran' 10, none a Gasworks call; 'gasworks' in the standing skip list = 0, in the owed queue = 0, and all 17 memory files naming it are run logs and dup-probe notes, no reject; no tracked page directory for either new slug before this build."
+    },
+    {
+      "title": "Art of the Flower 2027",
+      "org": "Philadelphia Sketch Club",
+      "deadline": "2027-01-08",
+      "fee": "$35 for 1 piece, $10 each additional ($20 members)",
+      "category": "exhibition",
+      "description": "The Philadelphia Sketch Club, founded in 1860, hangs this flower-themed juried show at its Camac Street galleries from January 30 to March 27, 2027. Any 2D or 3D medium qualifies, photography included, and up to 10 works may be entered, two at most hung per artist. Work must be framed, wired and for sale, with the club taking a 25% commission; entries close at 11:59pm.",
+      "url": "https://sketchclub.org/call-for-entries-art-of-the-flower-2027/",
+      "instagram": "@philadelphiasketch",
+      "location": "Philadelphia, PA, USA",
+      "prize": "$300 + $200 + $100",
+      "eligibility": [],
+      "submitVia": "EntryThingy",
+      "submitUrl": "https://app.entrythingy.com/sketchclub/art-of-the-flower-2027/",
+      "requirements": "Up to 10 works",
+      "ai": "Not accepted",
+      "resultsDate": "Week of January 13, 2027",
+      "slug": "art-of-the-flower-2027-philadelphia-sketch-club",
+      "orgInTitle": false,
+      "summary": "Flowers as subject at the 1860-founded Philadelphia Sketch Club: an open juried show taking photography, with $300, $200 and $100 awards.",
+      "dateAdded": "2026-12-18T04:15:00Z",
+      "verifyNote": "ADDED 2026-12-18 04:00 run from the organizer's own surfaces, both read this run: sketchclub.org (HTTP 200, 88,778 B on the post permalink /call-for-entries-art-of-the-flower-2027/, posted December 11, 2026) and the prospectus PDF it links, /wp-content/uploads/2026/12/AOF27Prospectus.pdf (HTTP 200, 159,422 B, 2 pages, pypdf). Verified there: 'Donald C. Meyer Memorial Art of the Flower 2027', 'January 30th - March 27th At the Philadelphia Sketch Club', 'Deadline for online submissions: 11:59 PM Friday, January 8th' (January 8, 2027 is a Friday), 'Notification of acceptance: Emails sent week of Wednesday, January 13th' (January 13, 2027 is a Wednesday), 'This is an open, juried show. You may submit up to 10 works. Maximum accepted works per artist is 2', 'Submitted pieces can be 2D or 3D in any medium (including photography) and must have a theme of Flowers as the subject', 'All works MUST be framed and wired for hanging', 'Works may not exceed 40 inches in any dimension, including frames', 'Weight may not exceed 30 lbs', 'All work must be offered for sale. The PSC takes a 25% commission on all sales', 'Works created using AI are not eligible in any PSC exhibition'. FEE: 'PSC Members: $10 Members entry fee + $10 per piece starting with the first piece. Non-Members: $25 entry fee + $10 per piece starting with the first piece' - one piece costs a non-member $35 and a member $20, each further piece $10, which is the sibling rows' stored format. The 25% sales commission is not an additionalFee and the member price is a discount, not a membership requirement, so no additionalFees and no membership-required tag. PRIZES: 'First $300, Second $200, and Third $100 place prizes will be check awards with Contemporary Sketch Club Medals and certificates', first place also the Donald C. Meyer Memorial Sketch Club Medal, up to three honorable mentions. ELIGIBILITY: the prospectus sets no age, residence or membership bar, so []. SKIP GATE before the write: the standing skip list carries Philadelphia Sketch Club twice and both are per call, not per org - Digital Art Exhibition 2026 ('substantial amount of digitally created content') and 2027 Works on Paper ('Digital arts are allowed, but not photography or digitally edited photographs'), the latter with the restore condition 'an edition whose media list admits photography'. This edition's media list names photography outright, which is that condition met. DUP GATE: probe over title/org/slug/url/submitUrl/location/jury printed every hit - 'art of the flower' 0, 'heitzman' 0, 'flower' 6 rows (none Philadelphia Sketch Club), 'sketch club' 2 stored PSC rows (1st-digital-art-exhibition, deadline 2026-09-10; annual-members-art-exhibition-2026, deadline 2026-10-02). EDITOR 2026-12-18 04:40: RE-MEASURED ON THREE SURFACES. sketchclub.org/call-for-entries-art-of-the-flower-2027/ (200 / 88,778 B, posted December 11, 2026), the prospectus /wp-content/uploads/2026/12/AOF27Prospectus.pdf (200 / 159,422 B, 2 pages, pypdf 6.19.0) and the EntryThingy call page app.entrythingy.com/sketchclub/art-of-the-flower-2027/ (200 / 65,318 B) agree on every stored value. The form is live and open - 'Create account & apply' - and prints 'Entry deadline Jan 8, 2027 - 11:59 PM', 'Show opens Jan 30, 2027', 'Show closes Mar 27, 2027', the same fee table ('PSC Members: $10 Members entry fee + $10 per piece starting with the first piece. Non-Members: $25 entry fee + $10 per piece'), the same awards and the same media sentence 'Submitted pieces can be 2D or 3D in any medium (including photography)'. The call page's own ENTER ONLINE href is the stored submitUrl, so the form is this edition's and not last year's. Weekdays check out for 2027 throughout: January 8 is a Friday, January 13 a Wednesday, January 24 a Sunday, February 7 a Sunday and March 27 a Saturday, which is the prospectus's whole calendar. '1860' appears 0 times on the call page; the club's own sketchclub.org/history/ (200 / 84,195 B) carries 'On November 20, 1860' and 'America's Oldest Continuing Artist Organization', which is what the description's founding year rests on. 0 matches for line-through, <del>, <s> or <strike> in the source of either page. SKIP GATE RE-RUN FIRST: the standing skip list names Philadelphia Sketch Club twice and both are per call, not per org - Digital Art Exhibition 2026 and 2027 Works on Paper, whose restore condition is 'an edition whose media list admits photography', which this prospectus meets in its own words. FIXED: the description called this 'its flower-themed memorial exhibition' - a memorial to a reader it never names, and the organizer's own name for it is the Donald C. Meyer Memorial, which cannot go in a description because the dotted initial counts as a sentence end in the build's sentence gate; the word is gone. It also left out the 25% sales commission the prospectus and the portal both print, which is money off the artist's price and is now in the description, with the 11:59pm closing time. DUP GATE RE-RUN: 'sketchclub', 'sketch club', 'philadelphia sketch' and 'entrythingy.com/sketchclub' each print 3 rows (1st-digital-art-exhibition 2026-09-10, annual-members-art-exhibition-2026 2026-10-02, this row), 'art of the flower' 1, 'heitzman' 1, 'flower' 7 with no other PSC row; the owed queue reads 0 for both tokens. JUROR: 'Diana Heitzman - Diana is an accomplished botanical artist and an active member of both the Philadelphia Society of Botanical Illustrators and the American Society of Botanical Artists ... Diana is an educator' - the entry carries who she is, not the call-specific 'Juror' the two stored siblings use, per the 2026-12-11 juror-subtitle finding.",
+      "jury": [
+        "Diana Heitzman, Botanical artist and educator"
+      ],
+      "juryPeople": [
+        "p03873"
       ]
     }
   ]
