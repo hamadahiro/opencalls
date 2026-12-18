@@ -1341,11 +1341,12 @@
       "names": [
         "Denis Curti"
       ],
-      "summary": "Juror for the Fotografia Calabria Festival, Le Stanze della Fotografia and Fondazione Deloitte, listed as Artistic Director of Le Stanze della Fotografia and of the Deloitte PhotoGrant, and as a photography critic and curator.",
+      "summary": "Juror for Le Stanze della Fotografia, Fotografia Calabria Festival and Fondazione Deloitte, listed as co-curator of the Martin Parr exhibition, as Artistic Director of Le Stanze della Fotografia and of the Deloitte PhotoGrant, and as a photography critic and curator.",
       "summaryCalls": [
         "deloitte-photo-grant-2026",
         "fotografia-calabria-festival-award-2026",
-        "immagini-e-trame-dacqua-le-stanze-della-fotografia"
+        "immagini-e-trame-dacqua-le-stanze-della-fotografia",
+        "open-call-for-young-photographers-2027-le-stanze-della-fotografia"
       ]
     },
     {
@@ -2950,7 +2951,13 @@
       "slug": "andrea-holzherr",
       "name": "Andréa Holzherr",
       "names": [
-        "Andréa Holzherr"
+        "Andréa Holzherr",
+        "Andrea Holzherr"
+      ],
+      "summary": "Juror for Le Stanze della Fotografia and Comune di Sirmione, listed as Global Cultural Director, Magnum Photos.",
+      "summaryCalls": [
+        "open-call-for-young-photographers-2027-le-stanze-della-fotografia",
+        "sirmione-photo-residency-2026-comune-di-sirmione"
       ]
     },
     {
@@ -26500,6 +26507,22 @@
       "name": "Diana Heitzman",
       "names": [
         "Diana Heitzman"
+      ]
+    },
+    {
+      "id": "p03874",
+      "slug": "francois-hebel",
+      "name": "François Hébel",
+      "names": [
+        "François Hébel"
+      ]
+    },
+    {
+      "id": "p03875",
+      "slug": "charlotte-king",
+      "name": "Charlotte King",
+      "names": [
+        "Charlotte King"
       ]
     }
   ]
