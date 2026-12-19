@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-18T18:28:12.831Z",
+  "lastUpdated": "2026-12-19",
   "calls": [
     {
       "title": "Counter-Memory — January 2027 Open Call",
@@ -105727,6 +105727,134 @@
       "juryPeople": [
         "p00289"
       ]
+    },
+    {
+      "title": "The Wisdom: Artists Over 65",
+      "org": "Scottsdale Arts",
+      "deadline": "2027-01-10",
+      "fee": "Free",
+      "category": "exhibition",
+      "description": "Scottsdale Arts is assembling a juried show of work by Arizona artists aged 65 and over for the Civic Center Public Gallery, on the premise that older artists have plenty left to say. Entry is free and exhibiting artists are eligible for an honorarium, but getting the work to the gallery and home again is the artist's own cost.",
+      "url": "https://scottsdalearts.org/explore-scottsdale-arts/public-art/artist-opportunities/call-for-art-the-wisdom-artists-over-65/",
+      "location": "Scottsdale, AZ, USA",
+      "prize": "Exhibition + honorarium",
+      "eligibility": [
+        "arizona",
+        "65-plus"
+      ],
+      "submitVia": "Submittable",
+      "submitUrl": "https://scottsdalearts.submittable.com/submit/357016/the-wisdom-artists-age-65",
+      "resultsDate": "January 14, 2027",
+      "slug": "the-wisdom-artists-over-65-scottsdale-arts",
+      "orgInTitle": false,
+      "summary": "Free juried show for Arizona artists 65 and over at Scottsdale's Civic Center Public Gallery, with an honorarium for those selected.",
+      "dateAdded": "2026-12-19T00:11:31Z",
+      "prose": [
+        "The Scottsdale Civic Center Public Gallery is a 680-square-foot room inside the Civic Center Library at 3839 North Drinkwater Boulevard, programmed by Scottsdale Public Art. The Wisdom is its 2027 juried exhibition, built on the idea that some of the most moving and insightful art comes from artists who bring decades of lived experience to it. The organizer puts it plainly: older artists have plenty to say, mostly that they are not done.",
+        "The show is open to Arizona artists aged 65 and over, in any medium the gallery can hang or set on a pedestal. Wall work can measure up to 52 by 52 inches and weigh no more than 90 pounds, with D-rings on the back for the cable and latch-hook system; the walls themselves may not be pierced. Pedestal work is recommended at no more than 20 inches high by 15 deep and 15 wide. Existing work that fits the theme is welcome, and everything must be suitable for all ages.",
+        "Entry is free through Submittable and closes at 11:59pm MST on January 10, 2027, with notification by email on January 14. The exhibition runs April 13 to June 30, 2027, and work is insured while on display. Exhibiting artists are eligible for an honorarium, and installation is handled by the Scottsdale Public Art preparatory staff, but the gallery does not pay for shipping: selected artists either hand-deliver on April 6, 2027, between 9:30am and 5pm or ship the work at their own expense, and pick it up on July 1. Nothing is sold at the gallery and purchase inquiries are passed to the artist.",
+        "Scottsdale Arts is the nonprofit that runs Scottsdale Public Art, the Scottsdale Museum of Contemporary Art and the Scottsdale Center for the Performing Arts, and The Wisdom is the only open call on its artist-opportunities page."
+      ],
+      "verifyNote": "VERIFY 2026-12-19: read the organizer's own call page at scottsdalearts.org (Chrome, JS shell is empty to curl), the artist-opportunities index that links it, and the Submittable prospectus for form 357016. The call page prints \"Applications are due by Sunday, January 10, 2027 11:59 p.m. MST (AZ)\" and the Submittable tile's date-text carries data-render-react-date \"2027-01-11 07:00:00Z\", midnight MST ending January 10, 2027; January 10, 2027 is a Sunday. FEE FREE IS MEASURED: neither the call page, the index nor the Submittable tile carries a price element or a price-options-text, and the form's own prospectus ends on \"Continue\" with no fee. Notification January 14, 2027, show April 13 to June 30, 2027, honorarium stated without an amount, no juror named, no AI clause, no medium restriction stated. ONE VALUE SETTLED ON DELIVERY: the call page's Timeline and the Submittable prospectus both list hand delivery on April 6, 2027 AND shipping to Scottsdale Public Art Curatorial with \"we do not pay for shipping\", so the row no longer says work must be delivered in person; the shipping line's own \"by January 10, 2027\" is before the January 14 notification and is left out as an organizer slip rather than printed. The index at /explore-scottsdale-arts/public-art/artist-opportunities/ carries this call and no other."
+    },
+    {
+      "title": "Through Our Hands: An Eco-centric Perspective",
+      "org": "Holter Museum of Art",
+      "deadline": "2027-01-31",
+      "fee": "Free",
+      "category": "exhibition",
+      "description": "The Holter Museum of Art is building a 2027 group show around recycled and repurposed materials, found objects and the mark human consumption leaves on natural and social communities. Entry is free and open worldwide, one work each, and the jury is the museum's Afterschool Teen Arts Council. Shipping both ways is the artist's own cost.",
+      "url": "https://holtermuseum.org/through-our-hands-an-eco-centric-perspective/",
+      "location": "Helena, MT, USA",
+      "prize": "Exhibition",
+      "eligibility": [],
+      "submitVia": "Official website",
+      "resultsDate": "February 12, 2027",
+      "ai": "Must disclose",
+      "jury": [
+        "Holter Afterschool Teen Arts Council"
+      ],
+      "juryPeople": [
+        "not-person"
+      ],
+      "slug": "through-our-hands-an-eco-centric-perspective-holter-museum-of-art",
+      "orgInTitle": false,
+      "summary": "Free worldwide call for one work on recycled materials and consumption, juried by the Holter's teen arts council.",
+      "dateAdded": "2026-12-19T00:22:58Z",
+      "prose": [
+        "The Holter Museum of Art in Helena, Montana is assembling a 2027 group show about what hands can remake. Artists are asked to build a piece from recycled or repurposed materials and found objects, which need not be the whole work but should be clearly featured, or to make work that shows the influence of human consumption on communities both natural and social.",
+        "The reference point is a specific object: Indian Flats, a mixed-media installation made in 1999 by Terry Karson and Sara Mast during Artist Forest Community, a residency the Helena National Forest and the Holter have run together since 1996, which put artists in remote forest cabins for a week at a time. Almost all of it is found or discarded material — butterflies cut from pantry cardboard, plastic and bottle caps picked up outside the cabin, encaustic colors mixed from old wax — and the museum asks applicants to take it as a model in form, material or spiritual ethos.",
+        "One work may be submitted per artist, with at least two images: an overall view and a close-up of the detail. There is technically no size limit, though a group show limits how large a piece the museum can take, and the museum neither pays for nor arranges shipping. The application asks whether generative AI was used in making the work. Entry is free and closes January 31, 2027, review follows on February 10 and artists are notified by February 12. Accepted work is due at the museum on April 16, the exhibition opens April 30 and closes June 20, 2027, and work goes home between June 22 and 24.",
+        "The show is juried by the Holter's Afterschool Teen Arts Council, which the museum says is a way to encourage and celebrate young and emerging artists."
+      ],
+      "verifyNote": "VERIFY 2026-12-19: read the organizer's own call page at holtermuseum.org/through-our-hands-an-eco-centric-perspective/ (Firefox-UA curl, 200, 161,683 B) and the artist-opportunities index that links it. THE CALL PAGE'S OWN \"Important Dates\" BLOCK CARRIES NO YEAR (\"January 31: Application Deadline\", \"February 10 : Application Review\", \"February 12 : Artist Notifications by this date\", \"April 16\", \"April 30\", \"June 20\", \"June 22 - 24\"); the index dates them, printing \"Apply to be a part of a juried group exhibition running from April 30 to June 20, 2027. The application deadline is January 31, 2027.\" FEE FREE IS MEASURED: neither surface names an entry fee and the inline Gravity Forms application runs Step 1 of 2 to a CAPTCHA and Submit with no payment step. One piece per applicant, at least one overall image and one close-up, no size limit stated, \"The museum is NOT responsible for shipping costs or shipping coordination\" both ways. Jury is \"the Holter's Afterschool Teen Arts Council\", a group, so juryPeople is not-person. The form requires a yes/no answer on generative AI and states \"Use of generative AI does not automatically exclude your proposal from review\", so the policy is recorded as Must disclose, not a ban. The form's country dropdown is the full world list, so eligibility is []. No strikethrough or closure marker on the page."
+    },
+    {
+      "title": "Create! Magazine Women's Issue 2027 — Print Issue #62",
+      "org": "Create! Magazine",
+      "deadline": "2027-02-07",
+      "fee": "$35 for up to 3 images, $45 for up to 10 ($50 and $60 after January 7)",
+      "category": "zine",
+      "description": "The annual Women's Issue of Create! Magazine is open to women-identifying and non-binary artists worldwide, with no theme and no academic requirement. Danielle Krysa of The Jealous Curator juries the issue, her first choice takes the cover and a podcast interview, and every selected artist receives a four-page spread in the print and digital issue.",
+      "url": "https://www.createmagazine.co/call-for-art",
+      "instagram": "@createmagazine",
+      "location": "Online",
+      "prize": "Cover feature + publication",
+      "eligibility": [
+        "women",
+        "non-binary"
+      ],
+      "jury": [
+        "Danielle Krysa, writer and curator, The Jealous Curator"
+      ],
+      "juryPeople": [
+        "p03354"
+      ],
+      "submitVia": "Submittable",
+      "submitUrl": "https://createmagazine.submittable.com/submit/375543/call-for-women-artists-create-magazine-womens-issue-2027-print-issue-62-jur",
+      "requirements": "Up to 10 images",
+      "resultsDate": "March 2027",
+      "ai": "Not accepted",
+      "slug": "create-magazine-womens-issue-2027-issue-62",
+      "orgInTitle": true,
+      "summary": "Annual Women's Issue of the artist-run print magazine Create!, juried by Danielle Krysa of The Jealous Curator, with a cover prize.",
+      "dateAdded": "2026-12-19T00:25:45Z",
+      "prose": [
+        "Create! Magazine is an independent, women-owned and artist-run print and digital publication, and Issue No. 62 is its annual Women's Issue, open to women-identifying and non-binary artists worldwide. There is no theme and no academic background is required. All mediums and styles are welcome, including digital work made by the artist, with the single exception of AI-generated work, which will not be accepted.",
+        "The juror is Danielle Krysa, the writer and curator behind The Jealous Curator, which she founded in 2009 and through which she has curated shows across North America. She has a BFA in visual arts and a postgraduate qualification in graphic design, makes mixed-media work held in private collections, and has written several books, among them Creative Block, Your Inner Critic Is A Big Jerk and A Big Important Art Book — Now with Women, as well as Real Artists Wear Black, published in October 2026.",
+        "First prize is the cover of Print Issue No. 62 plus a feature spread inside, an interview on the Create! Podcast, an in-depth written interview, a spotlight on the magazine's Substack and a year's subscription to it. Second and third prizes are a six-page spread with an interview and the same Substack spotlight. Every selected artist gets a four-page spread in the print and digital issue and a feature on the magazine's website and social channels.",
+        "Up to 10 works may be submitted as high-resolution JPEGs at 300 dpi, with a 300-word bio and a 300-word statement; a cohesive series is encouraged. Entry is $35 for up to three images, $40 for up to five, $45 for up to 10 and $50 for up to 20 until January 7, 2027, after which the same tiers run $50, $55, $60 and $65 through the final deadline of February 7, 2027. Artists are notified in March 2027 and the issue is released in spring 2027. Artists keep full copyright and there are no further fees once published."
+      ],
+      "verifyNote": "VERIFY 2026-12-19: read the organizer's own Submittable prospectus for form 375543 in Chrome, titled \"Call for Women Artists: Create! Magazine Women's Issue 2027, Print Issue #62, Juried by Danielle Krysa, The Jealous Curator + Prizes\". createmagazine.co/call-for-art and /submit both still serve the Issue #61 page (Deep Space Gallery, closed November 30, 2026) and the sitemap holds no #62 page, so the figures come from the org-authored prospectus, which is where artists submit and pay. It prints \"Final Submission Deadline: February 7, 2027, at 11:59 PM EST\" and the board tile's date-text carries data-render-react-date \"2027-02-08 05:00:00Z\", midnight ET ending February 7, so the stored deadline is February 7 and not the February 8 an aggregator listed. Two fee stages measured in full: early bird through January 7, 2027 at $35/$40/$45/$50 for up to 3/5/10/20 images, regular from January 8 at $50/$55/$60/$65; the stored fee leads with the live rung and names the January 8 step. Eligibility is \"Open to women-identifying and non-binary artists worldwide\". AI: \"All artistic mediums and styles are welcome, with the exception of AI-generated work. Art created using AI tools will not be accepted at this time.\" Notification Period March 2027, Publication Release Spring 2027. Juror Danielle Krysa is the existing p03354, tied beyond the name by The Jealous Curator on both calls. submitUrl now points at form 375543 rather than the shared board, which also carries an unrelated Philadelphia exhibition call closing March 7, 2027."
+    },
+    {
+      "title": "Artist Subsidy Program 2026–2027",
+      "org": "Powerhouse Arts",
+      "deadline": "2027-02-10",
+      "fee": "Free",
+      "category": "grant",
+      "description": "Powerhouse Arts subsidizes up to $25,000 of fabrication services and materials for New York City artists with a production-ready project and a confirmed exhibition, commission or public presentation. Support covers the print, digital print, ceramics, textile and public art shops in Gowanus rather than arriving as cash. Applications are free and reviewed quarterly.",
+      "url": "https://powerhousearts.org/artist-development/artist-subsidy-program-details",
+      "instagram": "@powerhouse_arts",
+      "location": "Brooklyn, NY, USA",
+      "prize": "$25,000 fabrication",
+      "requirements": "Project proposal",
+      "eligibility": [
+        "new-york-city"
+      ],
+      "slug": "artist-subsidy-program-2026-2027-powerhouse-arts",
+      "orgInTitle": false,
+      "dateAdded": "2026-12-19T00:35:27Z",
+      "submitVia": "Submittable",
+      "submitUrl": "https://powerhousearts.submittable.com/submit/373701/powerhouse-arts-artist-subsidy-program-asp-20262027-application",
+      "summary": "Up to $25,000 of subsidized fabrication for New York City artists with a production-ready project and a confirmed presentation.",
+      "prose": [
+        "Powerhouse Arts occupies a former power station in Gowanus, Brooklyn, where print, digital print, ceramics, textile and public art shops operate under one roof. The Artist Subsidy Program opens those shops to New York City artists who have a project ready to go into production but cannot cover what fabrication costs, subsidizing up to $25,000 of services and materials.",
+        "Support is applied directly to fabrication at Powerhouse Arts and is not paid out as a cash grant or artist honorarium. It does not cover artist fees, marketing, packing and transportation, general exhibition expenses or installation unrelated to fabrication in the shops. Available processes include silkscreen, large-scale and experimental printing, UV flatbed and wide-format digital printing, ceramic sculpture, 3D printing, mold making and slip casting, decorative paper and textiles, and design, model-making and prototyping for public art.",
+        "Applicants must be based in New York City, hold a confirmed exhibition, commission or public presentation and document it, demonstrate a budget gap, and be free to meet fabricators in Gowanus at least once a week on weekdays through the fabrication period. Enrollment in a degree program or another residency during that period rules an artist out. The program is for realizing an existing project rather than research, and artists looking for development time are pointed to the Artist in Residence program instead.",
+        "Photographers are among the artists supported: M. Sharkey, a photographer and filmmaker in Brooklyn known for the documentary project Queer Kids, and Khaled Jarrar, whose practice spans photography, video and performative interventions, both received subsidies in 2024, and Heather Renée Russ used the 2026 program for printed aluminum panels built from fragmented photographic imagery. Applications are free and accepted year-round, reviewed quarterly in February, May, August and November, and the current application closes February 10, 2027. Four PDFs are required — a CV, a pitch deck of at most 12 slides, a project budget and confirmation of the public presentation."
+      ],
+      "verifyNote": "VERIFY 2026-12-19: re-measured on the organizer's own pages powerhousearts.org/artist-development/artist-subsidy-program-details (200, 240,035 B) and /artist-development/artist-subsidy-program (200, 351,045 B), and on the live Submittable prospectus for form 373701. The details page prints 'Funding: Up to $25,000 in fabrication support', 'Applications: Accepted year-round on a rolling basis', 'reviewed quarterly in February, May, August, and November', 'Be based in New York City', 'Have a confirmed exhibition, commission, or public presentation for the proposed work and provide documentation of this opportunity', 'Demonstrate financial need or budget gap' and 'ASP support is applied directly toward fabrication services and materials at Powerhouse Arts, rather than provided as a cash grant or artist honorarium'. DEADLINE: of the five tiles on the Submittable board, the ASP tile's date-text carries data-render-react-date '2027-02-11 05:00:00Z', midnight ET ending February 10, 2027 - the same conversion the sibling AiR tile's '2027-01-18 05:00:00Z' gives against its published January 17 deadline. FEE FREE IS MEASURED: the ASP tile carries no price element, and the one $100.00 price-options-text on that board belongs to the CONDUCTOR art fair exhibitor tile, which closes 2027-01-23. TWO VALUES SETTLED. Support: the prospectus header repeats 'Available Support: Up to $25,000 in subsidized fabrication services and materials' while its own slide 8 instruction reads 'Amount of ASP support requested ($2,000-$15,000)'; $25,000 is the figure on the call page, the program page and the prospectus header, $15,000 appears once in a slide instruction, so $25,000 is written and $15,000 is left out. Pitch deck: the website's how-to-apply list says 'maximum 10 slides' while the prospectus, where artists actually submit, says 'Project Pitch Deck (PDF, maximum 12 slides)' and then specifies Slide 1 through Slide 12; 12 is written. The prospectus counts the uploads itself - 'In addition to these four uploads' - all four PDFs, with the Financial Need Statement part of the questionnaire rather than a fifth upload. PHOTOGRAPHY IS IN SCOPE BY PAST RECIPIENTS, not by the call text, which names print, digital print, ceramics, textiles and public art: the recipients page gives M. Sharkey (2024) as 'a photographer, filmmaker and writer living in Brooklyn' whose 'QUEER KIDS' is 'his long-term documentary project', Khaled Jarrar (2024) as 'a multidisciplinary artist whose practice spans photography, video, and performative interventions', Heather Renée Russ (2026, spelled with the accent on that page) whose ASP project 'Riis Beach: In Reverberation' is 'a series of printed aluminum panels' exploring 'fragmented photographic imagery', Emerita Baik (2026) across 'sculpture, printmaking, and photographic processes' and Rose Malenfant (2026) whose silkscreens work 'through photographic imagery'. No juror is named ('reviewed quarterly by Powerhouse Arts' curatorial team in consultation with fabrication staff, leadership, and the Community Advisory Council') and no results date is published ('Selected artists will be notified following each quarterly review'), so neither field is set."
     }
   ]
 }
