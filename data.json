@@ -106570,6 +106570,119 @@
         "p03887"
       ],
       "verifyNote": "ADD 2026-12-21 23:39. Verified on fotobalifestival.com/opencall (200): open call 15 December 2026 - 24 January 2027, 23:59 Bali time; free; 5-20 images for still work; selected work exhibited at Nuanu Creative City, Tabanan, 4 June - 11 July 2027 with production and installation covered and no artist fee; selection by co-curators Sidhi Vhisatya and Veejay Villafranca; artists announced early March 2027. NO submitUrl STORED: the page's own Apply Now button points at a Google Forms /edit address (docs.google.com/forms/d/1k62QVQmiXkfDy2QP3JX23BHYaQ9gkAyXLVVz7hpz574/edit), an editor link, not a viewform - do not publish it. AI clause: image alteration allowed, AI restricted to complementing lens-based practice and not to generating new images. 2026-12-21 23:55 editor: KEPT, every figure re-measured on fotobalifestival.com/opencall (200, 1,782,171 B): open call \"from 15th of December 2026 until 24th of January 2027\" and FAQ \"before 24 January 2027, 23:59 WITA (UTC+8)\"; \"Submissions are free of charge\" and \"No. The FOTO Bali Festival 2027 Open Call is free to enter\"; \"a minimum of 5 images and maximum of 20 images\"; \"Selected artists announced early March 2027\"; the AI clause in full (\"AI-generated images are not eligible as photographic submissions. AI-assisted editing is permitted, provided it does not add elements or content that were not present in the original capture\"); \"The third edition of FOTO Bali Festival will take place from 4 June to 11 July 2027 at Nuanu Creative City, Tabanan, Bali, Indonesia\"; and the co-curators by name in the FAQ (\"FOTO Bali Festival 2027 is co-curated by Sidhi Vhisatya and Veejay Villafranca\"). The only Google Forms href on the page is still the /edit editor address, so no submitUrl. DESCRIPTION CHANGED on the reader pass: \"with production and installation paid by the organizer and no artist fee\" read, beside an \"Entry fee Free\" row, as if it were about the entry fee; the organizer's sentence is \"no monetary prizes or fees will be awarded. However, production cost and installation will be covered by the organizer\", so the clause now reads \"the organizer covers production and installation, and pays no artist fee or prize money\"."
+    },
+    {
+      "title": "EuroNatur Photo Competition 2027",
+      "org": "EuroNatur",
+      "deadline": "2027-03-31",
+      "fee": "Free",
+      "category": "photography",
+      "description": "Nature photography competition in its 34th edition, open to photographers whose main residence is in Europe. Up to five photographs of European flora, fauna or landscape, submitted free by email or post. The 12 prize-winning pictures are printed in the EuroNatur 2028 calendar.",
+      "url": "https://www.euronatur.org/en/about-euronatur/information-and-contact/publications-and-events/photo-competition/competition-2027",
+      "instagram": "@euronatur",
+      "location": "Radolfzell, Germany",
+      "prize": "€1,500 + Calendar publication",
+      "eligibility": [
+        "europe"
+      ],
+      "submitVia": "Email",
+      "requirements": "5 images",
+      "slug": "euronatur-photo-competition-2027",
+      "orgInTitle": true,
+      "dateAdded": "2026-12-22T00:37:35Z",
+      "summary": "Nature photography competition in its 34th edition, for photographers living in Europe, with 12 winners printed in a 2028 calendar.",
+      "prose": [
+        "EuroNatur is a German nature conservation foundation based in Radolfzell. European Treasures of Nature is the foundation's annual photo competition, run with the magazine natur, the Constance photo shop Lichtblick and GELSENWASSER AG. The 2027 edition is the 34th.",
+        "Entry is open to all photographers whose main residence is in Europe, amateur and professional alike. Subjects must be drawn from nature in Europe: pictures of pets, farm animals, cultivated varieties of wild plants and anything photographed outside Europe are refused.",
+        "Prizes run from €1,500 for first place to €250 for fifth, with a €25 voucher for sixth through twelfth place and for the Jury's Special Award. Every winner receives the 2028 European Treasures of Nature wall calendar, and the 12 prize-winning pictures are printed in it.",
+        "No subsequent modification of a picture or its content is permitted. Standard editing of the whole image, minimal cleaning and cropping are allowed; HDR, stitched panoramas, composites and the adding or removing of elements are not. Black and white photographs and panorama formats are not accepted, and the organizers may request the original RAW file.",
+        "Entry is free. Up to five images go to the competition by email as JPEGs of 1,200 pixels on the long side, no more than 5 MB in total, with a list of the pictures; slides may be sent by post instead. The deadline is March 31, 2027."
+      ],
+      "jury": [
+        "Kerstin Sauer, Art Director, EuroNatur",
+        "Xenia El Mourabit, Editor, natur magazine",
+        "Christiane Stewen, Public Relations, GELSENWASSER AG",
+        "Darja Wintersig, Event Photographer",
+        "Peter Laufmann, Environmental Journalist"
+      ],
+      "juryPeople": [
+        "p02365",
+        "p03888",
+        "p02367",
+        "p02368",
+        "p02369"
+      ],
+      "verifyNote": "ADD 2026-12-22 00:37. 2026-12-22 01:30 editor: KEPT, every figure re-read on the organizer's own two surfaces - euronatur.org/en/about-euronatur/information-and-contact/publications-and-events/photo-competition/competition-2027 (200, 57,045 B) and the Terms_of_condition_2027.pdf it links (pypdf, 250,338 B, 3 pages). The page prints \"For the 34 th time\", the whole ladder (1st 1,500 EUR, 2nd 1,000 EUR, 3rd 750 EUR, 4th 500 EUR, 5th 250 EUR; \"The 6th - 12th prizes and the Jury Prize are a voucher to the value of 25 EUR\"; \"Each winner will also receive a copy of EuroNatur's 2028 Europen Treasures of Nature wall calendar\", the organizer's own typo), \"Entry is free\", \"maximum of five pictures per entrant/photographer\" and \"Closing date for entries is 31 March 2027\" - a Wednesday. The PDF carries the eligibility bar verbatim, \"The competition is open to all photographers whose main residence is in Europe\" (= the europe facet; the 2026 row stored an empty list), plus \"The 12 prize-winning pictures will be printed in the EuroNatur calendar 2028\", the subject bars (pets, farm animals, cultivated varieties of wild plants, anything not taken in Europe), the manipulation clause (standard whole-image editing, minimal cleaning and cropping allowed; HDR, stitched panoramas, composites, added or removed elements not; \"no prints, no black and white photographs and no panorama formats\"), the RAW-file request and the email route (JPEG 1,200 pixels on the long side, five pictures no more than 5 MB in total, with the list of pictures). NO AI CLAUSE EXISTS ON EITHER SURFACE: ai|artificial intelligence|generative|kuenstlich greps 0 on the page and on the PDF, so the key stays out rather than being inferred from the manipulation clause. ONE TEXT FIX: prose[3] \"original raw file\" -> \"original RAW file\", the PDF's own casing and the corpus convention (28 rows to 4). JURY IDENTITY RE-READ, AND THE LIVE EVIDENCE URL IS NOW CIRCULAR: /competition-2026, the identity page the link step cites for the four returning jurors, 307-redirects to /competition-2027 today, and its June 2026 snapshot is the results page with no jury block at all. The durable citation is the 2026-01-24 Wayback snapshot (web.archive.org/web/20260124014405/https://www.euronatur.org/en/about-euronatur/information-and-contact/publications-and-events/photo-competition/competition-2026), which prints the 33rd edition's jury in the same five seats: Kerstin Sauer (Art Director, EuroNatur Service GmbH), Robin Vornholz (Redakteurin natur), Christiane Stewen (Public Relation, GELSENWASSER AG), Darja Wintersig (Eventphotograph, photo shop Lichtblick), Peter Laufmann (Environmental and agricultural journalist) - four names unchanged in the same seats, the natur seat Vornholz -> Xenia El Mourabit. The five stored jury strings are byte-identical in wording to the 2026 row's, so nothing a reader sees on a juror page changed except the new name."
+    },
+    {
+      "title": "In the Year of the Fire Goat: Contemporary Chinese Artists of Northern California",
+      "org": "Museum of Northern California Art",
+      "deadline": "2027-03-14",
+      "fee": "$15 for 1 entry, $10 each additional ($25 members)",
+      "category": "exhibition",
+      "description": "A juried museum exhibition marking the Year of the Fire Goat, open to artists of Chinese heritage living in 41 named Northern California counties. All media, with photographs accepted but no giclée prints of non-photographic originals. Selected work hangs in Chico from April 29 to June 13, 2027.",
+      "url": "https://monca.org/blogs/call-for-artists",
+      "instagram": "@moncamuseum",
+      "location": "Chico, CA, USA",
+      "prize": "Exhibition",
+      "eligibility": [
+        "chinese-heritage",
+        "northern-california"
+      ],
+      "jury": [
+        "monca Exhibition Committee"
+      ],
+      "juryPeople": [
+        "not-person"
+      ],
+      "submitVia": "CaFE",
+      "submitUrl": "https://opportunities.wearecreativewest.org/opportunity/18695/CAFE",
+      "requirements": "Up to 8 images",
+      "slug": "in-the-year-of-the-fire-goat-museum-of-northern-california-art",
+      "orgInTitle": false,
+      "resultsDate": "By April 2, 2027",
+      "ai": "Not accepted",
+      "dateAdded": "2026-12-22T00:56:14Z",
+      "summary": "Juried museum show for artists of Chinese heritage in Northern California, marking the Year of the Fire Goat.",
+      "prose": [
+        "The Museum of Northern California Art is a museum in Chico, California. In 2027 the Chinese lunar calendar turns to the Year of the Fire Goat, which comes round once every 60 years, and the museum marks it with a juried exhibition celebrating the artistic creativity of Northern California's Chinese population.",
+        "Entry is limited to original work by artists of Chinese heritage residing in Northern California, which the museum defines as a list of 41 named counties.",
+        "All media are accepted. Giclée prints of original non-photographic art are refused, and the call states plainly that no AI work is wanted. Photographs themselves are eligible.",
+        "The museum's exhibition committee, made up of professional artists and art collectors, makes the final selections; entry fees are not refunded to artists whose work is not taken. Results go out by email on or before April 2, 2027.",
+        "Entry costs $15 for the first work and $10 for each one after it, with up to eight images accepted; three works come to $35, the price the museum's own shop charges, and monca members pay $25 for up to three. Accepted work must arrive ready to hang, fitted with framing wire rather than sawtooth hangers, and stays up until the exhibition closes at 5pm on June 13, 2027. Entries close at 5pm on March 14, 2027."
+      ],
+      "verifyNote": "ADD 2026-12-22 00:56. 2026-12-22 01:30 editor: KEPT, re-read on CaFE 18695 (opportunities.wearecreativewest.org/opportunity/18695/CAFE, 200, 90,522 B) and on monca.org itself. The prospectus prints the theme (\"In 2027, the Chinese lunar calendar turns to the Year of the Fire Goat, which occurs once every 60 years\"), \"All media\", \"Please note that no giclee prints of original art/non-photographic art will be accepted. No AI please.\" (= ai Not accepted; the giclee bar is scoped to non-photographic art and leaves photographic prints eligible, the reading the Draw the Line and Birds rows already carry), the 41-county Northern California list (counted on the page: 41), \"Original works created by artists of Chinese heritage residing in Northern California\", \"The museum's exhibition committee, comprised of professional artists and art collectors, will make the final selections\", \"Artists whose work is not accepted will not receive refunds of their entry fee\", the framing-wire / no-sawtooth rule, \"Deadline for entries and payment Sunday, March 14, 5 pm\", \"Jury results notification: On or before April 2\", opening Thursday April 29, reception Friday April 30 and closing Sunday June 13 at 5pm. THE WEEKDAYS DATE THE YEAR: March 14, April 29, April 30 and June 13 fall on a Sunday, a Thursday, a Friday and a Sunday in 2027, exactly as the organizer prints them. FOUR FIELDS CHANGED. (1) fee - THE ORGANIZER'S OWN SURFACE PRICES THIS CALL DIFFERENTLY FROM CaFE. monca.org/products/submission-fee-call-for-art-fire-goat-3-entries (read in Chrome; curl answers 429 to this host tonight) is live and reads \"Choose your submission type and submit up to 3 entries with $10 for each additional entry. Members pay $25 for up to 3 entries. Non-members pay $35 for up to 3 entries\", with the three variants \"$35 Non-Member\", \"$25 Member\" and \"$10 Additional Entries\" - against CaFE's \"Entry Fee : $15\", \"Additional Media Fee : $10\" and \"$15 for one entry, $10 for each additional entry\". ARITHMETIC, as on the Birds row: $15 + 2 x $10 = $35, exactly the shop's three-entry non-member price, so the two ladders converge and the only fact CaFE never shows is the $25 member rate. fee -> \"$15 for 1 entry, $10 each additional ($25 members)\" (lowest rung first, so the card chip reads $15+), with both ladders named in prose - the Draw the Line settlement, where \"both ladders are the organiser's own\". (2) requirements \"Up to 8 works\" -> \"Up to 8 images\": CaFE's Images Min 1 / Max 8 is an IMAGE cap and this prospectus states no per-artist works cap, so the works count was an inference the organizer never published. (3) eligibility gained the newly minted facet chinese-heritage beside northern-california: the heritage bar had no facet at all, and northern-california alone shows the call to every Northern California artist as if any of them could enter. (4) prose[4] now carries both prices as one ladder - \"three works come to $35, the price the museum's own shop charges, and monca members pay $25 for up to three\" - and the 5pm cutoff the organizer prints twice. MONCA'S OWN CALL PAGE DOES NOT EXIST, AND THAT IS NOW MEASURED RATHER THAN ASSUMED: monca.org/blogs/call-for-artists renders a bare \"Call for Artists\" heading in Chrome with nothing under it, /pages/submissions renders no text at all, neither the articles nor the pages sitemap carries a Fire Goat entry, and the museum's own search for \"fire goat\" returns exactly ONE result - the fee product. url therefore stays on the organizer's calls page, the fallback the url rule names, and the prospectus is one click away under Submit via."
+    },
+    {
+      "title": "Shelter",
+      "org": "View Arts Center",
+      "deadline": "2027-04-09",
+      "fee": "$30 ($25 members)",
+      "category": "exhibition",
+      "description": "A national juried exhibition on the many meanings of shelter — a home, a hideaway, a bird's nest, a refuge or an illusion. Open to artists in all media, two-dimensional and three-dimensional, with up to three works per entry. Selected work hangs in Old Forge, New York.",
+      "url": "https://www.viewarts.org/experience/experiences/shelter/",
+      "instagram": "@viewartscenter",
+      "location": "Old Forge, NY, USA",
+      "prize": "Exhibition",
+      "eligibility": [
+        "united-states"
+      ],
+      "submitVia": "CaFE",
+      "submitUrl": "https://artist.callforentry.org/festivals_unique_info.php?ID=18701",
+      "requirements": "Up to 3 works",
+      "slug": "shelter-view-arts-center",
+      "orgInTitle": false,
+      "resultsDate": "April 16, 2027",
+      "dateAdded": "2026-12-22T00:58:43Z",
+      "summary": "National juried show on the many meanings of shelter, open to all media, with up to three works per entry.",
+      "prose": [
+        "View Arts Center is an arts center in Old Forge, New York, that runs juried national exhibitions alongside regional, solo and member shows. Shelter is its 2027 national juried exhibition.",
+        "The theme is shelter in every sense — a place to call home, a quiet corner to hide away, a roof overhead or a safe haven from the storm. The call invites work that reads it literally, metaphorically, socially, environmentally, architecturally or imaginatively, from cozy cabins and bird nests to housing, displacement and refuge.",
+        "Entry is open to artists working in all media, two-dimensional and three-dimensional alike. Work shown at View Arts Center before is not eligible, and accepted work must be exhibition-ready and professionally presented.",
+        "Entry costs $30, or $25 for View members, and covers up to three works with no additional image fee. Selection is announced April 16, 2027, and the exhibition runs May 21 to July 25, 2027. View takes a 35% commission on sales made during or resulting from the show.",
+        "Entries close April 9, 2027."
+      ],
+      "verifyNote": "ADD 2026-12-22 00:58. 2026-12-22 01:30 editor: KEPT, re-read on both of the organizer's surfaces - viewarts.org/experience/experiences/shelter/ (200, 79,919 B) and CaFE 18701, whose legacy address artist.callforentry.org/festivals_unique_info.php?ID=18701 301-redirects to opportunities.wearecreativewest.org/opportunity/18701/CAFE (200, 99,086 B). Both print the theme verbatim (\"Everybody needs a little shelter. A place to call home, a quiet corner to hide away, a roof over our heads, or a safe haven from the storm\" and the cabins-to-bird-nests list), \"national juried exhibition\", \"Submissions are welcome from all artists working in any type of media\", \"Deadline for submission: April 9, 2027\", \"Notification of acceptance: April 16, 2027\", the May 21 - July 25, 2027 run and \"The commission rate is 65%/35%, 35% to View\". The CaFE record adds \"Location Eligibility Type : National\" (= the united-states facet), \"Entry Fee: View Member : $25\" / \"Non-Members : $30\", Images Min 1 / Max 3, \"A non-refundable entry fee of $25 for Members of View and $30 for Non-Members enables the artist to submit up to THREE (3) individual works/submissions. There will be no additional image fee\", \"Both two-dimensional and three-dimensional works are welcome\", \"Artwork must be exhibition-ready and professionally presented\" and \"Work previously exhibited at View Arts Center is not eligible\". No AI clause on either surface (the AI regex greps 0), so the key stays out. TWO CHANGES. (1) url: the calls index viewarts.org/for-artists/call-for-entry/ -> the call's own page /experience/experiences/shelter/. The index lists three unrelated calls and no terms; the call page carries the theme, every key date and the commission, and it is the shape the kept sibling tracks-and-trails-marks-left-behind already stores (/experience/experiences/tracks/). The detail page's primary button targets url, so this is what a photographer clicks. (2) prose[0] \"its national juried exhibition for the summer of 2027\" -> \"its 2027 national juried exhibition\": View publishes no season for it and the run opens May 21. THE SKIP LIST WAS GREPPED AGAIN AND ITS ONE View Arts Center ENTRY DOES NOT REACH THIS ROW: the 10x10 \"Take Home Today\" skip is scoped to a cash-and-carry sale where \"there is no jury, no award and no curatorial outcome\", and the same entry names Tracks & Trails as the row the house DOES store. This call is juried, selection is announced on a published date, and the entry fee buys three works with no image fee."
     }
   ]
 }
