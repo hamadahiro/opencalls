@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-21T22:04:09Z",
+  "lastUpdated": "2026-12-22T00:01:00Z",
   "calls": [
     {
       "title": "Counter-Memory — January 2027 Open Call",
@@ -106424,6 +106424,152 @@
         "Entry is free. Up to five pieces go in a single PDF, each labeled with its title, medium, dimensions and year, and a high-resolution file is requested for anything selected; one submission per genre per reading period, with a cover letter and a third-person bio of up to 75 words naming the school and year. Simultaneous submissions are encouraged, but only previously unpublished work is considered. The reading period closes on January 31, 2027, and the editors answer within one to three months of that date. Selected work appears in the print issue and on the journal's social channels, contributors with a United States mailing address receive a copy, and the journal takes First North American Serial Rights only — all rights return to the artist after publication. AI-generated and AI-assisted art is refused."
       ],
       "verifyNote": "2026-12-21 22:38 add run: ADDED, restoring a call the 2026-12-05 12:00 add run deferred. That run's recorded restore condition was \"a submissions page on uafs.edu\" after measuring /applause/submit, /applause/submissions and /applause/about as 404; the condition is MET tonight - the page is at the .php path the earlier probe missed: https://uafs.edu/applause/submit.php (Firefox-UA curl -L --http1.1, 200, 70,403 B), titled \"Submit | The Applause Journal\", carrying \"Submit to the Applause Journal\", \"We want to showcase the best undergraduate writers across the country\", the First North American Serial Rights sentence and \"We only accept submissions through our online submission manager.\" Re-probed tonight for the record: /applause/submit 404, /applause/submissions 404, /applause/submissions.php 404, /applause/submit.php 200, /applause/about.php 200 (77,633 B, which the Dec 5 note had as 404 without the suffix) and /applause/ 200 (80,435 B). The journal's own pages also settle the medium question: uafs.edu/applause lists past Art and Photography work by name, among it \"Honey Dew And Other Photographs\" by Ayesha Sultana and \"Tunnel Vision Tendencies And Other Photographs\" by Ellie Wardman, and issue 30's own section is /applause/past-issues/issue-30/art-photography/. Dates, terms and fee were measured on the organizer-authored submission manager the journal's page sends applicants to, https://applause.submittable.com/submit (200, 38,618 B): \"Submissions for the Spring 2027 Issue Are Open / Submit by January 31, 2027!\" and a closing \"Deadline: January 31, 2027\"; \"Undergraduate students currently enrolled at any accredited college or university, including community colleges\" (eligibility student); \"Art and Photography - We welcome work in any medium, including digital art and photography. Submit up to 5 pieces in a single PDF, labeling each with its title, medium, dimensions, and year\" (requirements Up to 5 images); \"We do not accept AI-generated or AI-assisted writing or art\" (ai Not accepted); \"Publication in our print issue and promotion on our social media channels. Contributors within the U.S. will receive a contributor's copy\" (prize Publication); \"We ask for First North American Serial Rights\"; \"We respond within 1-3 months after submissions close on January 31, 2027\" - a relative window, so resultsDate is omitted rather than invented, and the window is given in prose. FEE MEASURED, NOT ASSUMED: the EntryThingy board labels this call \"Paid\", and that is wrong - a regex over the whole submission-manager page finds no currency amount of any kind, and each category header reads a bare \"Ends on\" where Submittable prints the price when one is charged (the same board page shows \"Ends on $3.00\" for Multiplicity, a stored row). Hence fee Free, on the organizer's own surface. Gates run by hand before the write over all 2,867 rows on title+org+slug+url+submitUrl+location+submitVia+prize+category+instagram, every hit printed: applause 0, uafs 0, arkansas-fort smith 0, arkansas–fort smith 0, fort smith 0, spring 2027 issue 1 (jrnl-magazine-winter-spring-2027, deadline 2026-12-14, a different publisher). Skip list grep -inE on applause|uafs|fort smith: 0 lines. Owed queue on applause|uafs: 0 lines. Memory-dir grep on applause: ONE file, project_run_2026_12_05_1200_add.md, opened and read in full - it is the deferral quoted above, not a reject on the merits. Fossil check git ls-files on applause: nothing tracked."
+    },
+    {
+      "title": "Reminiscent '27: A National Juried Exhibition of Impressionistic Works",
+      "org": "d'Art Center",
+      "deadline": "2027-01-24",
+      "fee": "$35 for 3 works, $5 each additional",
+      "category": "exhibition",
+      "description": "d'Art Center's Main Gallery in Norfolk wants 2D or 3D work in any medium in an impressionistic style, catching a moment in light and color rather than a realistic image, shown March 20 to April 17, 2027. Open to artists 18 or over living in the United States, with work made in the last eight years. Awards are $500, $300 and $150.",
+      "url": "https://d-artcenter.org/exhibitions/",
+      "instagram": "@dartcenternfk",
+      "location": "Norfolk, VA, USA",
+      "prize": "$500 award + Exhibition",
+      "eligibility": [
+        "united-states",
+        "18-plus"
+      ],
+      "jury": [
+        "Amanda Bradley, Gallery Director, d'Art Center"
+      ],
+      "juryPeople": [
+        "p02648"
+      ],
+      "submitVia": "CaFE",
+      "submitUrl": "https://artist.callforentry.org/festivals_unique_info.php?ID=18706",
+      "requirements": "3–10 images",
+      "resultsDate": "By February 1, 2027",
+      "ai": null,
+      "slug": "reminiscent-27-dart-center",
+      "orgInTitle": false,
+      "summary": "National all-media show of impressionistic work at Norfolk's d'Art Center; $500 first award.",
+      "dateAdded": "2026-12-21T23:28:21Z",
+      "verifyNote": "2026-12-21 23:50 editor: KEPT, re-measured at source. CaFE 18706 prospectus (Firefox-UA curl with cookie jar, 200, 119,266 B) and the CaFE GraphQL row both title it exactly as stored; \"Call Open: Friday, December 18th, 2026 - Sunday, January 24th 2027\" (GraphQL applicationDeadline 2027-01-25T04:59:59Z = Jan 24 ET, openDate 2026-12-21, originalStatus OPEN), Entry Fee $35 / Media Fee $5 with \"The $35 entry fee covers 3 entries ... Each additional submission over 3 submissions is an additional $5\", Images Min 3 Max 10, Awards \"1st Place: $500.00 2nd Place: $300.00 3rd Place: $150.00\", \"Notifications (by email): By 5pm, Monday, February 1st, 2027\", \"open to all artists, 18 or older, residing in the United States\" and \"produced within the last eight years\", exhibition \"Saturday, March 20th - Saturday, April 17th, 2027\". The organizer's own d-artcenter.org/exhibitions/ carries the call only in the 2027 Exhibition Schedule table (\"Reminiscent: A Juried National Exhibit of Contemporary Impressionism (Main Gallery) ... Open Call for Artists: 12/14/26 - 1/24/27\") with no submit link yet - the CaFE prospectus is the dated surface and the stored title is CaFE's. JURY: \"Juried exhibits at d'Art Center are curated by both Gallery Director Amanda Bradley and the exhibit's selected Juror ... Our juror for Reminiscent is TBA\" - Amanda Bradley stands, the award juror is unnamed and no placeholder was written. No AI clause on either surface (photograph and AI both read 0 on the prospectus), so ai stays null. Dup gates re-run over all 2,874 rows on the identity fields: d-artcenter 10 (8 stored siblings + tonight's 2), reminiscent 1, 18706 1, impressionis 1. Skip list and owed queue grepped on the org and title tokens: no entry against this call."
+    },
+    {
+      "title": "WORD of Art '27: A National Exhibition of Artworks that Incorporate Words",
+      "org": "d'Art Center",
+      "deadline": "2027-01-24",
+      "fee": "$30 for 3 works, $5 each additional",
+      "category": "exhibition",
+      "description": "The Vault, a 132-square-foot former bank vault inside d'Art Center in Norfolk, wants conceptual work in any medium where the written word is integral and the focus shifts from aesthetics to what is said. Open to artists 18 or over living in the United States, with the show running March 20 to April 17, 2027. Best in Show takes $300.",
+      "url": "https://d-artcenter.org/exhibitions/",
+      "instagram": "@dartcenternfk",
+      "location": "Norfolk, VA, USA",
+      "prize": "$300 award + Exhibition",
+      "eligibility": [
+        "united-states",
+        "18-plus"
+      ],
+      "jury": [
+        "Amanda Bradley, Gallery Director, d'Art Center",
+        "Panel of d'Art Center artists and staff"
+      ],
+      "juryPeople": [
+        "p02648",
+        "not-person"
+      ],
+      "submitVia": "CaFE",
+      "submitUrl": "https://artist.callforentry.org/festivals_unique_info.php?ID=18705",
+      "requirements": "3–10 images",
+      "resultsDate": "By February 1, 2027",
+      "ai": null,
+      "slug": "word-of-art-27-dart-center",
+      "orgInTitle": false,
+      "summary": "National show of work that makes the written word integral, in d'Art Center's historic bank vault in Norfolk.",
+      "dateAdded": "2026-12-21T23:28:21Z",
+      "verifyNote": "2026-12-21 23:50 editor: KEPT, re-measured at source. CaFE 18705 prospectus (200, 115,444 B) and the GraphQL row title it exactly as stored; same window as its Main Gallery sibling (\"Call Open: Friday, December 18th, 2026 - Sunday, January 24th, 2027\"; applicationDeadline 2027-01-25T04:59:59Z, openDate 2026-12-21), Entry Fee $30 / Media Fee $5 with the same \"covers 3 entries ... an additional $5\" note, Images Min 3 Max 10, \"Awards Best in Show - $300\", \"Notifications (by email): By 5pm, Monday, February 1st, 2027\", eligibility \"open to all artists, 18 or older, residing in the United States\", exhibition \"Saturday, March 20th - Saturday, April 17, 2027\". Venue measured: \"This exhibition will take place in our smaller exhibition space, The Vault ... a historical bank vault within The Center\", and the org page gives its size as one hundred and thirty two square feet. JURY measured, both strings: \"This is a juried exhibition, and it will be curated by d'Art's Gallery Director, Amanda Bradley. Award winners will be selected by a panel of d'Art Center's professional artists and staff members\" - the second entry is the organizer's own sentence, not a process claim of ours, and is stored not-person. No AI clause on the prospectus (0 hits), so ai stays null. The organizer's reception line names Portrayed as the Main Gallery partner while Reminiscent's names WORD of Art; that is the organizer's own copy error and nothing of it is stored."
+    },
+    {
+      "title": "Too Much!",
+      "org": "Art Center Sarasota",
+      "deadline": "2027-04-18",
+      "fee": "$40 for 1 work, $65 for 3 ($30–$45 members, $10–$35 students)",
+      "category": "exhibition",
+      "description": "Art Center Sarasota's Atrium Gallery asks for work that goes all in on abundance — accumulation, repetition, intricate detail, bold color or layered imagery. All media are welcome, photography among them, and work made with generative AI is not eligible. Entry is $40 for one work or $65 for three, less for members and students.",
+      "url": "https://www.artsarasota.org/onview/",
+      "instagram": "@artcentersarasota",
+      "location": "Sarasota, FL, USA",
+      "prize": "$500 award + Exhibition",
+      "eligibility": [],
+      "jury": [
+        "Ola Wlusek, Curator of Modern and Contemporary Art, The Ringling"
+      ],
+      "juryPeople": [
+        "p01120"
+      ],
+      "submitVia": "Submittable",
+      "submitUrl": "https://artcentersarasota.submittable.com/submit/377276/too-much",
+      "requirements": "Up to 3 works",
+      "resultsDate": "April 28, 2027",
+      "ai": "Not accepted",
+      "slug": "too-much-art-center-sarasota",
+      "orgInTitle": false,
+      "summary": "Art Center Sarasota's juried show on abundance and excess — photography accepted, $500 top award, on view from May 20, 2027.",
+      "dateAdded": "2026-12-21T23:33:32Z",
+      "verifyNote": "2026-12-21 23:50 editor: KEPT, re-measured on both organizer surfaces. artsarasota.org/onview/ (200, 375,733 B) lists \"Juried Show | Too Much!\" with \"Online Submission Deadline: Sunday, April 18, 2027\" and its own schedule block \"May 20-July 31, 2027 / Gallery 4 - Juried Show: Too Much!\"; the same page's Juried Exhibitions section is where the Atrium Gallery wording in the description comes from (\"Our juried exhibitions showcase local and regional artists in our Atrium Gallery\") - Gallery 4 and the Atrium Gallery are the organizer's two names for the same space. The Submittable page 377276 (200, 38,057 B) gives the fee ladder stored verbatim in range form (one piece $30 members / $40 non-members, three pieces $45 / $65, students $10-$35), \"Artwork created using generative AI tools is not eligible for submission\" (ai Not accepted), \"Submissions are welcome in all media including painting, drawing, photography...\", awards \"1st Place: $500 2nd Place: $300 3rd Place: $200\" plus 2 merit and 4 honorable mentions, \"Notification of Acceptance ... no later than Wednesday, April 28\" (resultsDate), and \"Exhibition Dates: Thursday, May 20 - Saturday, July 31, 2027\". JURY: the call page's own \"Meet the Juror, Ola Wlusek\" bio names her as Curator of Modern and Contemporary Art at The Ringling AND ties her to her other stored call - \"Ola is also co-curator of the regional triennial Skyway: A Contemporary Collaboration\" - which is the evidence row jury-link.js wrote for p01120."
+    },
+    {
+      "title": "Open Show #52: Dusk Till Dawn",
+      "org": "Pasadena Photography Arts",
+      "deadline": "2027-01-15",
+      "fee": "Free",
+      "category": "exhibition",
+      "description": "Pasadena Photography Arts asks fine art photographers for the hours between the last light of day and the first light of morning, read literally or as metaphor. Selected artists present a 10 to 20 image project as a slideshow on Zoom on February 9, 2027, and the recording stays on the organizer's YouTube channel. Entry is free.",
+      "url": "https://www.pasadenaphotographyarts.org/submit-to-open-show",
+      "instagram": "@pasadenaphotoarts",
+      "location": "Online",
+      "prize": "Online exhibition",
+      "eligibility": [],
+      "submitVia": "Google Forms",
+      "submitUrl": "https://docs.google.com/forms/d/e/1FAIpQLSddo4MVliQzM0iQgGD_2onKpyEWzbYJkNvbLsTML1Ag-cYw5w/viewform",
+      "requirements": "10–20 images",
+      "slug": "open-show-52-dusk-till-dawn-pasadena-photography-arts",
+      "orgInTitle": false,
+      "summary": "Free virtual open show from Pasadena Photography Arts: selected photographers present a night-themed project to a live online audience.",
+      "dateAdded": "2026-12-21T23:35:15Z",
+      "verifyNote": "2026-12-21 23:50 editor: KEPT, re-measured on pasadenaphotographyarts.org/submit-to-open-show (200, 165,320 B): \"SUBMISSION DEADLINE : Friday, January 15, 2027, 11:55pm (Pacific Time)\", \"VIRTUAL OPEN SHOW EVENT: Tuesday, February 9, 2027 at 5:30 PM PT on ZOOM\", \"Please submit 10-20 images on a single narrative topic or visual theme\", \"Selected artists will present their work via digital slideshow format ... The event recording will then be posted on Youtube and linked to our website\", and the theme text the description paraphrases (\"What happens between the last light of day and the first light of morning?\" / \"We welcome literal and metaphorical interpretations\"). The stored submitUrl is the page's own APPLICATION button href (the same Google Forms viewform id, minus its usp=dialog query). FEE: no amount anywhere on the call page, and the organizer's own /open-show-terms-of-submission (200, 134,641 B) prices nothing either - five terms clauses on copyright, promotion, future inclusion, partners and indemnification - so Free is measured, not assumed. No AI clause on either page, so no ai key. One condition worth knowing and not stored as a field: \"You will only be selected if you can 100% attend the virtual event.\""
+    },
+    {
+      "title": "FOTO Bali Festival 2027: Seen/Unseen",
+      "org": "FOTO Bali Festival",
+      "deadline": "2027-01-24",
+      "fee": "Free",
+      "category": "exhibition",
+      "description": "The third FOTO Bali Festival asks lens-based artists for projects on Seen/Unseen, drawn from the Balinese Sekala/Niskala — the dialectic between the physical and the spiritual. Selected work is exhibited at Nuanu Creative City from June 4 to July 11, 2027; the organizer covers production and installation, and pays no artist fee or prize money.",
+      "url": "https://www.fotobalifestival.com/opencall",
+      "instagram": "@fotobalifestival",
+      "location": "Bali, Indonesia",
+      "prize": "Exhibition",
+      "eligibility": [],
+      "submitVia": "Official website",
+      "requirements": "5–20 images",
+      "resultsDate": "Early March 2027",
+      "ai": "AI editing OK, fully generated not accepted",
+      "slug": "foto-bali-festival-2027-seen-unseen",
+      "orgInTitle": true,
+      "summary": "International open call from Bali's FOTO Bali Festival on Seen/Unseen; free to enter, selected work exhibited at Nuanu Creative City.",
+      "dateAdded": "2026-12-21T23:39:16Z",
+      "jury": [
+        "Sidhi Vhisatya, Co-curator, FOTO Bali Festival",
+        "Veejay Villafranca, Co-curator, FOTO Bali Festival"
+      ],
+      "juryPeople": [
+        "p03886",
+        "p03887"
+      ],
+      "verifyNote": "ADD 2026-12-21 23:39. Verified on fotobalifestival.com/opencall (200): open call 15 December 2026 - 24 January 2027, 23:59 Bali time; free; 5-20 images for still work; selected work exhibited at Nuanu Creative City, Tabanan, 4 June - 11 July 2027 with production and installation covered and no artist fee; selection by co-curators Sidhi Vhisatya and Veejay Villafranca; artists announced early March 2027. NO submitUrl STORED: the page's own Apply Now button points at a Google Forms /edit address (docs.google.com/forms/d/1k62QVQmiXkfDy2QP3JX23BHYaQ9gkAyXLVVz7hpz574/edit), an editor link, not a viewform - do not publish it. AI clause: image alteration allowed, AI restricted to complementing lens-based practice and not to generating new images. 2026-12-21 23:55 editor: KEPT, every figure re-measured on fotobalifestival.com/opencall (200, 1,782,171 B): open call \"from 15th of December 2026 until 24th of January 2027\" and FAQ \"before 24 January 2027, 23:59 WITA (UTC+8)\"; \"Submissions are free of charge\" and \"No. The FOTO Bali Festival 2027 Open Call is free to enter\"; \"a minimum of 5 images and maximum of 20 images\"; \"Selected artists announced early March 2027\"; the AI clause in full (\"AI-generated images are not eligible as photographic submissions. AI-assisted editing is permitted, provided it does not add elements or content that were not present in the original capture\"); \"The third edition of FOTO Bali Festival will take place from 4 June to 11 July 2027 at Nuanu Creative City, Tabanan, Bali, Indonesia\"; and the co-curators by name in the FAQ (\"FOTO Bali Festival 2027 is co-curated by Sidhi Vhisatya and Veejay Villafranca\"). The only Google Forms href on the page is still the /edit editor address, so no submitUrl. DESCRIPTION CHANGED on the reader pass: \"with production and installation paid by the organizer and no artist fee\" read, beside an \"Entry fee Free\" row, as if it were about the entry fee; the organizer's sentence is \"no monetary prizes or fees will be awarded. However, production cost and installation will be covered by the organizer\", so the clause now reads \"the organizer covers production and installation, and pays no artist fee or prize money\"."
     }
   ]
 }
