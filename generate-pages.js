@@ -1610,7 +1610,7 @@ const eligibilityGroups = {
   'membership-required': { short: 'Membership required', title: 'Membership Required', desc: 'Open calls restricted to members or subscribers of the organizing body.' },
   'puerto-rico': { short: 'Puerto Rico', title: 'Puerto Rico Focus', desc: 'Open calls for projects related to Puerto Rico and its diaspora.' },
   'asian-american': { short: 'Asian American', title: 'Asian American Focus', desc: 'Open calls for projects exploring Asian American identity and experience.' },
-  'south-asian': { short: 'South Asian', title: 'South Asian Focus', desc: 'Open calls for projects related to South Asian art and culture.' },
+  'south-asian': { short: 'South Asian', title: 'South Asian Focus', desc: 'Open calls for South Asian artists or projects connected to South Asia.' },
   'african-diaspora': { short: 'African diaspora', title: 'African Diaspora Focus', desc: 'Open calls for projects by or about African and diaspora artists.' },
   'black': { short: 'Black artists', title: 'Open Calls for Black Artists', desc: 'Open calls for Black photographers and visual artists.' },
   'neurodivergent-disabled': { short: 'Neurodivergent & disabled', title: 'Open Calls for Neurodivergent & Disabled Artists', desc: 'Open calls for neurodivergent, disabled and chronically ill photographers and visual artists.' },
