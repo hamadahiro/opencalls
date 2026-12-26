@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-26T00:10:13.000Z",
+  "lastUpdated": "2026-12-26T20:18:59.225Z",
   "calls": [
     {
       "title": "Counter-Memory — January 2027 Open Call",
@@ -110150,6 +110150,194 @@
         "A volunteer staff reads every submission before final decisions, so a reply can take a month or two past the close. The journal asks for first American serial rights and returns everything else, pays contributors in two copies of the print journal, and publishes in print and online in May. Submissions close on December 31, 2026."
       ],
       "verifyNote": "Verified 2026-12-26 on the organizer's own surfaces: the-ear.org (home and About) establishes the journal, its 1982 history, the community-college base in Orange County and that it reads work from the campus and from national and international artists; the Linda Purdy Memorial Prize page ties the journal to Irvine Valley College. The Ear's own Submittable manager (linked from the-ear.org, read in Chrome) carries the reading period 'open on September 1st and close on December 31st', the live 'Photography Issue 30' category ending Fri, Jan 1, 2027 8:00 AM (= December 31 midnight Pacific), the per-genre caps (Photography up to 5) and the full photography guidelines: 300 DPI, no bio or cover letter, no identifying information, blind review, previously unpublished only, 'The Ear does not accept A.I. generated work', first American serial rights with all others reverting, and payment of two copies of the print journal. Fee read as Free from the bare Submit button on every category (Submittable prints the amount on paid categories) and from the About page, which asks for donations rather than fees. The ivc.edu/ear submission page is a stale surface - it carries no deadline and says artistic guidelines are still being developed - so nothing was taken from it. Dup probes read 0 on title/org/url/slug for 'the ear', 'irvine valley' and 'ivc.edu'; skip-list grep re-run this pass returned 0."
+    },
+    {
+      "title": "Project Launch Grant 2027",
+      "org": "CENTER",
+      "deadline": "2027-03-15",
+      "fee": "$45 ($35 members)",
+      "category": "grant",
+      "description": "CENTER's flagship grant gives $5,000 to a complete or nearly completed documentary or fine art series, with a group exhibition in Santa Fe, admission to the Review Santa Fe symposium and publication in LENSCRATCH. Open to lens-based artists worldwide, though those represented by a major international photographic agency may not apply.",
+      "summary": "A $5,000 grant for a finished documentary or art series, with a Santa Fe exhibition, portfolio reviews and publication in LENSCRATCH.",
+      "url": "https://centersantafe.org/launchgrant",
+      "instagram": "@centersantafe",
+      "location": "Santa Fe, NM, USA",
+      "prize": "$5,000 grant + Exhibition + Publication",
+      "submitVia": "Official website",
+      "submitUrl": "https://awards.visitcenter.org/awards-entry-form/",
+      "requirements": "15-20 images and a project statement of up to 400 words",
+      "resultsDate": "May 2027",
+      "jury": [
+        "Lucy Gallun, Curator, Department of Photography, The Museum of Modern Art"
+      ],
+      "ai": "AI editing OK, fully generated not accepted",
+      "slug": "project-launch-grant-2027-center",
+      "orgInTitle": false,
+      "dateAdded": "2026-12-26T20:12:51Z",
+      "eligibility": [],
+      "prose": [
+        "The Project Launch Grant supports a complete or nearly completed documentary project or fine art series, and the package runs well past the money: $5,000, a group exhibition at CENTER, participation in the Review Santa Fe symposium, publication in LENSCRATCH, and a place in the program guide and in CENTER's online gallery and archive. The juror is looking for cohesive, compelling bodies of work \"that are ready for international recognition and support\", and all submitted work is seen by the category juror rather than pre-screened. Entry costs $45, or $35 for CENTER members, until the early discount closes on February 1, 2027, after which each category rises by $10. Fee waivers are granted case by case to anyone who cannot afford the entry, on a request form that closes February 19, 2027. The same project may be entered in more than one CENTER category, and previous cash award and grant winners may enter again but cannot win for up to three years."
+      ],
+      "juryPeople": [
+        "p00682"
+      ],
+      "verifyNote": "ADD 2026-12-26 20:00 run. Discovered on the photocallsforentry Instagram grid (PROJECT LAUNCH GRANT / NOW OPEN tile), then read only on CENTER own surfaces, all Firefox-UA --http1.1 curl at HTTP 200: centersantafe.org/launchgrant (the grant own page), centersantafe.org/callsforentry, centersantafe.org/callsforentryfaqs and the entry form at awards.visitcenter.org/awards-entry-form/. DEADLINE: /callsforentry prints \"upload your application before the final submission deadline of March 15, 2027at 11:59 PM MT\" and the FAQ page prints \"FINAL SUBMISSION DEADLINE - March 15, 2027 - 11:59 PM MT\". FEE: /callsforentry hedges (\"entry fees start at $35 for most categories. After Feb 1 - rates increase by $10 per category\"), so the figure was taken from the entry form, which prices this category exactly: \"$5,000 Project Launch Grant ... Early bird: $35 member / $45 non-member\". The stored fee is the current non-member early-bird price with the member rate in brackets; the February 1 step-up is in prose, not in the fee field. EARLY DISCOUNT and WAIVER dates from the FAQ page: \"EARLY DISCOUNT DEADLINE - February 1, 2027\" and \"you must fill out the Submission Fee Waiver Request Form before the deadline February 19, 2027\". RESULTS: FAQ prints \"ANNOUNCEMENTS - May 2027\". PACKAGE: /launchgrant prints \"$5,000 USD, Group Exhibition at CENTER, Review Santa Fe participation, Publication in LENSCRATCH, Inclusion in Program Guide, Inclusion in the Online Gallery & Archive\". REQUIREMENTS from /callsforentry: \"SUBMIT - 15-20 images and a Project Statement limited to 400 words\". ELIGIBILITY from the FAQ: \"CENTER accepts submissions from photographers and lens-based artists around the world\" and \"Photographers represented by a major international photographic agency are not eligible to apply the Project Development Grant and Project Launch Grant\"; also \"Previous CENTER cash award/grant winners may enter but are ineligible to win again for up to 3 years\" and \"Applicants may submit multiple projects within the same category as well as the same project to multiple categories\". AI from the FAQ: \"Submissions may not include AI-generated imagery; digital post-processing is permitted\". MEMBERSHIP IS A DISCOUNT, NOT A BAR - the entry form offers \"Non-member or expired membership (not buying one)\" as a valid route - so no membership-required tag and no additionalFees item. JURY: /launchgrant heads \"2027 Juror - Lucy Gallun - Curator, Department of Photography, The Museum of Modern Art\" with her own bio, \"Lucy Gallun is Curator in the Department of Photography at The Museum of Modern Art, New York\"; /callsforentry prints the fuller departmental name (\"The Robert B. Menschel Department of Photography\") and the entry form says \"Juror: Lucy Gallun. Full title and affiliation to be announced\" - the grant own page is followed and one value is stored. Linked to p00682 (Photography Network, \"Curator of Photography, MoMA\"): same organisation and the same curatorial role on both calls, tied by the CENTER juror bio naming MoMA, not by the name alone. DUP: probed \"visitcenter\" 0, \"center santa fe\" 0, \"launch grant\" 0, \"project launch\" 0, \"santa fe\" 15 hits printed (the only CENTER row is of-element-and-image-center, a members-only alternative-process exhibition closing 2027-01-03, a different programme); that row own verifyNote records the annual awards as owed and \"opening January 2027\". SKIP LIST grepped for centersantafe, visitcenter and CENTER: no entry."
+    },
+    {
+      "title": "Me&Eve Award 2027",
+      "org": "CENTER",
+      "deadline": "2027-03-15",
+      "fee": "$45 ($35 members)",
+      "url": "https://centersantafe.org/meandeve",
+      "instagram": "@centersantafe",
+      "location": "Santa Fe, NM, USA",
+      "submitVia": "Official website",
+      "submitUrl": "https://awards.visitcenter.org/awards-entry-form/",
+      "resultsDate": "May 2027",
+      "jury": [
+        "Fiona Rogers, V&A Parasol Foundation Curator of Women in Photography"
+      ],
+      "ai": "AI editing OK, fully generated not accepted",
+      "orgInTitle": false,
+      "dateAdded": "2026-12-26T20:15:14Z",
+      "category": "grant",
+      "description": "CENTER's Me&Eve Award gives $2,000 to a female-identifying photographer aged 50 or over, together with a group exhibition at CENTER in Santa Fe, admission to the Review Santa Fe symposium and publication in LENSCRATCH. Work may have been made at any time, and all photographic processes are accepted.",
+      "summary": "A $2,000 award for a female-identifying photographer 50 or over, with a Santa Fe exhibition and publication in LENSCRATCH.",
+      "prize": "$2,000 award + Exhibition + Publication",
+      "eligibility": [
+        "women",
+        "50-plus"
+      ],
+      "requirements": "15-20 images and a project statement of up to 400 words",
+      "slug": "me-and-eve-award-2027-center",
+      "prose": [
+        "The Me&Eve Award supports a female-identifying photographer aged 50 or over with $2,000, a group exhibition at CENTER, participation in the Review Santa Fe symposium and publication in LENSCRATCH. Work may have been made at any time, no resume or CV is read, and all submitted work is seen by the category juror rather than pre-screened. Entry costs $45, or $35 for CENTER members, until the early discount closes on February 1, 2027, after which each category rises by $10. Fee waivers are granted case by case to anyone who cannot afford the entry, on a request form that closes February 19, 2027. The same project may be entered in more than one CENTER category, and previous cash award and grant winners may enter again but cannot win for up to three years."
+      ],
+      "juryPeople": [
+        "p03987"
+      ],
+      "verifyNote": "ADD 2026-12-26 20:00 run. Discovered on the photocallsforentry Instagram grid, then verified on CENTER own pages. Read only on CENTER own surfaces, all Firefox-UA --http1.1 curl at HTTP 200: centersantafe.org/callsforentry, centersantafe.org/callsforentryfaqs and the entry form at awards.visitcenter.org/awards-entry-form/. DEADLINE: /callsforentry prints \"upload your application before the final submission deadline of March 15, 2027at 11:59 PM MT\"; the FAQ prints \"FINAL SUBMISSION DEADLINE - March 15, 2027 - 11:59 PM MT\", \"EARLY DISCOUNT DEADLINE - February 1, 2027\", \"ANNOUNCEMENTS - May 2027\" and the waiver deadline \"February 19, 2027\". FEE: /callsforentry only hedges (\"entry fees start at $35 for most categories. After Feb 1 - rates increase by $10 per category\"), so the figure comes from the entry form, which prices this category exactly. AI from the FAQ: \"Submissions may not include AI-generated imagery; digital post-processing is permitted\". ELIGIBILITY from the FAQ: \"CENTER accepts submissions from photographers and lens-based artists around the world\", \"Work can have been made at any time\", \"Work derived from all photographic processes is accepted\". MEMBERSHIP IS A DISCOUNT, NOT A BAR - the entry form offers \"Non-member or expired membership (not buying one)\" - so no membership-required tag and no additionalFees item for it. Sibling row added the same run: project-launch-grant-2027-center. THIS CATEGORY on the entry form: \"$2,000 Me&Eve Award - Supports a female-identifying photographer age 50 or older. The package includes $2,000, an exhibition at CENTER, Review Santa Fe, publication in LENSCRATCH, and more. Early bird: $35 member / $45 non-member\"; the FAQ adds \"The Me&Eve Award accepts submissions from women and female-identifying photographers, who are 50 years of age and over\", and /callsforentry gives the requirement, \"SUBMIT - 15-20 images and a Project Statement limited to 400 words\". JURY - EDITOR 2026-12-26 20:22, THE ADD HAD LEFT IT OUT AND THAT WAS WRONG: the award own page centersantafe.org/meandeve heads \"Fiona Rogers, V&A Parasol Foundation Curator of Women in Photography\" under \"2027 Juror\" and carries her bio (the V&A curatorial programme at the Victoria and Albert Museum in London, founder of Firecracker), and /callsforentry prints the same name and title as \"2027 JUROR\". The entry form \"Juror to be announced\" is the lagging surface, not a second value: that same form still sells its all-inclusive package as \"the Personal, Socially Engaged, and Environmental Awards\" - the 2026 category set, with no Analog Award - and writes \"Juror: Lucy Gallun. Full title and affiliation to be announced\" where both call pages give her title in full. Stored as the two call pages print it; p03987 added. url moved from /callsforentry to /meandeve, the \"Learn more\" target, which is also the page carrying the $2,000 and the \"Group Exhibition at CENTER\" this row publishes. ELIGIBILITY: minted 50-plus this run (shared.js label map, generate-pages.js eligibilityGroups and eligibilityOrder \"Who can apply\"); the short chip \"50+\" fits so no override entry was needed. DUP: probed \"me&eve\", \"me and eve\", \"meeve\", \"eve award\", \"visitcenter\", \"center santa fe\" - 0 rows each; the only CENTER row is of-element-and-image-center, a members-only alternative-process exhibition closing 2027-01-03. SKIP LIST grepped for centersantafe, visitcenter and CENTER: no entry."
+    },
+    {
+      "title": "Analog Award 2027",
+      "org": "CENTER",
+      "deadline": "2027-03-15",
+      "fee": "$45 ($35 members)",
+      "url": "https://centersantafe.org/centerawards",
+      "instagram": "@centersantafe",
+      "location": "Santa Fe, NM, USA",
+      "submitVia": "Official website",
+      "submitUrl": "https://awards.visitcenter.org/awards-entry-form/",
+      "resultsDate": "May 2027",
+      "ai": "AI editing OK, fully generated not accepted",
+      "orgInTitle": false,
+      "dateAdded": "2026-12-26T20:15:14Z",
+      "category": "exhibition",
+      "description": "New this year, CENTER's Analog Award recognizes work made with historic, handmade or alternative photographic processes, from cyanotype and wet plate collodion to platinum/palladium and daguerreotype. The package includes a group exhibition at CENTER in Santa Fe, admission to the Review Santa Fe symposium and publication in LENSCRATCH.",
+      "summary": "A new CENTER award for historic, handmade and alternative processes, with a Santa Fe exhibition and publication in LENSCRATCH.",
+      "prize": "Exhibition + Publication",
+      "additionalFees": "$5 each additional image",
+      "eligibility": [
+        "alternative-process"
+      ],
+      "requirements": "Up to 6 images and a project statement of up to 400 words",
+      "slug": "analog-award-2027-center",
+      "prose": [
+        "New for 2027, the Analog Award recognizes work made with historic, handmade or alternative photographic processes, and the package is a group exhibition at CENTER, participation in the Review Santa Fe symposium and publication in LENSCRATCH. Digital negatives are allowed for contact printing, but the final piece must be a handmade physical print. The processes CENTER names run from cyanotype, anthotype and wet plate collodion through gum bichromate, oil print, salted paper, albumen, platinum/palladium, kallitype, Van Dyke brown, daguerreotype and carbon and gelatin silver prints, as well as handmade works incorporating any of them; CENTER does not close the list. Entry costs $45, or $35 for CENTER members, until the early discount closes on February 1, 2027, after which each category rises by $10. Up to six images are included and each additional image is $5, to a maximum of 20. Fee waivers are granted case by case to anyone who cannot afford the entry, on a request form that closes February 19, 2027."
+      ],
+      "verifyNote": "ADD 2026-12-26 20:00 run. Discovered on the photocallsforentry Instagram grid, then verified on CENTER own pages. Read only on CENTER own surfaces, all Firefox-UA --http1.1 curl at HTTP 200: centersantafe.org/callsforentry, centersantafe.org/callsforentryfaqs and the entry form at awards.visitcenter.org/awards-entry-form/. DEADLINE: /callsforentry prints \"upload your application before the final submission deadline of March 15, 2027at 11:59 PM MT\"; the FAQ prints \"FINAL SUBMISSION DEADLINE - March 15, 2027 - 11:59 PM MT\", \"EARLY DISCOUNT DEADLINE - February 1, 2027\", \"ANNOUNCEMENTS - May 2027\" and the waiver deadline \"February 19, 2027\". FEE: /callsforentry only hedges (\"entry fees start at $35 for most categories. After Feb 1 - rates increase by $10 per category\"), so the figure comes from the entry form, which prices this category exactly. AI from the FAQ: \"Submissions may not include AI-generated imagery; digital post-processing is permitted\". ELIGIBILITY from the FAQ: \"CENTER accepts submissions from photographers and lens-based artists around the world\", \"Work can have been made at any time\", \"Work derived from all photographic processes is accepted\". MEMBERSHIP IS A DISCOUNT, NOT A BAR - the entry form offers \"Non-member or expired membership (not buying one)\" - so no membership-required tag and no additionalFees item for it. Sibling row added the same run: project-launch-grant-2027-center. THIS CATEGORY on the entry form: \"The Analog Award - Recognizes work made with historic, handmade, or alternative photographic processes. Digital negatives are permitted for contact printing. Eligible processes include cyanotype, anthotype, wet plate collodion (tintype, ambrotype, glass negative), gum bichromate, oil print, salted paper, albumen, platinum/palladium, kallitype, Van Dyke brown, daguerreotype, carbon print, gelatin silver print, and handmade works incorporating any of these. Jurors to be announced. Early bird: $35 member / $45 non-member\"; /callsforentry heads it \"NEW! ANALOG AWARD\" with the package \"Exhibition at CENTER, Admission to Review Santa Fe, Publication with LENSCRATCH + more\", \"2027 JUROR - TBA\" and \"SUBMIT - Up to 6 images, singular or from a series, and a Project Statement limited to 400 words\". JURY LEFT OUT: both surfaces say the juror is to be announced. additionalFees from the entry form, \"Up to 6 images are included. Each additional image is $5, up to 20 total\". NOTE A STALE SIBLING SURFACE, NOT PUBLISHED: the FAQ page lists the 2027 categories as \"Project Launch Grant, Project Development Grant, Me&Eve Award, The CENTER Awards: Personal + Social + Environmental, Blue Earth Fiscal Sponsorship, and the Review Santa Fe Photo Symposium\" and does not mention the Analog Award, while /callsforentry marks it NEW and the live entry form sells it with its own fee and image counter - the two surfaces that take money are followed. EDITOR 2026-12-26 20:22: url moved from /callsforentry to the award own page /centerawards, the \"Learn more\" target, which carries a clause the add prose had dropped - \"Digital negatives are permitted for contact printing, but the final piece must be a handmade physical print\" - now in prose, together with the open end of CENTER own list (\"and other not mentioned above\"). JURY STILL OUT: \"TBA\" on /callsforentry, on /centerawards and on the entry form. DUP: probed \"analog award\" (1 hit, Analog Hub), \"centersantafe\" (1: of-element-and-image-center), \"visitcenter\", \"center santa fe\" - 0; \"analog\" hits are Analog Forever Magazine rows, a different organizer. SKIP LIST grepped for centersantafe, visitcenter and CENTER: no entry."
+    },
+    {
+      "title": "Project Development Grant 2027",
+      "org": "CENTER",
+      "deadline": "2027-03-15",
+      "fee": "$45 ($35 members)",
+      "category": "grant",
+      "description": "CENTER's development grant gives $5,000 to an art series or documentary work in progress, with a group exhibition at CENTER in Santa Fe, admission to the Review Santa Fe symposium and publication in LENSCRATCH. Open to lens-based artists worldwide, though those represented by a major international photographic agency may not apply.",
+      "summary": "A $5,000 grant for a documentary or art project still in progress, with a Santa Fe exhibition and publication in LENSCRATCH.",
+      "url": "https://centersantafe.org/developmentgrant",
+      "instagram": "@centersantafe",
+      "location": "Santa Fe, NM, USA",
+      "prize": "$5,000 grant + Exhibition + Publication",
+      "eligibility": [],
+      "submitVia": "Official website",
+      "submitUrl": "https://awards.visitcenter.org/awards-entry-form/",
+      "requirements": "7-10 images and a project statement of up to 400 words",
+      "resultsDate": "May 2027",
+      "ai": "AI editing OK, fully generated not accepted",
+      "slug": "project-development-grant-2027-center",
+      "orgInTitle": false,
+      "dateAdded": "2026-12-26T20:16:11Z",
+      "prose": [
+        "The Project Development Grant funds a fine art, reportage or documentary work still in progress, with $5,000, an exhibition at CENTER, participation in the Review Santa Fe symposium, access to the professional development seminars and publication in LENSCRATCH. The application asks for 7–10 images rather than the 15–20 the companion Project Launch Grant wants, and all submitted work is seen by the category juror rather than pre-screened. Entry costs $45, or $35 for CENTER members, until the early discount closes on February 1, 2027, after which each category rises by $10. Fee waivers are granted case by case to anyone who cannot afford the entry, on a request form that closes February 19, 2027. The same project may be entered in more than one CENTER category, and previous cash award and grant winners may enter again but cannot win for up to three years."
+      ],
+      "verifyNote": "ADD 2026-12-26 20:00 run. Discovered on the photocallsforentry Instagram grid, then read only on CENTER own surfaces, all Firefox-UA --http1.1 curl at HTTP 200: centersantafe.org/callsforentry, centersantafe.org/callsforentryfaqs and the entry form at awards.visitcenter.org/awards-entry-form/. DEADLINE: /callsforentry prints \"upload your application before the final submission deadline of March 15, 2027at 11:59 PM MT\"; the FAQ prints \"FINAL SUBMISSION DEADLINE - March 15, 2027 - 11:59 PM MT\", \"EARLY DISCOUNT DEADLINE - February 1, 2027\", \"ANNOUNCEMENTS - May 2027\" and the waiver deadline \"February 19, 2027\". FEE: /callsforentry only hedges (\"entry fees start at $35 for most categories. After Feb 1 - rates increase by $10 per category\"), so the figure comes from the entry form, which prices this category exactly: \"$5,000 Project Development Grant ... Early bird: $35 member / $45 non-member\". PACKAGE from /callsforentry: \"The Project Development Grant provides funding to a fine art, reportage or documentary work-in-progress\", \"PACKAGE - $5,000 USD, admission to Review Santa Fe, access to Professional Development Seminars, Publication with LENSCRATCH + more\"; the entry form adds \"an exhibition at CENTER\". REQUIREMENTS from /callsforentry: \"SUBMIT - 7-10 images and a Project Statement limited to 400 words\" - a different image count from the Project Launch Grant 15-20, checked against that sibling row before writing. ELIGIBILITY from the FAQ: worldwide, all photographic processes, work made at any time; the one bar is \"Photographers represented by a major international photographic agency are not eligible to apply the Project Development Grant and Project Launch Grant\", which has no slug in the vocabulary, so eligibility is []. AI from the FAQ: \"Submissions may not include AI-generated imagery; digital post-processing is permitted\". MEMBERSHIP IS A DISCOUNT, NOT A BAR. JURY LEFT OUT: both /callsforentry (\"2027 JUROR - TBA\") and the entry form (\"Juror to be announced\") say so; grepped the quoted bytes for juror/jury/judge/panel myself. DUP: probed \"development grant\", \"visitcenter\", \"center santa fe\", \"project launch\" - 0 CENTER award rows before this run; siblings added the same run are project-launch-grant-2027-center, me-and-eve-award-2027-center and analog-award-2027-center. SKIP LIST grepped for centersantafe, visitcenter and CENTER: no entry."
+    },
+    {
+      "title": "Environmental Award 2027",
+      "org": "CENTER",
+      "deadline": "2027-03-15",
+      "fee": "$45 ($35 members)",
+      "category": "exhibition",
+      "url": "https://centersantafe.org/centerawards",
+      "instagram": "@centersantafe",
+      "location": "Santa Fe, NM, USA",
+      "prize": "Exhibition + Publication",
+      "additionalFees": "$5 each additional image",
+      "eligibility": [],
+      "submitVia": "Official website",
+      "submitUrl": "https://awards.visitcenter.org/awards-entry-form/",
+      "requirements": "Up to 6 images and a project statement of up to 400 words",
+      "resultsDate": "May 2027",
+      "jury": [
+        "Dan Leers, Curator of Photography, Carnegie Museum of Art"
+      ],
+      "ai": "AI editing OK, fully generated not accepted",
+      "orgInTitle": false,
+      "dateAdded": "2026-12-26T20:17:27Z",
+      "description": "CENTER's Environmental Award recognizes images on the state of the ecological environment, from conservation and biodiversity to climate change, submitted singly or as part of a series. The package includes a group exhibition at CENTER in Santa Fe, admission to the Review Santa Fe symposium and publication in LENSCRATCH.",
+      "summary": "An award for photographs on conservation, biodiversity and climate change, with a Santa Fe exhibition and publication in LENSCRATCH.",
+      "slug": "environmental-award-2027-center",
+      "prose": [
+        "The Environmental Award recognizes images on the state of the ecological environment \u2014 conservation, biodiversity, ecology, climate change and other concerns of the natural world among them \u2014 and takes a single photograph as readily as a series. The package is a group exhibition at CENTER, participation in the Review Santa Fe symposium, access to the professional development seminars and publication in LENSCRATCH. Entry costs $45, or $35 for CENTER members, until the early discount closes on February 1, 2027, after which each category rises by $10. Up to six images are included and each additional image is $5, to a maximum of 20. Fee waivers are granted case by case to anyone who cannot afford the entry, on a request form that closes February 19, 2027."
+      ],
+      "juryPeople": [
+        "p03988"
+      ],
+      "verifyNote": "ADD 2026-12-26 20:00 run. Discovered on the photocallsforentry Instagram grid, then read only on CENTER own surfaces, all Firefox-UA --http1.1 curl at HTTP 200: centersantafe.org/callsforentry, centersantafe.org/callsforentryfaqs and the entry form at awards.visitcenter.org/awards-entry-form/. DEADLINE: /callsforentry prints \"upload your application before the final submission deadline of March 15, 2027at 11:59 PM MT\"; the FAQ prints \"FINAL SUBMISSION DEADLINE - March 15, 2027 - 11:59 PM MT\", \"EARLY DISCOUNT DEADLINE - February 1, 2027\", \"ANNOUNCEMENTS - May 2027\" and the waiver deadline \"February 19, 2027\". FEE: /callsforentry only hedges (\"entry fees start at $35 for most categories. After Feb 1 - rates increase by $10 per category\"), so the figure comes from the entry form, which prices this category exactly at \"Early bird: $35 member / $45 non-member\". additionalFees from the entry form, \"Up to 6 images are included. Each additional image is $5, up to 20 total\". ELIGIBILITY from the FAQ: worldwide, all photographic processes, \"Work can have been made at any time\". AI from the FAQ: \"Submissions may not include AI-generated imagery; digital post-processing is permitted\". MEMBERSHIP IS A DISCOUNT, NOT A BAR - the entry form offers \"Non-member or expired membership (not buying one)\". Siblings added the same run: project-launch-grant-2027-center, project-development-grant-2027-center, me-and-eve-award-2027-center, analog-award-2027-center. SKIP LIST grepped for centersantafe, visitcenter and CENTER: no entry. THIS CATEGORY on /callsforentry: \"The Environmental Award recognizes outstanding images, whether singular or part of a series, focusing on the state of the ecological environment. Topics may include, but are not limited to, conservation, biodiversity, ecology, climate change or other issues concerning the natural world\", \"SUBMIT - Up to 6 images, singular or from a series, and a Project Statement limited to 400 words\". ONE PACKAGE DISAGREEMENT, SETTLED NOT PRINTED: /callsforentry lists the package as \"Admission to Review Santa Fe, access to Professional Development Seminars, Publication with LENSCRATCH + more\" with no exhibition, while the entry form writes \"The package includes an exhibition at CENTER, Review Santa Fe, publication in LENSCRATCH, and more\" - the paying surface is followed, and it matches the sibling Socially Engaged Award, which /callsforentry itself gives \"Exhibition at CENTER\". JURY - EDITOR 2026-12-26 20:22, THE ADD HAD LEFT IT OUT AND THAT WAS WRONG: /callsforentry prints \"2027 JUROR - Dan Leers, Curator of Photography, Carnegie Museum of Art\", and the award own page /centerawards names him under the same category. That page heads its juror block \"2026 Jurors\", but the HEADING is the stale part, not the names: the Wayback copy of /centerawards taken 2026-03-17, while the 2026 call was open, gives the 2026 Environmental juror as Dominique Hildebrand (Climate & Environment Photo Assignment Editor, The Washington Post) - not Dan Leers - and the live block lists the 2027 category set (Analog TBA, Socially Engaged, Environmental) with the 2026 Personal Award gone. CENTER labels a held-over juror plainly where it has one: /developmentgrant prints \"2026 Juror - (2027 TBA)\" over Shana Lopes. The entry form \"Juror to be announced\" is the lagging surface - it still sells \"the Personal, Socially Engaged, and Environmental Awards\" and abbreviates the Launch juror title the call pages give in full. p03988 added. url moved from /callsforentry to /centerawards, the \"Learn more\" target, which is also the page carrying the \"Group Exhibition at CENTER\" this row publishes as a prize. DUP: probed \"environmental award\" (1 hit, BigCi), \"centersantafe\" (1: of-element-and-image-center, a members-only alternative-process exhibition closing 2027-01-03), \"visitcenter\", \"center santa fe\" - 0."
+    },
+    {
+      "title": "Socially Engaged Award 2027",
+      "org": "CENTER",
+      "deadline": "2027-03-15",
+      "fee": "$45 ($35 members)",
+      "category": "exhibition",
+      "url": "https://centersantafe.org/centerawards",
+      "instagram": "@centersantafe",
+      "location": "Santa Fe, NM, USA",
+      "prize": "Exhibition + Publication",
+      "additionalFees": "$5 each additional image",
+      "eligibility": [],
+      "submitVia": "Official website",
+      "submitUrl": "https://awards.visitcenter.org/awards-entry-form/",
+      "requirements": "Up to 6 images and a project statement of up to 400 words",
+      "resultsDate": "May 2027",
+      "jury": [
+        "Brent Lewis, Photography Editor, The New York Times"
+      ],
+      "ai": "AI editing OK, fully generated not accepted",
+      "orgInTitle": false,
+      "dateAdded": "2026-12-26T20:17:27Z",
+      "description": "CENTER's Socially Engaged Award recognizes photographs that address social issues, whether a single image or part of a series. The package includes a group exhibition at CENTER in Santa Fe, admission to the Review Santa Fe symposium and publication in LENSCRATCH, and work may have been made at any time.",
+      "summary": "An award for photographs addressing social issues, with a group exhibition at CENTER and publication in LENSCRATCH.",
+      "slug": "socially-engaged-award-2027-center",
+      "prose": [
+        "The Socially Engaged Award recognizes photographs that address social issues, singly or as part of a series, and the package is a group exhibition at CENTER, participation in the Review Santa Fe symposium and publication in LENSCRATCH. Work may have been made at any time, and the same pictures may be entered in more than one CENTER category. Entry costs $45, or $35 for CENTER members, until the early discount closes on February 1, 2027, after which each category rises by $10. Up to six images are included and each additional image is $5, to a maximum of 20. Fee waivers are granted case by case to anyone who cannot afford the entry, on a request form that closes February 19, 2027."
+      ],
+      "juryPeople": [
+        "p00659"
+      ],
+      "verifyNote": "ADD 2026-12-26 20:00 run. Discovered on the photocallsforentry Instagram grid, then read only on CENTER own surfaces, all Firefox-UA --http1.1 curl at HTTP 200: centersantafe.org/callsforentry, centersantafe.org/callsforentryfaqs and the entry form at awards.visitcenter.org/awards-entry-form/. DEADLINE: /callsforentry prints \"upload your application before the final submission deadline of March 15, 2027at 11:59 PM MT\"; the FAQ prints \"FINAL SUBMISSION DEADLINE - March 15, 2027 - 11:59 PM MT\", \"EARLY DISCOUNT DEADLINE - February 1, 2027\", \"ANNOUNCEMENTS - May 2027\" and the waiver deadline \"February 19, 2027\". FEE: /callsforentry only hedges (\"entry fees start at $35 for most categories. After Feb 1 - rates increase by $10 per category\"), so the figure comes from the entry form, which prices this category exactly at \"Early bird: $35 member / $45 non-member\". additionalFees from the entry form, \"Up to 6 images are included. Each additional image is $5, up to 20 total\". ELIGIBILITY from the FAQ: worldwide, all photographic processes, \"Work can have been made at any time\". AI from the FAQ: \"Submissions may not include AI-generated imagery; digital post-processing is permitted\". MEMBERSHIP IS A DISCOUNT, NOT A BAR - the entry form offers \"Non-member or expired membership (not buying one)\". Siblings added the same run: project-launch-grant-2027-center, project-development-grant-2027-center, me-and-eve-award-2027-center, analog-award-2027-center. SKIP LIST grepped for centersantafe, visitcenter and CENTER: no entry. THIS CATEGORY on /callsforentry: \"The Socially Engaged Award recognizes outstanding images, whether singular or part of a series, addressing social issues\", \"PACKAGE - Exhibition at CENTER, Admission to Review Santa Fe, Publication with LENSCRATCH + more\", \"SUBMIT - Up to 6 images, singular or from a series, and a Project Statement limited to 400 words\"; the entry form repeats the package and adds the per-image rule. JURY - EDITOR 2026-12-26 20:22, THE ADD HAD LEFT IT OUT AND THAT WAS WRONG: /callsforentry prints \"2027 JUROR - Brent Lewis, Photography Editor, The New York Times\", and the award own page /centerawards carries the same name and title with his bio. That page heads its juror block \"2026 Jurors\", but the HEADING is the stale part, not the names: the Wayback copy of /centerawards taken 2026-03-17, while the 2026 call was open, names the 2026 jurors as Marina Chao (Personal Award), Jeffrey Henson Scales (Socially Engaged) and Dominique Hildebrand (Environmental) - Brent Lewis is none of them - and the live block lists the 2027 category set (Analog TBA, Socially Engaged, Environmental) with the 2026 Personal Award gone. CENTER labels a held-over juror plainly where it has one: /developmentgrant prints \"2026 Juror - (2027 TBA)\" over Shana Lopes. The entry form \"Juror to be announced\" is the lagging surface - it still sells \"the Personal, Socially Engaged, and Environmental Awards\" and abbreviates the Launch juror title the call pages give in full. Linked to p00659 (IWMF Anja Niedringhaus 2026, \"Brent Lewis, Photo Editor, The New York Times\"): the same employer and the same job, tied by the CENTER bio naming The New York Times and Diversify.Photo, not by the name alone. url moved from /callsforentry to /centerawards, the \"Learn more\" target. DUP: probed \"socially engaged\" (7 hits, none CENTER), \"centersantafe\" (1: of-element-and-image-center, a members-only alternative-process exhibition closing 2027-01-03), \"visitcenter\", \"center santa fe\", \"review santa fe\" - 0."
     }
   ]
 }
