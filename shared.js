@@ -339,7 +339,7 @@ function derivePrizeCategory(text) {
   if (/fellowship/.test(p)) return 'fellowship';
   if (/residency|accommodation|apartment|housing|studio/.test(p)) return 'residency';
   if (/publication|photobook|catalog|print edition|contributor|book/.test(p)) return 'publication';
-  if (/exhibition|representation/.test(p)) return 'exhibition';
+  if (/exhibition|representation|screening/.test(p)) return 'exhibition';
   return null;
 }
 
