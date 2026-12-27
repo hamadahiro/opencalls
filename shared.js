@@ -102,7 +102,7 @@ const eligibilityLabel = {
   'puerto-rico': 'Puerto Rico focus', 'latin-america': 'Latin America', 'asian-american': 'Asian American focus',
   'south-asian': 'South Asian focus', 'iranian': 'Iranian artists', 'chinese-heritage': 'Chinese heritage', 'african-diaspora': 'African diaspora focus', 'nigerian-diaspora': 'Nigerian diaspora only', 'black': 'Black artists',
   'neurodivergent-disabled': 'Neurodivergent & disabled', 'immigrant': 'Immigrant artists', 'jewish': 'Jewish community focus', 'poland': 'Poland only', 'portugal': 'Portugal only', 'portugal-lusophone-africa': 'Portugal & Lusophone Africa only', 'taiwan': 'Taiwan only',
-  'morocco': 'Morocco only', 'non-european': 'Non-European only', 'australia': 'Australia only', 'south-australia': 'South Australia only', 'nsw-act': 'NSW & ACT only',
+  'morocco': 'Morocco only', 'algeria': 'Algeria only', 'non-european': 'Non-European only', 'australia': 'Australia only', 'south-australia': 'South Australia only', 'nsw-act': 'NSW & ACT only',
   'australia-new-zealand': 'Australia & NZ only', 'new-zealand': 'New Zealand only',
   'europe-mediterranean': 'Europe & Mediterranean only',
   'canada': 'Canada only', 'us-canada': 'US & Canada only', 'north-america': 'US, Canada & Mexico only', 'ireland': 'Ireland only', 'switzerland': 'Switzerland only', 'netherlands': 'Netherlands only', 'belgium': 'Belgium only',
