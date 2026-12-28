@@ -111178,6 +111178,31 @@
       "ai": "Not accepted",
       "resultsDate": "January 12, 2027",
       "jury": []
+    },
+    {
+      "title": "Athens and Budapest Screen Showcase — February 2027",
+      "org": "Art on Loop",
+      "deadline": "2027-01-27",
+      "fee": "Free",
+      "additionalFees": "€40–€120 show fee if selected (€40 Budapest, €100 Athens, €120 both)",
+      "category": "exhibition",
+      "description": "Art on Loop shows one artwork per selected artist on screens in venues, February 1–28, 2027, for one continuous minute in every operating hour, in rotation with other work. The organizer chooses the screens; Athens has nine and Budapest one. Applying is free; selected artists pay €40 for Budapest, €100 for Athens or €120 for both.",
+      "url": "https://artonloop.club/apply",
+      "instagram": "@artonloop.club",
+      "location": "Athens, Greece / Budapest, Hungary",
+      "prize": "Exhibition",
+      "eligibility": [],
+      "jury": [],
+      "submitVia": "Website form",
+      "submitUrl": null,
+      "requirements": "1 image",
+      "resultsDate": null,
+      "ai": null,
+      "slug": "athens-budapest-screens-february-2027-art-on-loop",
+      "orgInTitle": false,
+      "summary": "Month-long screen show of one artwork per artist, free to apply; selected artists pay €40 for Budapest, €100 for Athens or €120 for both.",
+      "dateAdded": "2026-12-28T18:43:22Z",
+      "verifyNote": "2026-12-28 chief-editor add, from a Formspree submission (17:45 WET). VERIFIED on the organizer's own pages, artonloop.club, all HTTP 200, read 18:36-18:38 WET: /apply 'Apply for exhibition: 1–28 February 2027', 'Submission deadline: 27 January 2027 at 23:59 Europe/Athens', 'Athens €100', 'Budapest €40', 'Both cities €120', 'Final prices include VAT', 'One artwork image', 'No payment now. We review your application first.'; /for-artists 'Free to apply. Every application is reviewed. Payment is required only if your application is accepted.'; /cities/athens 'GREECE / 9 screens', /cities/budapest 'HUNGARY / 1 screen'; /tandcs section 4 'one continuous minute during every scheduled operating hour', and 'at least 18 years old or book through a parent, guardian or authorised representative' (so no 18-plus tag). The /apply terms are headed 'Draft showcase terms & privacy'; the January 2027 line-up (15 artists) is published on the home page. AI family reads 0 on all seven pages. The org sets its name in display capitals, ART ON LOOP; written Art on Loop. DUP CHECK: 0 rows with artonloop in url or submitUrl. Text written by the editor agent from these sources."
     }
   ]
 }
