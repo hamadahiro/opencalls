@@ -111271,6 +111271,43 @@
       "dateAdded": "2026-12-28T20:15:57Z",
       "jury": [],
       "verifyNote": "VERIFY 2026-12-28 22:00 batch: intersectstl.org/call (200) still heads the block 'Rolling CALL for art: Cabinets of Curiosity!' and its only 'Learn more and Apply' link is artist.callforentry.org/festivals_unique_info.php?ID=15270, which 302s (measured with -L) to opportunities.wearecreativewest.org/opportunity/15270/CAFE - and that record answers status CLOSED with applicationDeadline 2026-04-08T05:59:59Z (MDT) to a getOpportunity query run this run, while its Entry Fee field still reads 15.00 USD (the stored fee) and its media fields Images Min 0 Max 10. The row stays Continuous because the organizer's own page still presents the call as rolling; requirements trimmed from a three-part sentence to the image count the record carries. || ADD 2026-12-28 20:00 run, found on the Creative West/CaFE portal (opportunity 15270) and CONFIRMED ON THE ORGANIZER'S OWN SITE. The portal's contact block names Intersect Arts Center, St. Louis, Missouri, but the domain the center is listed under elsewhere (intersectartscenter.org) does not resolve (curl 000, host not found); its real site is intersectstl.org, and www.intersectstl.org/call (HTTP 200, 25,961 B) carries the call under the headings \"A Cabinets of Curiosity Call for Art\" and \"Rolling CALL for art: Cabinets of Curiosity!\", with the same four paragraphs the portal prints - the Wunderkammer framing, the historic casework in the lobby, and the interest in \"projects that explore the intersections of art with science, nature, identity, and the systems we use to organize and interpret the world\". TITLE SETTLED TO ONE VALUE: the organizer's own page says Cabinets of Curiosity, the portal record says Cabinets of Curiosities; the organizer's wording is stored. FROM THE ORG-AUTHORED PORTAL PROSPECTUS, which the center's own \"Learn more and Apply\" button points at: \"Entry Fee : $15\", \"Submission Deadline: Rolling\", \"Notification of Acceptance: Rolling\", \"Exhibiting Duration: 3 Months\", \"Proposals for a single cabinet or all three cabinets will be accepted\", \"Curated by Kasper Lorene Woldtvedt\", \"please note, there is a budget and honorarium available, please inquire for me details\" (the organizer's own typo, not quoted in any public text here; the amount is not stated, so the prize tag names the honorarium without a figure), \"Submissions must include an artist statement in addition to a proposal that responds specifically to the call\", and image limits of up to 10. ELIGIBILITY, ONE VALUE: the prospectus sentence reads \"Everyone is eligible\", while the portal's own requirement-overview dropdown says \"Location Eligibility Type : Regional\" - the organizer's written sentence is the stored value and eligibility stays empty. NO JURY FIELD: the page says the show is curated by Kasper Lorene Woldtvedt but nowhere says the curator selects, judges or chooses the work, so jury is empty and the curator is named in the description only. The cabinets are display casework with stated shelf dimensions, which is why the description says plainly what the proposal is for. DUP: probes \"intersect arts\" (0 hits) and \"cabinets of curiosities\" (0 hits). SKIP LIST: grepped myself for intersect arts, 0 hits. Of the portal's 21 photography-keyword ids this run, 16 were unstored and were each fetched: four are the Gallerium/Biafarin annual cluster (WOMAN, Water World, EXTINCTION, Chaos and Harmony), Clackamas and Boyne Arts Center are skip-listed, Naturalist Gallery charges $30 plus a further fee for every placement, Against the Default at Not Shockboxx was already added on 12-24, and the rest are plein air, public art, a museum-store consignment or a magazine issue. | The description's third sentence keeps the page's own verbs: the prospectus prints \"Curated by Kasper Lorene Woldtvedt\" and \"Notification of Acceptance: Rolling\" and nowhere says the curator reviews, selects or judges, so the row claims only what is printed and jury stays empty."
+    },
+    {
+      "title": "Review Santa Fe Photo Symposium 2027",
+      "org": "CENTER",
+      "deadline": "2027-03-15",
+      "fee": "$55 ($45 members, $65 after Feb 1)",
+      "category": "education",
+      "description": "A juried portfolio review symposium in its 26th year, held at the LaFonda on the Plaza in Santa Fe. Selected lens-based artists meet editors, curators and publishers across three days, join the public Portfolio Walk and appear in the Photographers Listing. Video and multimedia files are accepted alongside work from all photographic processes.",
+      "summary": "A juried portfolio review symposium in Santa Fe where selected lens-based artists meet editors, curators and publishers over three days.",
+      "url": "https://centersantafe.org/reviewsantafe",
+      "location": "Santa Fe, NM, USA",
+      "prize": "",
+      "submitVia": "Official website",
+      "submitUrl": "https://awards.visitcenter.org/awards-entry-form/",
+      "requirements": "15–20 images",
+      "resultsDate": "May 2027",
+      "jury": [
+        "Jonas Cuenin, Director & Publisher, BLIND Magazine",
+        "Kris Graves, Artist + Publisher, KGP Monolith",
+        "Jessie Wender, Photo Editor, The New York Times"
+      ],
+      "ai": "AI editing OK, fully generated not accepted",
+      "slug": "review-santa-fe-photo-symposium-2027-center",
+      "orgInTitle": false,
+      "dateAdded": "2026-12-29T04:17:50Z",
+      "eligibility": [],
+      "prose": [
+        "Review Santa Fe is one of the original juried portfolio review events in the United States, and the 2027 symposium marks its 26th year. It is scheduled for October 28–30, 2027, at the LaFonda on the Plaza in Santa Fe, New Mexico, where a global network of 100 selected lens-based artists meets up to 50 representatives of museums, publications, book publishers and media outlets.",
+        "The package covers portfolio reviews with industry professionals, a place in the Portfolio Walk — a free public exposition at the Farmers' Market Pavilion — and inclusion in the Photographers Listing. Work from all photographic processes is accepted, and applicants to Review Santa Fe may also submit video or multimedia files.",
+        "Photographers anywhere in the world may apply, work may have been made at any time, and previously submitted work may be resubmitted, since CENTER invites a new panel each year. Applications ask for 15 to 20 images and a project statement of no more than 400 words.",
+        "Entry is $45 for CENTER members and $55 for everyone else until February 1, 2027, after which each category rises by $10. Fee waivers are considered case by case on request before February 19, 2027. The final submission deadline is March 15, 2027, at 11:59pm Mountain Time."
+      ],
+      "juryPeople": [
+        "p04007",
+        "p00899",
+        "p03063"
+      ]
     }
   ]
 }
