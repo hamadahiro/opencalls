@@ -7258,11 +7258,12 @@
       "names": [
         "Ami Vitale"
       ],
-      "summary": "Juror for Marai Photo Grant, Climate Photo Award and F/262 International Photography Festival, listed as a photographer and filmmaker, as founder of Vital Impacts and as National Geographic Explorer and Nikon Ambassador.",
+      "summary": "Juror for Marai Photo Grant, Anadolu Agency, Climate Photo Award and F/262 International Photography Festival, listed as a photographer and filmmaker, as a photographer for National Geographic, as founder of Vital Impacts and as National Geographic Explorer and Nikon Ambassador.",
       "summaryCalls": [
+        "marai-photo-grant-2027",
+        "istanbul-photo-awards-2027",
         "climate-photo-award-2026",
-        "f-262-photography-awards-2026",
-        "marai-photo-grant-2027"
+        "f-262-photography-awards-2026"
       ]
     },
     {
@@ -21928,7 +21929,8 @@
       "name": "Muhammed Muheisen",
       "names": [
         "Muhammed Muheisen"
-      ]
+      ],
+      "distinguish": "Xposure"
     },
     {
       "id": "p03268",
@@ -27848,6 +27850,71 @@
       "names": [
         "Jay B. Wilson"
       ]
+    },
+    {
+      "id": "p04010",
+      "slug": "carol-guzy",
+      "name": "Carol Guzy",
+      "names": [
+        "Carol Guzy"
+      ]
+    },
+    {
+      "id": "p04011",
+      "slug": "yuri-kozyrev",
+      "name": "Yuri Kozyrev",
+      "names": [
+        "Yuri Kozyrev"
+      ]
+    },
+    {
+      "id": "p04012",
+      "slug": "goran-tomasevic",
+      "name": "Goran Tomasevic",
+      "names": [
+        "Goran Tomasevic"
+      ]
+    },
+    {
+      "id": "p04013",
+      "slug": "cameron-spencer",
+      "name": "Cameron Spencer",
+      "names": [
+        "Cameron Spencer"
+      ]
+    },
+    {
+      "id": "p04014",
+      "slug": "nicole-tung",
+      "name": "Nicole Tung",
+      "names": [
+        "Nicole Tung"
+      ]
+    },
+    {
+      "id": "p04015",
+      "slug": "ahmet-sel",
+      "name": "Ahmet Sel",
+      "names": [
+        "Ahmet Sel"
+      ]
+    },
+    {
+      "id": "p04016",
+      "slug": "aykut-unlupinar",
+      "name": "Aykut Unlupinar",
+      "names": [
+        "Aykut Unlupinar"
+      ]
+    },
+    {
+      "id": "p04017",
+      "slug": "muhammed-muheisen-2",
+      "name": "Muhammed Muheisen",
+      "names": [
+        "Muhammed Muheisen"
+      ],
+      "distinguish": "Anadolu Agency"
     }
   ]
 }
