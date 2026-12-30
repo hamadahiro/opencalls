@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-30T12:33:58Z",
+  "lastUpdated": "2026-12-30T20:21:37Z",
   "calls": [
     {
       "title": "Counter-Memory — January 2027 Open Call",
@@ -112363,6 +112363,39 @@
       "juryPeople": [
         "p04021",
         "p04022"
+      ]
+    },
+    {
+      "title": "The Uninvited Feminine — SaveArtSpace Billboard Exhibition",
+      "org": "SaveArtSpace",
+      "deadline": "2027-01-18",
+      "fee": "$37 for 1–3 images, $110 for 10",
+      "category": "exhibition",
+      "description": "A public art exhibition on New York billboard ad space, opening February 26, 2027, curated by Katie Cercone around the archetypes of the feral woman, the whistleblower and the provocateur who dares to speak truth to power. Open to artists of all ages and talents; fees are tax-deductible donations that buy the ad space.",
+      "summary": "New York billboard exhibition on righteous disruption and the feminine force that refuses to remain unseen, curated by Katie Cercone.",
+      "url": "https://www.saveartspace.org/the-uninvited-feminine",
+      "instagram": "@saveartspace",
+      "location": "New York, NY, USA",
+      "prize": "Billboard exhibition",
+      "eligibility": [],
+      "requirements": "1–10 images",
+      "resultsDate": "February 2027",
+      "submitVia": "Official website",
+      "submitUrl": "https://form.jotform.com/saveartspace/the-uninvited-feminine-upload-form",
+      "slug": "the-uninvited-feminine-saveartspace-billboard-exhibition",
+      "orgInTitle": true,
+      "dateAdded": "2026-12-30T20:06:00Z",
+      "prose": [
+        "SaveArtSpace is a New York nonprofit that has been buying billboard and bus shelter ad space since 2015 and handing it to artists, on the principle that a city's visual landscape should carry something other than advertising. The Uninvited Feminine is its February 2027 billboard exhibition, curated by Katie Cercone, and the brief reaches for the archetypes of the feral woman, the warrior princess, the whistleblower, the instigator and the provocateur — \"those who dare to speak truth to power\". The curator asks for work that confronts injustice and oppression, amplifies silenced voices and protects those pushed to the margins, read through what the organizer calls an historically informed, intersectional lens: \"disruption is not always destruction: sometimes chaos is precisely what evolution requires.\"",
+        "The call is open to artists of any age, skill level or background, with no residency bar. Up to 10 JPEGs may be submitted, each at most 2 MB; selected artists are asked for high-resolution files afterwards. Entry is $37 for 1–3 images and rises on a ladder to $110 for 10 images, and the organizer frames the money as a tax-deductible donation that pays for the ad space itself — the FAQ adds that anyone who cannot afford to donate may send the work in by email instead, with the name of the open call as the subject. Every SaveArtSpace exhibition is curated, so entering is not a guarantee of installation.",
+        "Submissions close at 11:59pm on January 18, 2027, selected artists are announced after February 1, and the work goes up on New York billboard ad space from February 26, 2027, for at least one month. Katie Cercone is an interdisciplinary artist, curator and writer whose work has appeared at the Brooklyn Museum, the Bronx Museum, Dallas Contemporary and Changjiang Museum in China; she has curated shows for Cue Art Foundation, Momenta Art, Cuchifritos Gallery and KARST in the United Kingdom, won the Franklin Furnace Award Fund for performance art in 2021, and teaches in the Visual & Critical Studies department at the School of Visual Arts."
+      ],
+      "verifyNote": "ADD 2026-12-30 20:00 run. DISCOVERY: the organizer's own homepage nav (saveartspace.org, HTTP 200, 346,855 B on disk), which lists The Uninvited Feminine above the two stored exhibitions Made You Look and So They Say. DUP PROBE over data.json by url/submitUrl host 'saveartspace.org': 17 stored rows, newest deadline 2026-12-14 (made-you-look, so-they-say); no row holds this title or this slug. SKIP-LIST GREP for 'saveartspace' and 'SaveArtSpace' over scripts/ and the standing skip list: 0 entries. SURFACES READ: (1) saveartspace.org/the-uninvited-feminine (200, 22,675 B) — \"opening February 26, 2027, curated by Katie Cercone\", \"submit their artwork between December 21, 2026 and January 18, 2027\", \"The application fee is $37 for 1-3 images; each additional image carries an additional fee\", \"Selected artist will be announced after February 1, 2027. Public art will be on view starting February 26, 2027 in New York, NY, and will be on view for at least one month\"; (2) the organizer-authored JotForm upload form the call page links (200, 19,072 B) — the product ladder prices 1-3 Images $37.00, 4 $47.50, 5 $58.00, 6 $67.50, 7 $78.00, 8 $88.00, 9 $99.00, 10 Images $110.00, which is the stored fee's two ends; its timeline reads \"December 21 - Open Call Begins / January 18, 11:59p - Open Call Ends / After February 1 - Selected Artist Announced / February 26 - Public Art Exhibition On View\", and \"On Ad Space: Starting February 26, 2027 for at least one month\"; it also carries \"The exhibition is open to all artists of any age, skill level or background\" (eligibility []), \"Upload art images (max 10 images). JPEG ONLY\" and \"All images must be max size of 2mb\" (requirements), and \"All of our exhibitions are curated, simply applying does not guarantee that the artwork will be installed on a billboard\" — the organizer's own statement that the curator selects, which is why Cercone is jury here as on the 17 stored siblings; (3) saveartspace.org/faq (200, 17,490 B) — the fee buys the ad space and anyone who cannot afford to donate may submit by email, address held privately. FEE FORMAT: the call page states no per-image increment, so the stored value takes the two ends of the organizer's own checkout ladder rather than inventing an 'each additional' figure; the ladder's steps are not uniform ($10.50, $10.50, $9.50, $10.50, $10, $11, $11). AI: 0 AI-policy strings on any of the three surfaces, so no ai field. DEADLINE 2027-01-18 reproduced on two organizer surfaces (call page prose and the form's timeline). NOTHING WAS TAKEN FROM AN AGGREGATOR. 2026-12-30 20:30 EDITOR PASS. All four organizer surfaces re-fetched to the work disk: call page 200 / 107,825 B, the JotForm 200 / 93,533 B, /faq 200 / 77,518 B, homepage 200 / 346,855 B. SKIP LIST RE-GREPPED BY THE EDITOR over every memory file: saveartspace 0 in the standing skip list; the org is a stored 17-row include. DUP GATE RE-RUN over all 3,013 rows: url/submitUrl host saveartspace.org 18 rows, each printed with slug, deadline, fee, prize, requirements and results date (17 siblings, newest deadline 2026-12-14, plus this one); title token uninvited|feminine 1 (this row); org 18; cercone in any field 1 (this row), so Katie Cercone is a new person and p04023 carries no evidence line. ONE VALUE SETTLED: the call page fee sentence says the money buys bus shelter ad space while its own heading, its apply button, its closing paragraph and the form all say billboard; /faq settles it, listing billboards at 22 x 11 ft or 11 x 5 ft against bus shelters at 69 x 48 in, and the form prints Potential Ad Size: Billboard panel: 11 ft w x 5 ft h, a billboard size, so billboard is stored and the bus-shelter phrase is the organizer boilerplate this org never re-words per call. AI RE-GREPPED BY THE EDITOR on all four surfaces: artificial intelligence 0, AI 0, A.I. 0, generative 0, machine learning 0, midjourney 0, dall-e 0, stable diffusion 0, algorithm 0, so no ai field stands. RESULTS: the organizer writes Selected artist will be announced after February 1, 2027, a form resultsWhen (shared.js) cannot place and the build gate refuses; February 2027 is the settle the organizer own two statements bound, the announcement after February 1 and the installation on February 26. The curator-selects ground was re-read on the form and its disclaimer: All of our exhibitions are curated, simply applying does not guarantee that the artwork will be installed on a billboard. Prose image counts rewritten in the house digit form so they agree with the entry fee value on the same page.",
+      "jury": [
+        "Katie Cercone, Curator"
+      ],
+      "juryPeople": [
+        "p04023"
       ]
     }
   ]
