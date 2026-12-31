@@ -14589,11 +14589,12 @@
         "Samantha Johnston",
         "Samantha Johnson"
       ],
-      "summary": "Juror for the Colorado Photographic Arts Center, the Arvada Center for the Arts and Humanities and Lenscratch, listed as Executive Director and Curator of the Colorado Photographic Arts Center.",
+      "summary": "Juror for The Curated Fridge, the Colorado Photographic Arts Center, the Arvada Center for the Arts and Humanities and Lenscratch, listed as Executive Director and Curator of the Colorado Photographic Arts Center.",
       "summaryCalls": [
         "2027-cpac-open-international-call-for-photography-mop-denver",
         "home-states-of-belonging-arvada-center",
-        "lenscratch-student-prize-2026"
+        "lenscratch-student-prize-2026",
+        "the-curated-fridge-x-mopd"
       ]
     },
     {
@@ -22418,7 +22419,8 @@
       "name": "Giovanna Calvenzi",
       "names": [
         "Giovanna Calvenzi"
-      ]
+      ],
+      "distinguish": "Via Gluck 62 AIR"
     },
     {
       "id": "p03323",
@@ -23746,6 +23748,11 @@
       "name": "Claudio Composti",
       "names": [
         "Claudio Composti"
+      ],
+      "summary": "Juror for MIA Photo Fair BNP Paribas and the International Photography Awards, listed as independent curator, founder and art advisor of mc2gallery, and as its Founder and Artistic Director.",
+      "summaryCalls": [
+        "international-photography-awards-2026",
+        "irinox-save-the-food-award-2027-mia-photo-fair"
       ]
     },
     {
@@ -27979,6 +27986,71 @@
       "name": "Katie Cercone",
       "names": [
         "Katie Cercone"
+      ]
+    },
+    {
+      "id": "p04024",
+      "slug": "gisella-borioli",
+      "name": "Gisella Borioli",
+      "names": [
+        "Gisella Borioli"
+      ]
+    },
+    {
+      "id": "p04025",
+      "slug": "francesca-malgara",
+      "name": "Francesca Malgara",
+      "names": [
+        "Francesca Malgara"
+      ]
+    },
+    {
+      "id": "p04026",
+      "slug": "paola-manfrin",
+      "name": "Paola Manfrin",
+      "names": [
+        "Paola Manfrin"
+      ]
+    },
+    {
+      "id": "p04027",
+      "slug": "giuseppe-mastromatteo",
+      "name": "Giuseppe Mastromatteo",
+      "names": [
+        "Giuseppe Mastromatteo"
+      ]
+    },
+    {
+      "id": "p04028",
+      "slug": "pierpaolo-pitacco",
+      "name": "Pierpaolo Pitacco",
+      "names": [
+        "Pierpaolo Pitacco"
+      ]
+    },
+    {
+      "id": "p04029",
+      "slug": "giovanna-calvenzi-2",
+      "name": "Giovanna Calvenzi",
+      "names": [
+        "Giovanna Calvenzi"
+      ],
+      "distinguish": "MIA Photo Fair BNP Paribas"
+    },
+    {
+      "id": "p04030",
+      "slug": "katia-da-ros",
+      "name": "Katia Da Ros",
+      "names": [
+        "Katia Da Ros"
+      ]
+    },
+    {
+      "id": "p04031",
+      "slug": "emanuela-mazzonis-di-pralafera",
+      "name": "Emanuela Mazzonis di Pralafera",
+      "names": [
+        "Emanuela Mazzonis di Pralafera"
       ]
     }
   ]

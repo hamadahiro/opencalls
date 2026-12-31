@@ -107,7 +107,7 @@ const eligibilityLabel = {
   'europe-mediterranean': 'Europe & Mediterranean only',
   'canada': 'Canada only', 'us-canada': 'US & Canada only', 'north-america': 'US, Canada & Mexico only', 'ireland': 'Ireland only', 'switzerland': 'Switzerland only', 'netherlands': 'Netherlands only', 'belgium': 'Belgium only',
   'caribbean': 'Caribbean focus', 'nordic': 'Nordic only', 'copenhagen': 'Copenhagen only', 'cologne': 'Cologne only', 'germany': 'Germany only', 'sweden': 'Sweden only', 'malta': 'Malta only', 'bulgaria': 'Bulgaria only',
-  'baltics-finland': 'Baltics & Finland', 'finland-west-africa': 'Finland & West Africa only', 'baltic-states': 'Baltic states only', 'lithuania': 'Lithuania only', 'argentina': 'Argentina only', 'commonwealth': 'Commonwealth only', 'qatar': 'Qatar only', 'greece': 'Greece only', 'greece-bulgaria-cyprus': 'Greece, Bulgaria & Cyprus only', 'croatia': 'Croatia only', 'balkans': 'Balkans only',
+  'baltics-finland': 'Baltics & Finland', 'finland-west-africa': 'Finland & West Africa only', 'baltic-states': 'Baltic states only', 'lithuania': 'Lithuania only', 'argentina': 'Argentina only', 'commonwealth': 'Commonwealth only', 'qatar': 'Qatar only', 'iraq': 'Iraq & Kurdistan Region only', 'greece': 'Greece only', 'greece-bulgaria-cyprus': 'Greece, Bulgaria & Cyprus only', 'croatia': 'Croatia only', 'balkans': 'Balkans only',
   '6-21': 'Ages 6–21', '8-18': 'Ages 8–18', '8-22': 'Ages 8–22', '10-18': 'Ages 10–18', '12-25': 'Ages 12–25', '13-25': 'Ages 13–25', 'singapore': 'Singapore only', 'philippines': 'Philippines only', 'mid-atlantic-us': 'Mid-Atlantic US', 'alaska': 'Alaska only',
   'hong-kong-macau': 'Hong Kong & Macau only',
   'hawaii-island': 'Hawaiʻi Island only',
@@ -195,6 +195,7 @@ const eligibilityTagOverride = {
   'in-oh-il-mi-ky-mo-ia-wi-ks-ne': 'Midwest US',
   'catalonia-balearics': 'Catalonia/Balearics',
   'greece-bulgaria-cyprus': 'GR/BG/CY',
+  'iraq': 'Iraq & Kurdistan',
   '25-and-under': 'Under 26'
 };
 function eligibilityTag(e) {
