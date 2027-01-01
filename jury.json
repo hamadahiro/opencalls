@@ -540,10 +540,12 @@
       "names": [
         "Andréas Hagström"
       ],
-      "summary": "Juror for the Hasselblad Foundation, listed as its Archive/Library Manager.",
+      "summary": "Juror for the Hasselblad Foundation, listed as its Archive and Library Manager.",
       "summaryCalls": [
         "hasselblad-foundation-nature-photography-grant-2026",
-        "hasselblad-foundation-photo-book-grant-2026"
+        "hasselblad-foundation-nature-photography-grant-2027",
+        "hasselblad-foundation-photo-book-grant-2026",
+        "hasselblad-foundation-photobook-grants-2027"
       ]
     },
     {
@@ -1855,6 +1857,11 @@
       "name": "Dragana Vujanović Östlind",
       "names": [
         "Dragana Vujanović Östlind"
+      ],
+      "summary": "Juror for the Hasselblad Foundation, listed as its Chief Curator.",
+      "summaryCalls": [
+        "fotosalongen-2027-hasselblad-foundation",
+        "hasselblad-foundation-photobook-grants-2027"
       ]
     },
     {
@@ -6914,9 +6921,10 @@
       "names": [
         "Louise Wolthers"
       ],
-      "summary": "Juror for the Hasselblad Foundation, listed as its Head of Research and Curator.",
+      "summary": "Juror for the Hasselblad Foundation, listed as its Research Manager and Curator.",
       "summaryCalls": [
         "hasselblad-foundation-nature-photography-grant-2026",
+        "hasselblad-foundation-nature-photography-grant-2027",
         "hasselblad-foundation-photo-book-grant-2026"
       ]
     },
@@ -18973,6 +18981,11 @@
       "name": "Annika Elisabeth von Hausswolff",
       "names": [
         "Annika Elisabeth von Hausswolff"
+      ],
+      "summary": "Juror for the Hasselblad Foundation, listed as Senior Lecturer at HDK-Valand and as a photographer.",
+      "summaryCalls": [
+        "hasselblad-foundation-photo-book-grant-2026",
+        "hasselblad-foundation-photobook-grants-2027"
       ]
     },
     {
@@ -28028,6 +28041,30 @@
       "name": "Emanuela Mazzonis di Pralafera",
       "names": [
         "Emanuela Mazzonis di Pralafera"
+      ]
+    },
+    {
+      "id": "p04032",
+      "slug": "line-bohmer-lokken",
+      "name": "Line Bøhmer Løkken",
+      "names": [
+        "Line Bøhmer Løkken"
+      ]
+    },
+    {
+      "id": "p04033",
+      "slug": "emil-ryge",
+      "name": "Emil Ryge",
+      "names": [
+        "Emil Ryge"
+      ]
+    },
+    {
+      "id": "p04034",
+      "slug": "asa-kruger",
+      "name": "Åsa Krüger",
+      "names": [
+        "Åsa Krüger"
       ]
     }
   ]
