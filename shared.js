@@ -113,7 +113,7 @@ const eligibilityLabel = {
   'hawaii-island': 'Hawaiʻi Island only',
   'hawaii': 'Hawaiʻi only',
   'pacific-northwest': 'Pacific Northwest only',
-  'minnesota': 'Minnesota only', 'bipoc': 'BIPOC artists', 'ontario': 'Ontario only',
+  'minnesota': 'Minnesota only', 'minnesota-nyc': 'Minnesota & NYC only', 'bipoc': 'BIPOC artists', 'ontario': 'Ontario only',
   'indiana': 'Indiana only', 'ohio': 'Ohio only', 'lakewood-co': 'Lakewood, CO only', 'kentucky': 'Kentucky only', 'oh-ky-in': 'OH, KY & IN only', 'alabama': 'Alabama only', '14-18': 'Ages 14–18', '18-26': 'Ages 18–26', '18-28': 'Ages 18–28', '14-24': 'Ages 14–24', '16-25': 'Ages 16–25', '14-29': 'Ages 14–29',
   '18-35': 'Ages 18–35', 'germany-austria-switzerland': 'Germany, Austria & Switzerland only',
   'gulf-coast': 'Gulf Coast only', 'spain': 'Spain only', 'catalonia-balearics': 'Catalonia & Balearic Islands only', 'india': 'India only', 'south-africa': 'South Africa only', 'nigeria': 'Nigeria only', 'israel': 'Israel only', 'palestine': 'Palestine only',
